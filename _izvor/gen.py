@@ -1,0 +1,414 @@
+# Pravi početnu stranu i stranu „Šta je novo“ na srpskom i engleskom iz jednog šablona.
+# Pokretanje iz korena repoa:  python3 _izvor/gen.py
+# Folder _izvor GitHub Pages ne objavljuje.
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLAY = "https://play.google.com/store/apps/details?id=com.atv.offroad"
+MAIL = "replay34300@gmail.com"
+SITE = "https://ponovi.github.io/"
+
+ICONS = {
+ "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>',
+ "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+ "pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ "map": '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+ "shield": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+ "wrench": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
+ "play": '<path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/>',
+ "wifioff": '<path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/>',
+ "ban": '<circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/>',
+ "check": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+ "phone": '<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>',
+ "spark": '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+ "drops": '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+ "bino": '<path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M22 16H2"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/>',
+ "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+}
+def ic(name, cls=""):
+    return f'<svg class="i {cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+# Ruta u sceni na vrhu (koordinate ekrana telefona 390×844)
+ROUTE = "M78 700 C 130 650, 40 600, 110 555 S 262 528, 228 462 S 104 410, 166 352 S 338 334, 300 262 S 196 214, 250 168"
+
+T = {
+ "sr": dict(
+  lang="sr", base="", up="", other="en/", other_lang="en", other_label="EN", home="./",
+  title="ATV Offroad – mapa staza za kvad, side-by-side i enduro",
+  desc="Snimaj staze za kvad, vozi sa društvom uživo, ostavi pin i pošalji SOS. Radi i bez interneta. Besplatna Android aplikacija, bez reklama.",
+  og_title="ATV Offroad – mapa staza za kvad", og_desc="Snimaj ture, deli staze, vozi u grupi. I bez interneta.",
+  skip="Preskoči na sadržaj", home_label="ATV Offroad, početna", nav_label="Glavni meni",
+  nav=[("#funkcije","Funkcije"),("#slike","Slike"),("#privatnost","Privatnost"),("novosti/","Šta je novo")],
+  kicker="Android aplikacija za off-road",
+  h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
+  lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
+  get="Preuzmi na", more="Šta sve ume",
+  qr="Skeniraj telefonom i preuzmi",
+  facts=[("phone","Android"),("ban","Bez reklama"),("wifioff","Radi bez interneta"),("check","Besplatno")],
+  hud=dict(dist="Pređeno", time="Vreme", alt="Visina", rec="Snima", pin="Pin", pause="Pauza", finish="Završi i sačuvaj", toast="Postavljen pin: Blato / voda", you="Ti"),
+  scene_label="Animacija: vožnja se snima, ruta se crta na mapi, drugari voze ispred, a pinovi se pojavljuju usput.",
+  f_id="funkcije", f_kicker="Funkcije", f_h2="Sve što treba <em>na terenu</em>",
+  f_lead="Napravljeno za vožnju, ne za kancelariju: krupna tabla koja se čita u pokretu, dugmad za rukavice i mapa koja radi i u šumi.",
+  f_big=[("route","Snimi svaku vožnju","Jedan dodir i krećeš. Pređeni put, vreme, brzina, visina i nagib na tabli koja se čita u pokretu. Snima i sa ugašenim ekranom.","sr-snimanje"),
+         ("pin","Pinovi koji znače","Blato, kvar, vidikovac, opasnost, gorivo, vulkanizer, izvor, rampa, vitlo, parking. Jedan dodir dok voziš, i upozorenje kad se približiš.","sr-pin")],
+  f_small=[("users","Vozite zajedno","Napravi sobu i pošalji kod. Drugari su na mapi uživo, i vidiš ko vozi, ko stoji i ko je bez signala."),
+           ("map","Rute i offline mape","Tvoje rute i staze zajednice sa profilom visine, uvoz i izvoz GPX, i mapa za kraj bez signala."),
+           ("shield","Bezbednost","SOS SMS sa tačnim koordinatama, upozorenja za zalazak, gorivo i skretanje, i nazad na start tvojim tragom."),
+           ("wrench","Servisna knjižica","Filter vazduha, ulje i kaiš varijatora po kilometraži, sa podsetnikom kad dođe vreme.")],
+  s_id="slike", s_kicker="Iz aplikacije", s_h2="Kako <em>izgleda</em>", s_aria="Snimci ekrana, prevuci levo i desno",
+  shots=[("snimanje","Snimanje vožnje","Mapa dok snimanje traje: brzina, pređeni put, vreme i visina na tabli"),
+         ("pin","Pin jednim dodirom","Postavljanje pina Blato / voda sa brzim izborom opisa"),
+         ("rezime","Rezime i slika za deljenje","Rezime vožnje sa stazom, dužinom, vremenom i usponom"),
+         ("rute","Tvoje rute","Lista ruta sa težinom, dužinom i profilom visine"),
+         ("ruta-meni","Zajednica, sobe i GPX","Meni rute: objavi u zajednici, napravi sobu, offline mapa, GPX"),
+         ("sos","SOS sa lokacijom","SOS prozor sa koordinatama i dugmetom za slanje SMS-a"),
+         ("servis","Servisna knjižica","Servisna knjižica sa kilometražom za filter, ulje i kaiš"),
+         ("meni","Nazad na start i offline mapa","Meni sa opcijama: nazad na start, meri daljinu, offline mapa, servis")],
+  c_kicker="Posle vožnje", c_h2="Pokaži gde si <em>bio</em>",
+  c_lead="Od svake ture aplikacija napravi karticu sa stazom, kilometražom, usponom i brzinom. Pošalji je društvu ili na društvene mreže jednim dodirom.",
+  c_note="Početak i kraj staze se ne prikazuju, da se ne vidi gde živiš ili parkiraš.",
+  c_alt="Kartica vožnje: Rudnik – vidikovac, 8 km, uspon 364 m",
+  p_id="privatnost", p_kicker="Privatnost", p_h2="Tvoja vožnja je <em>tvoja</em>",
+  promise=[("Nema reklama ni praćenja","Nema analitike, reklamnih biblioteka i ne prodajemo podatke."),
+           ("Lokacija ostaje u telefonu","U oblak ide samo ruta koju sačuvaš dok si prijavljen, ili dok si u grupnoj vožnji."),
+           ("Brisanje u dva dodira","Profil → Obriši nalog briše nalog i sve podatke u oblaku odmah.")],
+  privacy="politika-privatnosti/", privacy_l="Politika privatnosti", delete="brisanje-naloga/", delete_l="Brisanje naloga i podataka",
+  n_kicker="Šta je novo", n_h2="Uskoro <em>verzija 1.2</em>",
+  n_lead="Novi izgled „Topografija”, engleski jezik, veći brzinomer i tri puta manja aplikacija.", n_link="Sve novosti",
+  q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
+  faq=[("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
+       ("Da li radi bez interneta?","Da. Snimanje vožnje, pinovi, SOS poruka i nazad na start rade bez interneta. Mapu za kraj gde voziš skineš unapred, preko menija Offline mapa. Za grupnu vožnju i zajednicu treba signal."),
+       ("Da li mi treba nalog?","Ne za snimanje i čuvanje ruta u telefonu. Nalog (besplatan) treba za grupne sobe, objavu ruta u zajednici i čuvanje ruta u oblaku."),
+       ("Da li troši bateriju?","GPS troši bateriju kao i svaka navigacija. Aplikacija koristi lokaciju u pozadini samo dok snimaš turu, i tada se vidi obaveštenje „Snimanje ture je aktivno”."),
+       ("Ima li verzija za iPhone?","Za sada samo Android."),
+       ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
+  end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
+  foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("novosti/","Šta je novo"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
+  news_path="novosti/",
+ ),
+ "en": dict(
+  lang="en", base="en/", up="../", other="../", other_lang="sr", other_label="SR", home="./",
+  title="ATV Offroad – trail map for ATVs, side-by-sides and dirt bikes",
+  desc="Record quad trails, ride with friends live, drop pins and send SOS. Works offline. Free Android app, no ads.",
+  og_title="ATV Offroad – trail map for quads", og_desc="Record rides, share trails, ride as a group. Even offline.",
+  skip="Skip to content", home_label="ATV Offroad, home", nav_label="Main menu",
+  nav=[("#features","Features"),("#screens","Screens"),("#privacy","Privacy"),("whats-new/","What's new")],
+  kicker="Android app for off-road riding",
+  h1="Record trails.<br><em>Ride with your crew.</em>",
+  lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
+  get="Get it on", more="See what it does",
+  qr="Scan with your phone to get it",
+  facts=[("phone","Android"),("ban","No ads"),("wifioff","Works offline"),("check","Free")],
+  hud=dict(dist="Distance", time="Time", alt="Altitude", rec="Rec", pin="Pin", pause="Pause", finish="Finish & save", toast="Pin placed: Mud / water", you="You"),
+  scene_label="Animation: a ride is recorded, the route draws on the map, friends ride ahead and pins appear along the way.",
+  f_id="features", f_kicker="Features", f_h2="Everything you need <em>on the trail</em>",
+  f_lead="Built for riding, not for the office: a big dashboard you can read on the move, buttons sized for gloves and a map that works deep in the woods.",
+  f_big=[("route","Record every ride","One tap and you're off. Distance, time, speed, elevation and slope on a dashboard you can read on the move. Keeps recording with the screen off.","en-snimanje"),
+         ("pin","Pins that matter","Mud, breakdown, viewpoint, hazard, fuel, tyre shop, spring, gate, winch point, parking. One tap while riding, and a warning when you get close.","en-pin")],
+  f_small=[("users","Ride together","Create a room and share the code. Friends are live on the map, and you see who is moving, who stopped and who lost signal."),
+           ("map","Routes and offline maps","Your routes and community trails with elevation profile, GPX import and export, and maps for places with no signal."),
+           ("shield","Safety","SOS text with your exact coordinates, sunset, fuel and off-route warnings, and back to start along your own track."),
+           ("wrench","Service log","Air filter, oil and CVT belt by kilometres, with a reminder when service is due.")],
+  s_id="screens", s_kicker="From the app", s_h2="How it <em>looks</em>", s_aria="Screenshots, swipe left and right",
+  shots=[("snimanje","Recording a ride","Map while recording: speed, distance, time and altitude on the dashboard"),
+         ("pin","One-tap pins","Placing a Mud / water pin with quick descriptions"),
+         ("rezime","Summary and share card","Ride summary with the trail, distance, time and climb"),
+         ("rute","Your routes","Route list with difficulty, distance and elevation profile"),
+         ("ruta-meni","Community, rooms and GPX","Route menu: publish to community, create a room, offline map, GPX"),
+         ("sos","SOS with your location","SOS sheet with coordinates and a button to send the text"),
+         ("servis","Service log","Service log with kilometres for air filter, oil and belt"),
+         ("meni","Back to start and offline maps","Options menu: back to start, measure, offline map, service")],
+  c_kicker="After the ride", c_h2="Show where <em>you went</em>",
+  c_lead="Every ride becomes a card with the trail, distance, climb and speed. Send it to your friends or post it with one tap.",
+  c_note="The start and end of the trail are hidden, so nobody sees where you live or park.",
+  c_alt="Ride card: Rudnik viewpoint, 8 km, 364 m climb",
+  p_id="privacy", p_kicker="Privacy", p_h2="Your ride is <em>yours</em>",
+  promise=[("No ads, no tracking","No analytics, no ad libraries, and we never sell data."),
+           ("Location stays on your phone","Only a route you save while signed in, or a live group ride, goes to the cloud."),
+           ("Delete in two taps","Profile → Delete account removes your account and all cloud data right away.")],
+  privacy="../politika-privatnosti/en/", privacy_l="Privacy policy", delete="delete-account/", delete_l="Delete your account and data",
+  n_kicker="What's new", n_h2="Coming soon: <em>version 1.2</em>",
+  n_lead="The new “Topography” look, English language, a bigger speedometer and an app three times smaller.", n_link="All updates",
+  q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",
+  faq=[("Is the app free?","Yes. No ads and no subscription."),
+       ("Does it work without internet?","Yes. Recording, pins, the SOS text and back to start all work offline. Download the map for your area ahead of time from the Offline map menu. Group rides and the community need a signal."),
+       ("Do I need an account?","Not to record and keep routes on your phone. A free account is needed for ride rooms, sharing routes with the community and cloud backup."),
+       ("Does it drain the battery?","GPS uses battery like any navigation app. The app uses location in the background only while you record a ride, and a notification shows while it does."),
+       ("Is there an iPhone version?","Android only for now."),
+       ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
+  end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
+  foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("whats-new/","What's new"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
+  news_path="en/whats-new/",
+ ),
+}
+
+def head(t, path, title, desc, up, extra=""):
+    alt = {"sr": SITE + path.replace("en/whats-new/", "novosti/").replace("en/", "", 1) if path.startswith("en/") else SITE + path,
+           "en": SITE + ("en/whats-new/" if path in ("novosti/", "en/whats-new/") else "en/")}
+    alt["sr"] = SITE + ("novosti/" if path in ("novosti/", "en/whats-new/") else "")
+    return f'''<!DOCTYPE html>
+<html lang="{t["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}{path}">
+<link rel="alternate" hreflang="sr" href="{alt["sr"]}">
+<link rel="alternate" hreflang="en" href="{alt["en"]}">
+<link rel="alternate" hreflang="x-default" href="{alt["en"]}">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" type="image/png" href="{up}assets/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="preload" href="{up}assets/fonts/saira-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="{t["og_title"]}">
+<meta property="og:description" content="{t["og_desc"]}">
+<meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:url" content="{SITE}{path}">
+<meta name="twitter:card" content="summary_large_image">
+{extra}<link rel="stylesheet" href="{up}assets/sajt.css">
+</head>'''
+
+def header(t, up, home, other, nav):
+    links = "".join(f'<a href="{h}">{l}</a>' for h, l in nav)
+    return f'''<body>
+<a class="skip" href="#glavno">{t["skip"]}</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34">ATV <b>OFFROAD</b></a>
+    <nav class="nav" aria-label="{t["nav_label"]}">{links}<a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></nav>
+  </div>
+</header>'''
+
+def footer(t, links, other):
+    a = "".join(f'<a href="{h}">{l}</a>' for h, l in links)
+    return f'''<footer>
+  <div class="wrap">
+    <span><img src="{t["_up"]}assets/logo.svg" alt="" width="22" height="22"> © 2026 ATV Offroad · Replay Studio</span>
+    <nav aria-label="{t["foot_label"]}">{a}<a href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a></nav>
+  </div>
+</footer>'''
+
+def play_btn(t, cls=""):
+    return f'<a class="btn btn-play {cls}" href="{PLAY}">{ic("play")}<span><small>{t["get"]}</small>Google Play</span></a>'
+
+def qr_card(t, up):
+    return f'<div class="qr"><img src="{up}assets/qr-play.svg" alt="" width="84" height="84"><span>{t["qr"]}</span></div>'
+
+def scene(t, up):
+    h = t["hud"]
+    pins = f'''<span class="sc-pin sc-p1" style="--at:.34">{ic("drops")}</span><span class="sc-pin sc-p2" style="--at:.72">{ic("bino")}</span>'''
+    return f'''<div class="phone hero-phone" role="img" aria-label="{t["scene_label"]}">
+  <div class="sc" data-scene>
+    <img class="sc-topo" src="{up}assets/topo-hero.svg" alt="">
+    <svg class="sc-map" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="sc-case" d="{ROUTE}" pathLength="1"/>
+      <path class="sc-line" d="{ROUTE}" pathLength="1"/>
+      <circle cx="78" cy="700" r="7" fill="#fff" stroke="#09090b" stroke-width="3"/>
+    </svg>
+    {pins}
+    <img class="sc-rider sc-f1" src="{up}assets/kacige/k2.svg" alt="">
+    <img class="sc-rider sc-f2" src="{up}assets/kacige/k3.svg" alt="">
+    <img class="sc-rider sc-me" src="{up}assets/kacige/k1.svg" alt="">
+    <div class="sc-hud">
+      <div class="sc-speed"><b data-v="speed">0</b><i>km/h</i></div>
+      <div><small>{h["dist"]}</small><b><span data-v="dist">0.00</span><i>km</i></b></div>
+      <div><small>{h["time"]}</small><b data-v="time">00:00</b></div>
+      <div><small>{h["alt"]}</small><b><span data-v="alt">412</span><i>m</i></b></div>
+      <p><span class="sc-rec">● {h["rec"]}</span><span class="sc-gps">● GPS ±4m</span></p>
+    </div>
+    <div class="sc-toast"><span>✓</span>{h["toast"]}</div>
+    <div class="sc-bar"><span class="sc-btn">{ic("pin")}{h["pin"]}</span><span class="sc-btn sc-pause">II {h["pause"]}</span><span class="sc-btn sc-fin">■ {h["finish"]}</span></div>
+  </div>
+</div>'''
+
+def index(t):
+    up = t["up"]; t["_up"] = up
+    L = t["lang"]
+    ld = {"@context":"https://schema.org","@type":"MobileApplication","name":"ATV Offroad","operatingSystem":"Android",
+          "applicationCategory":"TravelApplication","inLanguage":["sr","en"],"description":t["desc"],
+          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"Replay Studio"},
+          "url":SITE+t["base"],"installUrl":PLAY}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    facts = "".join(f'<li>{ic(i)}{l}</li>' for i, l in t["facts"])
+    big = "".join(f'''<article class="card big">
+        <div class="txt"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></div>
+        <div class="peek"><img src="{up}assets/slike/{img}.webp" alt="" width="780" height="1688" loading="lazy"></div>
+      </article>''' for i, h, p, img in t["f_big"])
+    small = "".join(f'<article class="card"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></article>' for i, h, p in t["f_small"])
+    shots = "".join(f'<figure><img src="{up}assets/slike/{L}-{n}.webp" alt="{a}" width="780" height="1688" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c, a in t["shots"])
+    promise = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in t["promise"])
+    faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t["faq"])
+    news = t["news_path"].replace("en/", "") if L == "en" else t["news_path"]
+    html = head(t, t["base"], t["title"], t["desc"], up, extra) + "\n" + header(t, up, t["home"], t["other"], t["nav"]) + f'''
+
+<main id="glavno">
+<section class="hero">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <div class="label">{t["kicker"]}</div>
+      <h1>{t["h1"]}</h1>
+      <p class="lead">{t["lead"]}</p>
+      <div class="cta">
+        {play_btn(t)}
+        <a class="btn btn-ghost" href="#{t["f_id"]}">{t["more"]}</a>
+      </div>
+      {qr_card(t, up)}
+    </div>
+    <div class="hero-art">{scene(t, up)}</div>
+  </div>
+  <div class="wrap"><ul class="facts">{facts}</ul></div>
+</section>
+
+<section id="{t["f_id"]}">
+  <div class="wrap">
+    <div class="label">{t["f_kicker"]}</div>
+    <h2>{t["f_h2"]}</h2>
+    <p class="lead">{t["f_lead"]}</p>
+    <div class="bento">{big}{small}</div>
+  </div>
+</section>
+
+<section id="{t["s_id"]}" class="alt">
+  <div class="wrap">
+    <div class="label">{t["s_kicker"]}</div>
+    <h2>{t["s_h2"]}</h2>
+  </div>
+  <div class="shots" tabindex="0" role="region" aria-label="{t["s_aria"]}">{shots}</div>
+</section>
+
+<section class="band">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="wrap split">
+    <div>
+      <div class="label">{t["c_kicker"]}</div>
+      <h2>{t["c_h2"]}</h2>
+      <p class="lead">{t["c_lead"]}</p>
+      <p class="muted">{t["c_note"]}</p>
+    </div>
+    <img class="ridecard" src="{up}assets/slike/{L}-kartica.webp" alt="{t["c_alt"]}" width="656" height="820" loading="lazy">
+  </div>
+</section>
+
+<section id="{t["p_id"]}">
+  <div class="wrap">
+    <div class="label">{t["p_kicker"]}</div>
+    <h2>{t["p_h2"]}</h2>
+    <div class="promise">{promise}</div>
+    <div class="links">
+      <a class="btn btn-ghost" href="{t["privacy"]}">{t["privacy_l"]}</a>
+      <a class="btn btn-ghost" href="{t["delete"]}">{t["delete_l"]}</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap news-teaser">
+    <div>
+      <div class="label">{t["n_kicker"]}</div>
+      <h2>{t["n_h2"]}</h2>
+      <p class="lead">{t["n_lead"]}</p>
+    </div>
+    <a class="btn btn-ghost" href="{news}">{t["n_link"]} {ic("arrow")}</a>
+  </div>
+</section>
+
+<section id="{t["q_id"]}">
+  <div class="wrap faq">
+    <div class="label">{t["q_kicker"]}</div>
+    <h2>{t["q_h2"]}</h2>
+    {faq}
+  </div>
+</section>
+
+<section class="final">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="final-logo" src="{up}assets/logo.svg" alt="" width="96" height="96">
+    <h2>{t["end_h2"]}</h2>
+    <p class="lead">{t["end_lead"]}</p>
+    <div class="final-cta">{play_btn(t)}{qr_card(t, up)}</div>
+  </div>
+</section>
+</main>
+
+{footer(t, t["foot"], t["other"])}
+<script src="{up}assets/vrteska.js" defer></script>
+<script src="{up}assets/scena.js" defer></script>
+</body>
+</html>
+'''
+    out = os.path.join(ROOT, t["base"], "index.html")
+    open(out, "w", encoding="utf-8").write(html)
+
+NEWS = {
+ "sr": dict(path="novosti/", up="../", title="Šta je novo – ATV Offroad", desc="Novosti i izmene u aplikaciji ATV Offroad, po verzijama.",
+   h1="Šta je <em>novo</em>", lead="Sve izmene u aplikaciji, od najnovije.", home="../", other="../en/whats-new/",
+   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),(f"mailto:{MAIL}","Kontakt")],
+   nav=[("../#funkcije","Funkcije"),("../#slike","Slike")],
+   back="← Nazad na početnu",
+   rel=[("1.2","U pripremi","Uskoro na Google Play", [
+      ("Engleski jezik","Aplikacija je na srpskom i engleskom. Jezik biraš pri prvom pokretanju, a menjaš ga u profilu. I obaveštenja stižu na tvom jeziku."),
+      ("Novi izgled „Topografija”","Tamne tople boje, izohipse u prozorima, uske cifre koje se čitaju u vožnji i jedna amber boja za sva glavna dugmad."),
+      ("Veći brzinomer","Brzina je krupno levo, a pored nje pređeni put, vreme i visina. Nagib i GPS su u donjem redu."),
+      ("Nova slika vožnje","Kartica za deljenje sa izohipsama, ogromnim kilometrima i tri podatka: vožnja, uspon i maksimalna brzina."),
+      ("Novi pinovi i ruta","Pin je tamna kapljica sa ikonicom u boji, a linija rute ima tamni obod da se vidi i na svetloj mapi."),
+      ("Noćna mapa","Novi sloj mape za vožnju po mraku."),
+      ("Tri puta manja","APK je sa 13 MB pao na 3,3 MB, a aplikacija se brže pokreće.")]),
+     ("1.1","Prva verzija","", [
+      ("Snimanje vožnje","Pređeni put, vreme, brzina, visina i nagib, i snimanje sa ugašenim ekranom."),
+      ("Grupna vožnja","Soba sa kodom, drugari uživo na mapi i poziv u pomoć celoj sobi."),
+      ("Pinovi, rute i zajednica","Pinovi za teren, zvanične tačke, uvoz i izvoz GPX i objava ruta u zajednici."),
+      ("Bezbednost i servis","SOS SMS sa lokacijom, upozorenja, nazad na start i servisna knjižica.")])]),
+ "en": dict(path="en/whats-new/", up="../../", title="What's new – ATV Offroad", desc="Updates and changes in the ATV Offroad app, by version.",
+   h1="What's <em>new</em>", lead="Every change in the app, newest first.", home="../", other="../../novosti/",
+   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),(f"mailto:{MAIL}","Contact")],
+   nav=[("../#features","Features"),("../#screens","Screens")],
+   back="← Back to home",
+   rel=[("1.2","In the works","Coming soon to Google Play", [
+      ("English language","The app speaks Serbian and English. Pick your language on first launch and change it in your profile. Notifications arrive in your language too."),
+      ("New “Topography” look","Warm dark colours, contour lines in every sheet, narrow digits you can read while riding and one amber colour for every main button."),
+      ("Bigger speedometer","Speed sits large on the left, with distance, time and altitude next to it. Slope and GPS are on the bottom row."),
+      ("New ride card","A share card with contour lines, huge kilometres and three numbers: ride time, climb and top speed."),
+      ("New pins and route line","Pins are dark drops with a coloured icon, and the route line has a dark outline so it stays visible on light maps."),
+      ("Night map","A new map layer for riding after dark."),
+      ("Three times smaller","The APK went from 13 MB to 3.3 MB, and the app starts faster.")]),
+     ("1.1","First version","", [
+      ("Ride recording","Distance, time, speed, elevation and slope, and recording with the screen off."),
+      ("Group rides","A room with a code, friends live on the map and a call for help to the whole room."),
+      ("Pins, routes and community","Trail pins, official points, GPX import and export and sharing routes with the community."),
+      ("Safety and service","SOS text with your location, warnings, back to start and a service log.")])]),
+}
+
+def news(L):
+    t = dict(T[L]); n = NEWS[L]; up = n["up"]; t["_up"] = up
+    t["other_lang"] = "en" if L == "sr" else "sr"
+    rels = ""
+    for ver, tag, sub, items in n["rel"]:
+        li = "".join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in items)
+        sub_html = f'<span class="muted">{sub}</span>' if sub else ""
+        rels += f'''<article class="rel">
+  <div class="rel-head"><span class="ver">{ver}</span><span class="tag">{tag}</span>{sub_html}</div>
+  <ul>{li}</ul>
+</article>'''
+    html = head(t, n["path"], n["title"], n["desc"], up) + "\n" + header(t, up, n["home"], n["other"], n["nav"]) + f'''
+<main id="glavno" class="doc news">
+<div class="label">ATV Offroad</div>
+<h1>{n["h1"]}</h1>
+<p class="lead">{n["lead"]}</p>
+{rels}
+<p style="margin-top:40px">{play_btn(t)}</p>
+<p class="muted"><a href="{n["home"]}">{n["back"]}</a></p>
+</main>
+{footer(t, n["foot"], n["other"])}
+</body>
+</html>
+'''
+    d = os.path.join(ROOT, n["path"]); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+
+for L in ("sr", "en"):
+    index(T[L]); news(L)
+print("ok")

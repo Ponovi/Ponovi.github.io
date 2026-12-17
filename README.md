@@ -4,10 +4,24 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 
 | Strana | Putanja |
 |---|---|
-| Početna (srpski) | `index.html` |
-| Početna (engleski) | `en/index.html` |
-| Politika privatnosti | `politika-privatnosti/` i `politika-privatnosti/en/` |
-| Brisanje naloga (link za Google Play) | `brisanje-naloga/` i `en/delete-account/` |
+| Početna | `index.html`, `en/index.html` |
+| Šta je novo | `novosti/`, `en/whats-new/` |
+| Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
+| Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 
-Čist HTML i CSS, bez builda. Izmeni fajl na GitHubu i sajt se osveži za minut.
-Slike su u `assets/slike/`, stil u `assets/sajt.css`.
+Čist HTML i CSS, bez builda. GitHub objavi svaku izmenu za minut.
+
+- Početna i „Šta je novo” se prave iz `_izvor/gen.py` (oba jezika iz jednog šablona):
+  izmeni tekst tamo pa pokreni `python3 _izvor/gen.py`. Folder `_izvor` se ne objavljuje.
+- Stil: `assets/sajt.css`. Animacija na vrhu: `assets/scena.js`. Vrteška slika: `assets/vrteska.js`.
+- Snimci ekrana: `assets/slike/` (`sr-*` i `en-*`, 780×1688).
+
+## Sopstveni domen (npr. atvoffroad.rs)
+
+1. Kupi domen kod bilo kog registra.
+2. U DNS podešavanjima domena dodaj četiri A zapisa za `@`:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+   i CNAME zapis `www` → `ponovi.github.io`.
+3. U ovom repou: Settings → Pages → Custom domain, upiši domen i sačuvaj.
+   Kad se pojavi kvačica, uključi „Enforce HTTPS”.
+4. Javi Claude-u da zameni `https://ponovi.github.io/` novim domenom u stranama i u sitemap.xml.
