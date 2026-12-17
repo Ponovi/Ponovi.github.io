@@ -2,11 +2,17 @@
 # Pokretanje iz korena repoa:  python3 _izvor/gen.py
 # Folder _izvor GitHub Pages ne objavljuje.
 import json, os
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY = "https://play.google.com/store/apps/details?id=com.atv.offroad"
 MAIL = "replay34300@gmail.com"
 SITE = "https://ponovi.github.io/"
+# Dok aplikacija nije javno na Google Play-u, dugmad vode na prijavu za testere.
+# Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
+PLAY_LIVE = False
+# Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
+INSTAGRAM = None
 
 ICONS = {
  "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>',
@@ -23,6 +29,8 @@ ICONS = {
  "spark": '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
  "drops": '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
  "bino": '<path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M22 16H2"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/>',
+ "insta": '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+ "mail": '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
  "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 }
 def ic(name, cls=""):
@@ -43,6 +51,15 @@ T = {
   h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
   lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
   get="Preuzmi na", more="Šta sve ume",
+  soon="Uskoro na Google Play", tester_btn="Postani tester",
+  t_id="tester", t_kicker="Rani pristup", t_h2="Vozi pre <em>svih ostalih</em>",
+  t_lead="Pre izlaska na Google Play tražimo vozače koji će aplikaciju testirati na terenu. Besplatno je, a tvoje primedbe ulaze u sledeću verziju.",
+  t_steps=[("Pošalji nam Gmail","Adresu sa kojom ulaziš na Google Play na telefonu. Samo za poziv u test, nigde je ne objavljujemo."),
+           ("Stiže ti poziv","Link za test na Google Play-u. Otvoriš ga na telefonu i klikneš „Postani tester”."),
+           ("Instaliraj i vozi","Aplikacija se instalira i ažurira kao svaka druga. Ostani u testu bar 14 dana.")],
+  t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail za Google Play: \nTelefon (model): \nŠta vozim: \n",
+  t_cta="Prijavi se mejlom", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
+  insta_l="Instagram",
   qr="Skeniraj telefonom i preuzmi",
   facts=[("phone","Android"),("ban","Bez reklama"),("wifioff","Radi bez interneta"),("check","Besplatno")],
   hud=dict(dist="Pređeno", time="Vreme", alt="Visina", rec="Snima", pin="Pin", pause="Pauza", finish="Završi i sačuvaj", toast="Postavljen pin: Blato / voda", you="Ti"),
@@ -76,13 +93,15 @@ T = {
   n_kicker="Šta je novo", n_h2="Uskoro <em>verzija 1.2</em>",
   n_lead="Novi izgled „Topografija”, engleski jezik, veći brzinomer i tri puta manja aplikacija.", n_link="Sve novosti",
   q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
-  faq=[("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
+  faq=[("Kada izlazi na Google Play?","Čim prođe test sa vozačima. Do tada je možeš dobiti pre svih, ako se prijaviš kao tester."),
+       ("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
        ("Da li radi bez interneta?","Da. Snimanje vožnje, pinovi, SOS poruka i nazad na start rade bez interneta. Mapu za kraj gde voziš skineš unapred, preko menija Offline mapa. Za grupnu vožnju i zajednicu treba signal."),
        ("Da li mi treba nalog?","Ne za snimanje i čuvanje ruta u telefonu. Nalog (besplatan) treba za grupne sobe, objavu ruta u zajednici i čuvanje ruta u oblaku."),
        ("Da li troši bateriju?","GPS troši bateriju kao i svaka navigacija. Aplikacija koristi lokaciju u pozadini samo dok snimaš turu, i tada se vidi obaveštenje „Snimanje ture je aktivno”."),
        ("Ima li verzija za iPhone?","Za sada samo Android."),
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
+  end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
   foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("novosti/","Šta je novo"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
@@ -97,6 +116,15 @@ T = {
   h1="Record trails.<br><em>Ride with your crew.</em>",
   lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
   get="Get it on", more="See what it does",
+  soon="Coming soon to Google Play", tester_btn="Become a tester",
+  t_id="tester", t_kicker="Early access", t_h2="Ride it <em>before anyone else</em>",
+  t_lead="Before launch on Google Play we are looking for riders to test the app on real trails. It is free, and your feedback goes into the next version.",
+  t_steps=[("Send us your Gmail","The address you use for Google Play on your phone. Only for the test invite, we never publish it."),
+           ("Get the invite","A Google Play test link. Open it on your phone and tap “Become a tester”."),
+           ("Install and ride","The app installs and updates like any other. Stay in the test for at least 14 days.")],
+  t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail for Google Play: \nPhone (model): \nWhat I ride: \n",
+  t_cta="Sign up by email", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
+  insta_l="Instagram",
   qr="Scan with your phone to get it",
   facts=[("phone","Android"),("ban","No ads"),("wifioff","Works offline"),("check","Free")],
   hud=dict(dist="Distance", time="Time", alt="Altitude", rec="Rec", pin="Pin", pause="Pause", finish="Finish & save", toast="Pin placed: Mud / water", you="You"),
@@ -130,13 +158,15 @@ T = {
   n_kicker="What's new", n_h2="Coming soon: <em>version 1.2</em>",
   n_lead="The new “Topography” look, English language, a bigger speedometer and an app three times smaller.", n_link="All updates",
   q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",
-  faq=[("Is the app free?","Yes. No ads and no subscription."),
+  faq=[("When does it launch on Google Play?","As soon as testing with riders is done. Until then you can get it early by signing up as a tester."),
+       ("Is the app free?","Yes. No ads and no subscription."),
        ("Does it work without internet?","Yes. Recording, pins, the SOS text and back to start all work offline. Download the map for your area ahead of time from the Offline map menu. Group rides and the community need a signal."),
        ("Do I need an account?","Not to record and keep routes on your phone. A free account is needed for ride rooms, sharing routes with the community and cloud backup."),
        ("Does it drain the battery?","GPS uses battery like any navigation app. The app uses location in the background only while you record a ride, and a notification shows while it does."),
        ("Is there an iPhone version?","Android only for now."),
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
+  end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
   foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("whats-new/","What's new"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
@@ -162,9 +192,15 @@ def head(t, path, title, desc, up, extra=""):
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preload" href="{up}assets/fonts/saira-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ATV Offroad">
+<meta property="og:locale" content="{"sr_RS" if t["lang"] == "sr" else "en_US"}">
+<meta property="og:locale:alternate" content="{"en_US" if t["lang"] == "sr" else "sr_RS"}">
 <meta property="og:title" content="{t["og_title"]}">
 <meta property="og:description" content="{t["og_desc"]}">
 <meta property="og:image" content="{SITE}assets/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="{t["og_title"]}">
 <meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="stylesheet" href="{up}assets/sajt.css">
@@ -183,6 +219,8 @@ def header(t, up, home, other, nav):
 
 def footer(t, links, other):
     a = "".join(f'<a href="{h}">{l}</a>' for h, l in links)
+    if INSTAGRAM:
+        a += f'<a class="insta" href="https://www.instagram.com/{INSTAGRAM}/" rel="me">{ic("insta")}{t["insta_l"]}</a>'
     return f'''<footer>
   <div class="wrap">
     <span><img src="{t["_up"]}assets/logo.svg" alt="" width="22" height="22"> © 2026 ATV Offroad · Replay Studio</span>
@@ -190,10 +228,14 @@ def footer(t, links, other):
   </div>
 </footer>'''
 
-def play_btn(t, cls=""):
+def play_btn(t, cls="", home=""):
+    if not PLAY_LIVE:
+        return f'<a class="btn btn-play {cls}" href="{home}#{t["t_id"]}">{ic("play")}<span><small>{t["soon"]}</small>{t["tester_btn"]}</span></a>'
     return f'<a class="btn btn-play {cls}" href="{PLAY}">{ic("play")}<span><small>{t["get"]}</small>Google Play</span></a>'
 
 def qr_card(t, up):
+    if not PLAY_LIVE:
+        return ""  # QR vodi na Play listing, koji još ne postoji
     return f'<div class="qr"><img src="{up}assets/qr-play.svg" alt="" width="84" height="84"><span>{t["qr"]}</span></div>'
 
 def scene(t, up):
@@ -229,7 +271,9 @@ def index(t):
     ld = {"@context":"https://schema.org","@type":"MobileApplication","name":"ATV Offroad","operatingSystem":"Android",
           "applicationCategory":"TravelApplication","inLanguage":["sr","en"],"description":t["desc"],
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"Replay Studio"},
-          "url":SITE+t["base"],"installUrl":PLAY}
+          "url":SITE+t["base"]}
+    if PLAY_LIVE: ld["installUrl"] = PLAY
+    if INSTAGRAM: ld["sameAs"] = [f"https://www.instagram.com/{INSTAGRAM}/"]
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     facts = "".join(f'<li>{ic(i)}{l}</li>' for i, l in t["facts"])
     big = "".join(f'''<article class="card big">
@@ -239,6 +283,21 @@ def index(t):
     small = "".join(f'<article class="card"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></article>' for i, h, p in t["f_small"])
     shots = "".join(f'<figure><img src="{up}assets/slike/{L}-{n}.webp" alt="{a}" width="780" height="1688" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c, a in t["shots"])
     promise = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in t["promise"])
+    steps = "".join(f'<li><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
+    mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
+    tester = "" if PLAY_LIVE else f'''
+<section id="{t["t_id"]}" class="band tester">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="label">{t["t_kicker"]}</div>
+    <h2>{t["t_h2"]}</h2>
+    <p class="lead">{t["t_lead"]}</p>
+    <ol class="steps">{steps}</ol>
+    <div class="cta"><a class="btn btn-play" href="{mailto}">{ic("mail")}<span><small>{MAIL}</small>{t["t_cta"]}</span></a></div>
+    <p class="muted">{t["t_note"]}</p>
+  </div>
+</section>
+'''
     faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t["faq"])
     news = t["news_path"].replace("en/", "") if L == "en" else t["news_path"]
     html = head(t, t["base"], t["title"], t["desc"], up, extra) + "\n" + header(t, up, t["home"], t["other"], t["nav"]) + f'''
@@ -304,6 +363,7 @@ def index(t):
   </div>
 </section>
 
+{tester}
 <section class="alt">
   <div class="wrap news-teaser">
     <div>
@@ -328,7 +388,7 @@ def index(t):
   <div class="wrap">
     <img class="final-logo" src="{up}assets/logo.svg" alt="" width="96" height="96">
     <h2>{t["end_h2"]}</h2>
-    <p class="lead">{t["end_lead"]}</p>
+    <p class="lead">{t["end_lead"] if PLAY_LIVE else t["end_lead_soon"]}</p>
     <div class="final-cta">{play_btn(t)}{qr_card(t, up)}</div>
   </div>
 </section>
@@ -399,7 +459,7 @@ def news(L):
 <h1>{n["h1"]}</h1>
 <p class="lead">{n["lead"]}</p>
 {rels}
-<p style="margin-top:40px">{play_btn(t)}</p>
+<p style="margin-top:40px">{play_btn(t, home=n["home"])}</p>
 <p class="muted"><a href="{n["home"]}">{n["back"]}</a></p>
 </main>
 {footer(t, n["foot"], n["other"])}
