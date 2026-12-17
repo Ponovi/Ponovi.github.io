@@ -1,4 +1,4 @@
-// Snimci ekrana se polako vrte u krug. Prst, miš ili tastatura ih zaustave, posle 3 s nastave.
+// Snimci ekrana se polako vrte u krug. Prst, miš ili tastatura ih zaustave, posle 1,5 s nastave.
 {
   const el = document.querySelector('.shots');
   if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -14,7 +14,7 @@
     el.style.scrollSnapType = 'none';
     let stoji = false, tajmer, x = el.scrollLeft;
     const stani = () => { stoji = true; clearTimeout(tajmer); };
-    const kreni = () => { clearTimeout(tajmer); tajmer = setTimeout(() => { x = el.scrollLeft; stoji = false; }, 3000); };
+    const kreni = () => { clearTimeout(tajmer); tajmer = setTimeout(() => { x = el.scrollLeft; stoji = false; }, 1500); };
     for (const e of ['pointerenter', 'pointerdown', 'touchstart', 'focusin', 'wheel']) el.addEventListener(e, stani, { passive: true });
     for (const e of ['pointerleave', 'touchend', 'focusout']) el.addEventListener(e, kreni, { passive: true });
     let pre = 0;
