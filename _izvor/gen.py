@@ -54,11 +54,11 @@ T = {
   soon="Uskoro na Google Play", tester_btn="Postani tester",
   t_id="tester", t_kicker="Rani pristup", t_h2="Vozi pre <em>svih ostalih</em>",
   t_lead="Pre izlaska na Google Play tražimo vozače koji će aplikaciju testirati na terenu. Besplatno je, a tvoje primedbe ulaze u sledeću verziju.",
-  t_steps=[("Pošalji nam Gmail","Adresu sa kojom ulaziš na Google Play na telefonu. Samo za poziv u test, nigde je ne objavljujemo."),
+  t_steps=[("Pošalji nam Gmail","Mejlom ili porukom TESTER na Instagramu. Adresu sa kojom ulaziš na Google Play na telefonu. Samo za poziv u test, nigde je ne objavljujemo."),
            ("Stiže ti poziv","Link za test na Google Play-u. Otvoriš ga na telefonu i klikneš „Postani tester”."),
            ("Instaliraj i vozi","Aplikacija se instalira i ažurira kao svaka druga. Ostani u testu bar 14 dana.")],
   t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail za Google Play: \nTelefon (model): \nŠta vozim: \n",
-  t_cta="Prijavi se mejlom", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
+  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
   qr="Skeniraj telefonom i preuzmi",
   facts=[("phone","Android"),("ban","Bez reklama"),("wifioff","Radi bez interneta"),("check","Besplatno")],
@@ -119,11 +119,11 @@ T = {
   soon="Coming soon to Google Play", tester_btn="Become a tester",
   t_id="tester", t_kicker="Early access", t_h2="Ride it <em>before anyone else</em>",
   t_lead="Before launch on Google Play we are looking for riders to test the app on real trails. It is free, and your feedback goes into the next version.",
-  t_steps=[("Send us your Gmail","The address you use for Google Play on your phone. Only for the test invite, we never publish it."),
+  t_steps=[("Send us your Gmail","By email or a TESTER message on Instagram. The address you use for Google Play on your phone. Only for the test invite, we never publish it."),
            ("Get the invite","A Google Play test link. Open it on your phone and tap “Become a tester”."),
            ("Install and ride","The app installs and updates like any other. Stay in the test for at least 14 days.")],
   t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail for Google Play: \nPhone (model): \nWhat I ride: \n",
-  t_cta="Sign up by email", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
+  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
   insta_l="Instagram",
   qr="Scan with your phone to get it",
   facts=[("phone","Android"),("ban","No ads"),("wifioff","Works offline"),("check","Free")],
@@ -285,6 +285,7 @@ def index(t):
     promise = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in t["promise"])
     steps = "".join(f'<li><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
+    ig_btn = f'<a class="btn btn-ghost" href="https://ig.me/m/{INSTAGRAM}">{ic("insta")}{t["t_ig"]}</a>' if INSTAGRAM else ""
     tester = "" if PLAY_LIVE else f'''
 <section id="{t["t_id"]}" class="band tester">
   <div class="topo" aria-hidden="true"></div>
@@ -293,7 +294,7 @@ def index(t):
     <h2>{t["t_h2"]}</h2>
     <p class="lead">{t["t_lead"]}</p>
     <ol class="steps">{steps}</ol>
-    <div class="cta"><a class="btn btn-play" href="{mailto}">{ic("mail")}<span><small>{MAIL}</small>{t["t_cta"]}</span></a></div>
+    <div class="cta"><a class="btn btn-play" href="{mailto}">{ic("mail")}<span><small>{MAIL}</small>{t["t_cta"]}</span></a>{ig_btn}</div>
     <p class="muted">{t["t_note"]}</p>
   </div>
 </section>
