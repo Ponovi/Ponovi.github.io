@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY = "https://play.google.com/store/apps/details?id=com.atv.offroad"
 MAIL = "replay34300@gmail.com"
-SITE = "https://ponovi.github.io/"
+SITE = "https://atvoffroad.rs/"
 # Dok aplikacija nije javno na Google Play-u, dugmad vode na prijavu za testere.
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
