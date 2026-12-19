@@ -12,7 +12,7 @@ SITE = "https://ponovi.github.io/"
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
-INSTAGRAM = None
+INSTAGRAM = "atvoffroad.rs"
 
 ICONS = {
  "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>',
