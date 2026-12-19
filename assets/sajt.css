@@ -217,7 +217,7 @@ footer a:hover{color:var(--ink)}
 .steps strong{display:block;color:var(--ink);margin-bottom:4px}
 .steps span{color:var(--mute);font-size:15px}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-.tester .cta{margin-bottom:14px}
+.tester .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .tester .btn-play small{text-transform:none;letter-spacing:0}
 footer a.insta{display:inline-flex;align-items:center;gap:6px}
 footer a.insta svg{width:16px;height:16px}
