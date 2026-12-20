@@ -25,3 +25,12 @@
     });
   }
 }
+
+// „Pošalji drugaru”: telefon otvara svoj meni za deljenje; računar kopira link.
+for (const b of document.querySelectorAll('[data-share]')) {
+  b.addEventListener('click', async () => {
+    const { url, text, ok } = b.dataset;
+    if (navigator.share) { try { await navigator.share({ text, url }); } catch { /* korisnik je odustao */ } return; }
+    try { await navigator.clipboard.writeText(text + ' ' + url); b.lastChild.textContent = ok; } catch { location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); }
+  });
+}

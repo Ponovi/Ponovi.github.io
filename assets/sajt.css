@@ -236,3 +236,7 @@ footer a:hover{color:var(--ink)}
 .f-note,.f-alt{grid-column:1/-1;margin:0;font-size:14px}
 @media(max-width:860px){.prijava{grid-template-columns:minmax(0,1fr)}}
 .tester .f-alt+.muted{margin-top:18px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:22px}
+.share p{flex:1 1 100%;margin:0 0 4px}
+.share .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(min-width:861px){.share .vb{display:none}}

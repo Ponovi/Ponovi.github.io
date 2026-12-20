@@ -65,7 +65,7 @@ T = {
   f_email="Gmail za Google Play", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
   f_send="Prijavi me", f_sending="Šaljem…", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši mejlom.",
   f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije mejlom ili porukom:",
-  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
+  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti, treba im 12 vozača:", share_ok="Link je kopiran.", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
   foot_about="Besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom. Snimaj staze, vozi sa ekipom i budi bezbedan i tamo gde nema signala.",
   rights="Sva prava zadržana",
@@ -135,7 +135,7 @@ T = {
   f_email="Gmail for Google Play", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
   f_send="Sign me up", f_sending="Sending…", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
   f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
-  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
+  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up too, they need 12 riders:", share_ok="Link copied.", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
   insta_l="Instagram",
   foot_about="A free Android app for riding quads, side-by-sides and dirt bikes. Record trails, ride with your crew and stay safe even where there is no signal.",
   rights="All rights reserved",
@@ -324,7 +324,11 @@ def index(t):
     <p class="lead">{t["t_lead"]}</p>
     <ol class="steps">{steps}</ol>
     {form if TESTER_FORM else f'<div class="cta"><a class="btn btn-play" href="{mailto}">{ic("mail")}<span><small>{MAIL}</small>{t["t_cta"]}</span></a>{ig_btn}</div>'}
-    <p class="muted">{t["t_note"]}</p>
+    <div class="share"><p class="muted">{t["t_note"]}</p>
+      <button class="btn btn-ghost" type="button" data-share data-url="{SITE}{"en/testers/" if L == "en" else "testeri/"}" data-text="{t["share_txt"]}" data-ok="{t["share_ok"]}">{ic("users")}{t["share_l"]}</button>
+      <a class="btn btn-ghost wa" href="https://wa.me/?text={quote(t["share_txt"] + " " + SITE + ("en/testers/" if L == "en" else "testeri/"))}">WhatsApp</a>
+      <a class="btn btn-ghost vb" href="viber://forward?text={quote(t["share_txt"] + " " + SITE + ("en/testers/" if L == "en" else "testeri/"))}">Viber</a>
+    </div>
   </div>
 </section>
 '''
