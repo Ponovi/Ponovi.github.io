@@ -60,6 +60,8 @@ T = {
   t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail za Google Play: \nTelefon (model): \nŠta vozim: \n",
   t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
+  foot_about="Besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom. Snimaj staze, vozi sa ekipom i budi bezbedan i tamo gde nema signala.",
+  rights="Sva prava zadržana",
   qr="Skeniraj telefonom i preuzmi",
   facts=[("phone","Android"),("ban","Bez reklama"),("wifioff","Radi bez interneta"),("check","Besplatno")],
   hud=dict(dist="Pređeno", time="Vreme", alt="Visina", rec="Snima", pin="Pin", pause="Pauza", finish="Završi i sačuvaj", toast="Postavljen pin: Blato / voda", you="Ti"),
@@ -125,6 +127,8 @@ T = {
   t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail for Google Play: \nPhone (model): \nWhat I ride: \n",
   t_cta="Sign up by email", t_ig="DM TESTER on Instagram", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
   insta_l="Instagram",
+  foot_about="A free Android app for riding quads, side-by-sides and dirt bikes. Record trails, ride with your crew and stay safe even where there is no signal.",
+  rights="All rights reserved",
   qr="Scan with your phone to get it",
   facts=[("phone","Android"),("ban","No ads"),("wifioff","Works offline"),("check","Free")],
   hud=dict(dist="Distance", time="Time", alt="Altitude", rec="Rec", pin="Pin", pause="Pause", finish="Finish & save", toast="Pin placed: Mud / water", you="You"),
@@ -217,14 +221,19 @@ def header(t, up, home, other, nav):
   </div>
 </header>'''
 
-def footer(t, links, other):
-    a = "".join(f'<a href="{h}">{l}</a>' for h, l in links)
+def footer(t, links, other, home):
+    up = t["_up"]
+    a = "".join(f'<a href="{h}">{l}</a>' for h, l in links if not h.startswith("mailto:"))
+    chips = f'<a class="chip" href="mailto:{MAIL}">{ic("mail")}{MAIL}</a>'
     if INSTAGRAM:
-        a += f'<a class="insta" href="https://www.instagram.com/{INSTAGRAM}/" rel="me">{ic("insta")}{t["insta_l"]}</a>'
+        chips = f'<a class="chip" href="https://www.instagram.com/{INSTAGRAM}/" rel="me">{ic("insta")}@{INSTAGRAM}</a>' + chips
     return f'''<footer>
-  <div class="wrap">
-    <span><img src="{t["_up"]}assets/logo.svg" alt="" width="22" height="22"> © 2026 ATV Offroad · Replay Studio</span>
+  <div class="wrap foot">
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34" loading="lazy">ATV <b>OFFROAD</b></a>
+    <p class="foot-about">{t["foot_about"]}</p>
+    <div class="chips">{chips}</div>
     <nav aria-label="{t["foot_label"]}">{a}<a href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a></nav>
+    <p class="copy">© 2026 ATV Offroad · Replay Studio · {t["rights"]}</p>
   </div>
 </footer>'''
 
@@ -395,7 +404,7 @@ def index(t):
 </section>
 </main>
 
-{footer(t, t["foot"], t["other"])}
+{footer(t, t["foot"], t["other"], t["home"])}
 <script src="{up}assets/vrteska.js" defer></script>
 <script src="{up}assets/scena.js" defer></script>
 </body>
@@ -463,7 +472,7 @@ def news(L):
 <p style="margin-top:40px">{play_btn(t, home=n["home"])}</p>
 <p class="muted"><a href="{n["home"]}">{n["back"]}</a></p>
 </main>
-{footer(t, n["foot"], n["other"])}
+{footer(t, n["foot"], n["other"], n["home"])}
 </body>
 </html>
 '''
