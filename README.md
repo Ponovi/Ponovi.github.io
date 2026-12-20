@@ -25,3 +25,9 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 3. U ovom repou: Settings → Pages → Custom domain, upiši domen i sačuvaj.
    Kad se pojavi kvačica, uključi „Enforce HTTPS”.
 4. Javi Claude-u da zameni `https://ponovi.github.io/` novim domenom u stranama i u sitemap.xml.
+
+## Prijave testera
+
+Forma u sekciji „Rani pristup” upisuje u Supabase tabelu `tester_signups` preko RPC `tester_signup` (javni ključ, samo upis, najviše 60 prijava na sat).
+Čita ih samo admin (`admin_testers()`), a SQL je u `atv-mapa/docs/prijave_testera.sql`.
+Na sajtu piše da adrese brišemo kad aplikacija izađe: posle izlaska pokreni `delete from public.tester_signups;` i stavi `PLAY_LIVE = True`.
