@@ -201,12 +201,13 @@ def head(t, path, title, desc, up, extra=""):
 <meta property="og:locale:alternate" content="{"en_US" if t["lang"] == "sr" else "sr_RS"}">
 <meta property="og:title" content="{t["og_title"]}">
 <meta property="og:description" content="{t["og_desc"]}">
-<meta property="og:image" content="{SITE}assets/og.jpg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="500">
+<meta property="og:image" content="{SITE}assets/og-{t["lang"]}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{t["og_title"]}">
 <meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}assets/og-{t["lang"]}.jpg">
 {extra}<link rel="stylesheet" href="{up}assets/sajt.css">
 </head>'''
 
