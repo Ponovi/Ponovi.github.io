@@ -13,6 +13,10 @@ SITE = "https://atvoffroad.rs/"
 PLAY_LIVE = False
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
 INSTAGRAM = "atvoffroad.rs"
+# Forma za prijavu testera upisuje u bazu (RPC tester_signup). Dok je False, ostaju mejl i Instagram.
+TESTER_FORM = False
+SUPA_URL = "https://wsqmrljxrkhwsvngzzvx.supabase.co"
+SUPA_KEY = "sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK"  # javni ključ, isti kao u aplikaciji; baza ga pušta samo do RPC-a
 
 ICONS = {
  "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>',
@@ -58,6 +62,9 @@ T = {
            ("Stiže ti poziv","Link za test na Google Play-u. Otvoriš ga na telefonu i klikneš „Postani tester”."),
            ("Instaliraj i vozi","Aplikacija se instalira i ažurira kao svaka druga. Ostani u testu bar 14 dana.")],
   t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail za Google Play: \nTelefon (model): \nŠta vozim: \n",
+  f_email="Gmail za Google Play", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
+  f_send="Prijavi me", f_sending="Šaljem…", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši mejlom.",
+  f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije mejlom ili porukom:",
   t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
   foot_about="Besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom. Snimaj staze, vozi sa ekipom i budi bezbedan i tamo gde nema signala.",
@@ -125,6 +132,9 @@ T = {
            ("Get the invite","A Google Play test link. Open it on your phone and tap “Become a tester”."),
            ("Install and ride","The app installs and updates like any other. Stay in the test for at least 14 days.")],
   t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail for Google Play: \nPhone (model): \nWhat I ride: \n",
+  f_email="Gmail for Google Play", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
+  f_send="Sign me up", f_sending="Sending…", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
+  f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
   t_cta="Sign up by email", t_ig="DM TESTER on Instagram", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
   insta_l="Instagram",
   foot_about="A free Android app for riding quads, side-by-sides and dirt bikes. Record trails, ride with your crew and stay safe even where there is no signal.",
@@ -296,6 +306,15 @@ def index(t):
     steps = "".join(f'<li><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
     ig_btn = f'<a class="btn btn-ghost" href="https://ig.me/m/{INSTAGRAM}">{ic("insta")}{t["t_ig"]}</a>' if INSTAGRAM else ""
+    form = f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}">
+      <label class="f-email"><span>{t["f_email"]}</span><input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ime@gmail.com"></label>
+      <label><span>{t["f_phone"]} <i>{t["f_opt"]}</i></span><input name="phone" maxlength="60" placeholder="Samsung A54"></label>
+      <label><span>{t["f_vehicle"]} <i>{t["f_opt"]}</i></span><input name="vehicle" maxlength="60" placeholder="CFMOTO CForce 625"></label>
+      <button class="btn btn-play" type="submit">{ic("check")}<span>{t["f_send"]}</span></button>
+      <p class="f-msg" role="status" aria-live="polite"></p>
+      <p class="muted f-note">{t["f_privacy"]}</p>
+    </form>
+    <p class="muted f-alt">{t["f_alt"]} <a href="{mailto}">{MAIL}</a>{f' · <a href="https://ig.me/m/{INSTAGRAM}">@{INSTAGRAM}</a>' if INSTAGRAM else ""}</p>'''
     tester = "" if PLAY_LIVE else f'''
 <section id="{t["t_id"]}" class="band tester">
   <div class="topo" aria-hidden="true"></div>
@@ -304,7 +323,7 @@ def index(t):
     <h2>{t["t_h2"]}</h2>
     <p class="lead">{t["t_lead"]}</p>
     <ol class="steps">{steps}</ol>
-    <div class="cta"><a class="btn btn-play" href="{mailto}">{ic("mail")}<span><small>{MAIL}</small>{t["t_cta"]}</span></a>{ig_btn}</div>
+    {form if TESTER_FORM else f'<div class="cta"><a class="btn btn-play" href="{mailto}">{ic("mail")}<span><small>{MAIL}</small>{t["t_cta"]}</span></a>{ig_btn}</div>'}
     <p class="muted">{t["t_note"]}</p>
   </div>
 </section>
@@ -408,6 +427,7 @@ def index(t):
 {footer(t, t["foot"], t["other"], t["home"])}
 <script src="{up}assets/vrteska.js" defer></script>
 <script src="{up}assets/scena.js" defer></script>
+{f'<script src="{up}assets/prijava.js" defer></script>' if TESTER_FORM and not PLAY_LIVE else ""}
 </body>
 </html>
 '''

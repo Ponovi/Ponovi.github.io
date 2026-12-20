@@ -226,3 +226,12 @@ footer a:hover{color:var(--ink)}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
 .tester .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .tester .btn-play small{text-transform:none;letter-spacing:0}
+.prijava{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:10px}
+.prijava label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.prijava label i{font-style:normal;opacity:.7}
+.prijava input{height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#0c0c0e;color:var(--ink);font:inherit;font-size:16px}
+.prijava input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+.prijava .btn{height:56px}
+.f-msg{grid-column:1/-1;margin:0;font-weight:600;min-height:1.4em}.f-msg.ok{color:#4ade80}.f-msg.err{color:#f87171}
+.f-note,.f-alt{grid-column:1/-1;margin:0;font-size:14px}
+@media(max-width:860px){.prijava{grid-template-columns:minmax(0,1fr)}}
