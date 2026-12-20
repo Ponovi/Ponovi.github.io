@@ -5,6 +5,10 @@ import json, os
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import hashlib
+def V(name):
+    # verzija fajla u adresi (?v=...), da pretraživač ne meša staru i novu verziju posle izmene
+    return hashlib.sha1(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 PLAY = "https://play.google.com/store/apps/details?id=com.atv.offroad"
 MAIL = "replay34300@gmail.com"
 SITE = "https://ponovi.github.io/"
@@ -221,7 +225,7 @@ def head(t, path, title, desc, up, extra="", alts=None):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}assets/og-{t["lang"]}.jpg">
-{extra}<link rel="stylesheet" href="{up}assets/sajt.css">
+{extra}<link rel="stylesheet" href="{up}assets/sajt.css?v={V("sajt.css")}">
 </head>'''
 
 def header(t, up, home, other, nav):
@@ -436,10 +440,10 @@ def index(t):
 </main>
 
 {footer(t, t["foot"], t["other"], t["home"])}
-<script src="{up}assets/vrteska.js" defer></script>
-<script src="{up}assets/scena.js" defer></script>
-<script src="{up}assets/efekti.js" defer></script>
-{f'<script src="{up}assets/prijava.js" defer></script>' if TESTER_FORM and not PLAY_LIVE else ""}
+<script src="{up}assets/vrteska.js?v={V("vrteska.js")}" defer></script>
+<script src="{up}assets/scena.js?v={V("scena.js")}" defer></script>
+<script src="{up}assets/efekti.js?v={V("efekti.js")}" defer></script>
+{f'<script src="{up}assets/prijava.js?v={V("prijava.js")}" defer></script>' if TESTER_FORM and not PLAY_LIVE else ""}
 </body>
 </html>
 '''
@@ -569,6 +573,11 @@ def kit(L):
 '''
     d = os.path.join(ROOT, k["path"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+
+import re as _re
+for f in ("brisanje-naloga/index.html", "en/delete-account/index.html", "404.html"):
+    fp = os.path.join(ROOT, f); h = open(fp, encoding="utf-8").read()
+    open(fp, "w", encoding="utf-8").write(_re.sub(r'assets/sajt\.css(\?v=\w+)?"', f'assets/sajt.css?v={V("sajt.css")}"', h))
 
 for L in ("sr", "en"):
     kit(L)
