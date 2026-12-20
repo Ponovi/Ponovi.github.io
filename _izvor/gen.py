@@ -254,7 +254,7 @@ def footer(t, links, other, home):
     <p class="foot-about">{t["foot_about"]}</p>
     <div class="chips">{chips}</div>
     <nav aria-label="{t["foot_label"]}">{a}<a href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a></nav>
-    <p class="copy">© 2026 ATV Offroad · Replay Studio · {t["rights"]}</p>
+    <p class="copy">© 2026 ATV Offroad · Replay Studio · Jovan Janković, Aranđelovac · {t["rights"]}</p>
   </div>
 </footer>'''
 
@@ -300,7 +300,7 @@ def index(t):
     L = t["lang"]
     ld = {"@context":"https://schema.org","@type":"MobileApplication","name":"ATV Offroad","operatingSystem":"Android",
           "applicationCategory":"TravelApplication","inLanguage":["sr","en"],"description":t["desc"],
-          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"Replay Studio"},
+          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Jovan Janković","address":{"@type":"PostalAddress","addressLocality":"Aranđelovac","addressCountry":"RS"}},"publisher":{"@type":"Organization","name":"Replay Studio"},
           "url":SITE+t["base"]}
     if PLAY_LIVE: ld["installUrl"] = PLAY
     if INSTAGRAM: ld["sameAs"] = [f"https://www.instagram.com/{INSTAGRAM}/"]
@@ -533,7 +533,7 @@ KIT = {
    h1="Medijski <em>kit</em>", lead="Sve što ti treba da pišeš o aplikaciji ATV Offroad ili da je podeliš sa svojim klubom. Slobodno koristi.",
    short_h="Ukratko", short="ATV Offroad je besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom: snimanje staza, grupna vožnja uživo, pinovi na terenu i SOS sa lokacijom, i bez signala.",
    long_h="Duži opis", long="Aplikaciju pravi Replay Studio iz Srbije, za vozače koji idu tamo gde nema puta ni signala. Vožnja se snima jednim dodirom i radi i sa ugašenim ekranom. Ekipa vidi jedni druge na mapi u realnom vremenu, a pinovi upozoravaju na blato, kvar ili opasnost. Nema reklama ni praćenja, a lokacija ostaje u telefonu dok vozač sam ne podeli rutu.",
-   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Zatvoreni test, uskoro na Google Play"),("Autor","Replay Studio, Srbija")],
+   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Zatvoreni test, uskoro na Google Play"),("Autor","Replay Studio (Jovan Janković), Aranđelovac, Srbija")],
    logo_h="Logo i boje", logo_note="Logo ne menjaj i ne razvlači. Na svetloj pozadini stavi ga na tamnu podlogu.",
    shots_h="Snimci ekrana", shots_note="Klikni sliku za punu veličinu (780 × 1688).",
    contact_h="Kontakt", nav=[("../#funkcije","Funkcije"),("../#tester","Postani tester")],
@@ -543,7 +543,7 @@ KIT = {
    h1="Press <em>kit</em>", lead="Everything you need to write about ATV Offroad or share it with your club. Free to use.",
    short_h="In short", short="ATV Offroad is a free Android app for riding quads, side-by-sides and dirt bikes: trail recording, live group rides, trail pins and SOS with your location, even with no signal.",
    long_h="Longer description", long="The app is made by Replay Studio from Serbia, for riders who go where there is no road and no signal. A ride records with one tap and keeps going with the screen off. The crew sees each other live on the map, and pins warn about mud, breakdowns or hazards. No ads, no tracking, and location stays on the phone until the rider shares a route.",
-   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Closed testing, coming soon to Google Play"),("Made by","Replay Studio, Serbia")],
+   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Closed testing, coming soon to Google Play"),("Made by","Replay Studio (Jovan Janković), Aranđelovac, Serbia")],
    logo_h="Logo and colours", logo_note="Don't alter or stretch the logo. On light backgrounds, put it on a dark tile.",
    shots_h="Screenshots", shots_note="Click an image for full size (780 × 1688).",
    contact_h="Contact", nav=[("../#features","Features"),("../#tester","Become a tester")],

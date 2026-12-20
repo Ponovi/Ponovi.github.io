@@ -9,7 +9,7 @@ S = {
        "Za vožnju, put kojim ideš i poštovanje propisa odgovoran si ti.",
        "Ruta koju objaviš ostaje tvoja. Objavom nam dozvoljavaš da je prikazujemo drugim vozačima."],
   body=[
-   ("Ko pruža aplikaciju", "<p>Aplikaciju ATV Offroad („aplikacija”, „mi”) razvija i održava Replay Studio. Korišćenjem aplikacije prihvataš ove uslove i <a href=\"../politika-privatnosti/\">Politiku privatnosti</a>. Ako se ne slažeš, nemoj da koristiš aplikaciju.</p>"),
+   ("Ko pruža aplikaciju", "<p>Aplikaciju ATV Offroad („aplikacija”, „mi”) razvija i održava Replay Studio, odnosno fizičko lice Jovan Janković iz Aranđelovca, Srbija. Korišćenjem aplikacije prihvataš ove uslove i <a href=\"../politika-privatnosti/\">Politiku privatnosti</a>. Ako se ne slažeš, nemoj da koristiš aplikaciju.</p>"),
    ("Bezbednost na terenu", "<ul><li>Off-road vožnja je opasna. Vozi u skladu sa svojim znanjem, stanjem vozila i uslovima na terenu, sa kacigom i zaštitnom opremom.</li><li>Ne rukuj telefonom dok voziš. Pin i ostale radnje radi kad staneš ili neka ih uradi suvozač.</li><li>Mapa, rute, pinovi i upozorenja mogu biti netačni, zastareli ili nepotpuni. Teren se menja, a GPS može da greši i po nekoliko desetina metara.</li><li>SOS poruka se šalje kao obična SMS poruka i zavisi od mobilne mreže, baterije i telefona. Aplikacija ne poziva hitne službe i ne garantuje da će poruka stići. U hitnom slučaju zovi <strong>112</strong>.</li><li>Upozorenja za zalazak sunca, gorivo i skretanje sa rute su pomoć, a ne garancija.</li></ul>"),
    ("Zakoni i tuđi posed", "<p>Sam proveravaš da li smeš da voziš određenim putem. Ruta u aplikaciji ne znači da je prolaz dozvoljen. Ne vozi kroz privatne posede bez dozvole, zaštićena područja, šume i puteve gde je saobraćaj vozila zabranjen.</p>"),
    ("Nalog", "<p>Za snimanje ruta nalog nije potreban. Za grupnu vožnju, objavu ruta i čuvanje u oblaku praviš besplatan nalog. Čuvaj lozinku i ne daj nalog drugima. Aplikacija je namenjena punoletnim vozačima.</p>"),
@@ -29,7 +29,7 @@ S = {
        "You are responsible for how you ride, where you ride and for following the law.",
        "Routes you publish stay yours. By publishing, you let us show them to other riders."],
   body=[
-   ("Who provides the app", "<p>The ATV Offroad app (“the app”, “we”) is developed and maintained by Replay Studio. By using the app you accept these terms and the <a href=\"../../politika-privatnosti/en/\">Privacy policy</a>. If you do not agree, do not use the app.</p>"),
+   ("Who provides the app", "<p>The ATV Offroad app (“the app”, “we”) is developed and maintained by Replay Studio, that is, the individual Jovan Janković of Aranđelovac, Serbia. By using the app you accept these terms and the <a href=\"../../politika-privatnosti/en/\">Privacy policy</a>. If you do not agree, do not use the app.</p>"),
    ("Safety on the trail", "<ul><li>Off-road riding is dangerous. Ride within your skill, your vehicle's condition and the conditions on the ground, with a helmet and protective gear.</li><li>Do not handle your phone while riding. Drop pins and use other features when stopped, or let a passenger do it.</li><li>The map, routes, pins and warnings can be wrong, outdated or incomplete. Terrain changes, and GPS can be off by tens of metres.</li><li>The SOS message is sent as an ordinary text message and depends on the mobile network, the battery and the phone. The app does not call emergency services and does not guarantee the message arrives. In an emergency, call <strong>112</strong>.</li><li>Sunset, fuel and off-route warnings are an aid, not a guarantee.</li></ul>"),
    ("Laws and private land", "<p>It is up to you to check whether you may ride a given track. A route in the app does not mean passage is allowed. Do not ride through private land without permission, protected areas, forests or tracks closed to vehicles.</p>"),
    ("Account", "<p>You do not need an account to record routes. Group rides, publishing routes and cloud storage need a free account. Keep your password safe and do not share your account. The app is meant for adult riders.</p>"),
@@ -79,7 +79,7 @@ def terms(L, ROOT, SITE, MAIL, css_v):
 </main>
 <footer>
   <div class="wrap foot">
-    <span>© 2026 ATV Offroad · Replay Studio</span>
+    <span>© 2026 ATV Offroad · Replay Studio · Jovan Janković, Aranđelovac</span>
     <nav aria-label="{s["foot"]}">{foot}</nav>
   </div>
 </footer>
