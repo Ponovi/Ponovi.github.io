@@ -62,7 +62,7 @@ T = {
   kicker="Android aplikacija za off-road", winter="Zimsko izdanje",
   h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
   lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
-  get="Preuzmi na", more="Šta sve ume",
+  get="Preuzmi na", more="Pogledaj funkcije",
   soon="Uskoro na Google Play", tester_btn="Postani tester",
   t_id="tester", t_kicker="Rani pristup", t_h2="Vozi pre <em>svih ostalih</em>",
   t_lead="Pre izlaska na Google Play tražimo vozače koji će aplikaciju testirati na terenu. Besplatno je, a tvoje primedbe ulaze u sledeću verziju.",
@@ -89,7 +89,7 @@ T = {
            ("map","Rute i offline mape","Tvoje rute i staze zajednice sa profilom visine, uvoz i izvoz GPX, i mapa za kraj bez signala."),
            ("shield","Bezbednost","SOS SMS sa tačnim koordinatama, upozorenja za zalazak, gorivo i skretanje, i nazad na start tvojim tragom."),
            ("wrench","Servisna knjižica","Filter vazduha, ulje i kaiš varijatora po kilometraži, sa podsetnikom kad dođe vreme.")],
-  s_id="slike", s_kicker="Iz aplikacije", s_h2="Kako <em>izgleda</em>", s_aria="Snimci ekrana, prevuci levo i desno",
+  s_id="slike", s_kicker="Ekrani", s_h2="Iz <em>aplikacije</em>", s_aria="Snimci ekrana, prevuci levo i desno",
   shots=[("snimanje","Snimanje vožnje","Mapa dok snimanje traje: brzina, pređeni put, vreme i visina na tabli"),
          ("pin","Pin jednim dodirom","Postavljanje pina Blato / voda sa brzim izborom opisa"),
          ("rezime","Rezime i slika za deljenje","Rezime vožnje sa stazom, dužinom, vremenom i usponom"),
@@ -133,7 +133,7 @@ T = {
   kicker="Android app for off-road riding", winter="Winter edition",
   h1="Record trails.<br><em>Ride with your crew.</em>",
   lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
-  get="Get it on", more="See what it does",
+  get="Get it on", more="See the features",
   soon="Coming soon to Google Play", tester_btn="Become a tester",
   t_id="tester", t_kicker="Early access", t_h2="Ride it <em>before anyone else</em>",
   t_lead="Before launch on Google Play we are looking for riders to test the app on real trails. It is free, and your feedback goes into the next version.",
@@ -160,7 +160,7 @@ T = {
            ("map","Routes and offline maps","Your routes and community trails with elevation profile, GPX import and export, and maps for places with no signal."),
            ("shield","Safety","SOS text with your exact coordinates, sunset, fuel and off-route warnings, and back to start along your own track."),
            ("wrench","Service log","Air filter, oil and CVT belt by kilometres, with a reminder when service is due.")],
-  s_id="screens", s_kicker="From the app", s_h2="How it <em>looks</em>", s_aria="Screenshots, swipe left and right",
+  s_id="screens", s_kicker="Screens", s_h2="Inside <em>the app</em>", s_aria="Screenshots, swipe left and right",
   shots=[("snimanje","Recording a ride","Map while recording: speed, distance, time and altitude on the dashboard"),
          ("pin","One-tap pins","Placing a Mud / water pin with quick descriptions"),
          ("rezime","Summary and share card","Ride summary with the trail, distance, time and climb"),
@@ -307,7 +307,11 @@ def index(t):
     import re
     faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",ans)}} for q, ans in t["faq"]]}
-    extra = f'<link rel="preload" href="{up}assets/topo-hero.svg" as="image" type="image/svg+xml" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>\n'
+    org = {"@context":"https://schema.org","@type":"Organization","name":"Replay Studio","url":SITE,"logo":SITE+"assets/ikonica-192.png","email":MAIL,
+           "founder":{"@type":"Person","name":"Jovan Janković"},"address":{"@type":"PostalAddress","addressLocality":"Aranđelovac","addressCountry":"RS"}}
+    if INSTAGRAM: org["sameAs"] = [f"https://www.instagram.com/{INSTAGRAM}/"]
+    site = {"@context":"https://schema.org","@type":"WebSite","name":"ATV Offroad","url":SITE+t["base"],"inLanguage":L,"publisher":{"@type":"Organization","name":"Replay Studio"}}
+    extra = f'<link rel="preload" href="{up}assets/topo-hero.svg" as="image" type="image/svg+xml" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(site, ensure_ascii=False)}</script>\n'
     facts = "".join(f'<li>{ic(i)}{l}</li>' for i, l in t["facts"])
     dim = {n: Image.open(os.path.join(ROOT, "assets/slike", n + ".webp")).size for *_, n in t["f_big"]}
     big = "".join(f'''<article class="card big spot">

@@ -286,3 +286,4 @@ footer a:hover{color:var(--ink)}
 .quotes blockquote{margin:0 0 16px;font-size:17px;line-height:1.55}
 .quotes figcaption{color:var(--mute);font-size:14px}
 .quotes figcaption b{display:block;color:var(--ink)}
+.nf{text-align:center;padding-top:120px;min-height:70vh}.nf .lead{margin:0 auto 28px}.nf .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
