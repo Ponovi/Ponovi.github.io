@@ -15,6 +15,8 @@ PLAY_LIVE = False
 INSTAGRAM = "atvoffroad.rs"
 # Forma za prijavu testera upisuje u bazu (RPC tester_signup). Dok je False, ostaju mejl i Instagram.
 TESTER_FORM = True
+# Testeri koje si u Play konzolu dodao ručno (ne preko forme); dodaju se na broj sa sajta.
+TESTERS_EXTRA = 0
 SUPA_URL = "https://wsqmrljxrkhwsvngzzvx.supabase.co"
 SUPA_KEY = "sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK"  # javni ključ, isti kao u aplikaciji; baza ga pušta samo do RPC-a
 
@@ -65,7 +67,7 @@ T = {
   f_email="Gmail za Google Play", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
   f_send="Prijavi me", f_sending="Šaljem…", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši mejlom.",
   f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije mejlom ili porukom:",
-  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti, treba im 12 vozača:", share_ok="Link je kopiran.", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
+  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", bar_txt="Prijavljeno {n} od 12 vozača", bar_done="Imamo {n} vozača! Prijave i dalje primamo.", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti, treba im 12 vozača:", share_ok="Link je kopiran.", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
   foot_about="Besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom. Snimaj staze, vozi sa ekipom i budi bezbedan i tamo gde nema signala.",
   rights="Sva prava zadržana",
@@ -135,7 +137,7 @@ T = {
   f_email="Gmail for Google Play", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
   f_send="Sign me up", f_sending="Sending…", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
   f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
-  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up too, they need 12 riders:", share_ok="Link copied.", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
+  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", bar_txt="{n} of 12 riders signed up", bar_done="We have {n} riders! Sign-ups are still open.", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up too, they need 12 riders:", share_ok="Link copied.", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
   insta_l="Instagram",
   foot_about="A free Android app for riding quads, side-by-sides and dirt bikes. Record trails, ride with your crew and stay safe even where there is no signal.",
   rights="All rights reserved",
@@ -306,7 +308,8 @@ def index(t):
     steps = "".join(f'<li><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
     ig_btn = f'<a class="btn btn-ghost" href="https://ig.me/m/{INSTAGRAM}">{ic("insta")}{t["t_ig"]}</a>' if INSTAGRAM else ""
-    form = f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}">
+    bar = f'''<div class="tbar" hidden data-extra="{TESTERS_EXTRA}" data-txt="{t["bar_txt"]}" data-done="{t["bar_done"]}"><div class="tbar-top"><b></b><span>12</span></div><div class="tbar-track"><i></i></div></div>'''
+    form = bar + f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}">
       <label class="f-email"><span>{t["f_email"]}</span><input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ime@gmail.com"></label>
       <label><span>{t["f_phone"]} <i>{t["f_opt"]}</i></span><input name="phone" maxlength="60" placeholder="Samsung A54"></label>
       <label><span>{t["f_vehicle"]} <i>{t["f_opt"]}</i></span><input name="vehicle" maxlength="60" placeholder="CFMOTO CForce 625"></label>
