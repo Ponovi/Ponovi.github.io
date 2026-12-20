@@ -113,7 +113,7 @@ T = {
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
   end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
-  foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("novosti/","Šta je novo"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
+  foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
  "en": dict(
@@ -183,15 +183,16 @@ T = {
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
   end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
-  foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("whats-new/","What's new"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
+  foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
 }
 
-def head(t, path, title, desc, up, extra=""):
+def head(t, path, title, desc, up, extra="", alts=None):
     alt = {"sr": SITE + path.replace("en/whats-new/", "novosti/").replace("en/", "", 1) if path.startswith("en/") else SITE + path,
            "en": SITE + ("en/whats-new/" if path in ("novosti/", "en/whats-new/") else "en/")}
     alt["sr"] = SITE + ("novosti/" if path in ("novosti/", "en/whats-new/") else "")
+    if alts: alt = {"sr": SITE + alts[0], "en": SITE + alts[1]}
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
@@ -296,14 +297,17 @@ def index(t):
           "url":SITE+t["base"]}
     if PLAY_LIVE: ld["installUrl"] = PLAY
     if INSTAGRAM: ld["sameAs"] = [f"https://www.instagram.com/{INSTAGRAM}/"]
-    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    import re
+    faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",ans)}} for q, ans in t["faq"]]}
+    extra = f'<link rel="preload" href="{up}assets/topo-hero.svg" as="image" type="image/svg+xml" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>\n'
     facts = "".join(f'<li>{ic(i)}{l}</li>' for i, l in t["facts"])
     big = "".join(f'''<article class="card big spot">
         <div class="txt"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></div>
-        <div class="peek"><img src="{up}assets/slike/{img}.webp" alt="" width="780" height="1688" loading="lazy"></div>
+        <div class="peek"><img src="{up}assets/slike/{img}.webp" srcset="{up}assets/slike/{img}-s.webp 400w, {up}assets/slike/{img}.webp 780w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="780" height="1688" loading="lazy"></div>
       </article>''' for i, h, p, img in t["f_big"])
     small = "".join(f'<article class="card spot"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></article>' for i, h, p in t["f_small"])
-    shots = "".join(f'<figure><img src="{up}assets/slike/{L}-{n}.webp" alt="{a}" width="780" height="1688" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c, a in t["shots"])
+    shots = "".join(f'<figure><img src="{up}assets/slike/{L}-{n}.webp" srcset="{up}assets/slike/{L}-{n}-s.webp 400w, {up}assets/slike/{L}-{n}.webp 780w" sizes="236px" alt="{a}" width="780" height="1688" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c, a in t["shots"])
     promise = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in t["promise"])
     steps = "".join(f'<li class="spot"><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
@@ -508,6 +512,66 @@ def news(L):
     d = os.path.join(ROOT, n["path"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
 
+KIT = {
+ "sr": dict(path="medijski-kit/", up="../", other="../en/press-kit/", home="../",
+   title="Medijski kit – ATV Offroad", desc="Logo, snimci ekrana, opis i kontakt za medije, klubove i saradnike.",
+   h1="Medijski <em>kit</em>", lead="Sve što ti treba da pišeš o aplikaciji ATV Offroad ili da je podeliš sa svojim klubom. Slobodno koristi.",
+   short_h="Ukratko", short="ATV Offroad je besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom: snimanje staza, grupna vožnja uživo, pinovi na terenu i SOS sa lokacijom, i bez signala.",
+   long_h="Duži opis", long="Aplikaciju pravi Replay Studio iz Srbije, za vozače koji idu tamo gde nema puta ni signala. Vožnja se snima jednim dodirom i radi i sa ugašenim ekranom. Ekipa vidi jedni druge na mapi u realnom vremenu, a pinovi upozoravaju na blato, kvar ili opasnost. Nema reklama ni praćenja, a lokacija ostaje u telefonu dok vozač sam ne podeli rutu.",
+   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Zatvoreni test, uskoro na Google Play"),("Autor","Replay Studio, Srbija")],
+   logo_h="Logo i boje", logo_note="Logo ne menjaj i ne razvlači. Na svetloj pozadini stavi ga na tamnu podlogu.",
+   shots_h="Snimci ekrana", shots_note="Klikni sliku za punu veličinu (780 × 1688).",
+   contact_h="Kontakt", nav=[("../#funkcije","Funkcije"),("../#tester","Postani tester")],
+   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../novosti/","Šta je novo")]),
+ "en": dict(path="en/press-kit/", up="../../", other="../../medijski-kit/", home="../",
+   title="Press kit – ATV Offroad", desc="Logo, screenshots, description and contact for press, clubs and partners.",
+   h1="Press <em>kit</em>", lead="Everything you need to write about ATV Offroad or share it with your club. Free to use.",
+   short_h="In short", short="ATV Offroad is a free Android app for riding quads, side-by-sides and dirt bikes: trail recording, live group rides, trail pins and SOS with your location, even with no signal.",
+   long_h="Longer description", long="The app is made by Replay Studio from Serbia, for riders who go where there is no road and no signal. A ride records with one tap and keeps going with the screen off. The crew sees each other live on the map, and pins warn about mud, breakdowns or hazards. No ads, no tracking, and location stays on the phone until the rider shares a route.",
+   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Closed testing, coming soon to Google Play"),("Made by","Replay Studio, Serbia")],
+   logo_h="Logo and colours", logo_note="Don't alter or stretch the logo. On light backgrounds, put it on a dark tile.",
+   shots_h="Screenshots", shots_note="Click an image for full size (780 × 1688).",
+   contact_h="Contact", nav=[("../#features","Features"),("../#tester","Become a tester")],
+   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../whats-new/","What's new")]),
+}
+
+def kit(L):
+    t = dict(T[L]); k = KIT[L]; up = k["up"]; t["_up"] = up
+    facts = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in k["facts"])
+    colors = "".join(f'<li><span style="background:{c}"></span><b>{n}</b><code>{c}</code></li>' for n, c in [("Amber","#f59e0b"),("Noć / Night","#09090b"),("Tekst / Text","#fafafa")])
+    shots = "".join(f'<a href="{up}assets/slike/{L}-{n}.webp"><img src="{up}assets/slike/{L}-{n}-s.webp" alt="{a}" width="400" height="866" loading="lazy"></a>' for n, c, a in t["shots"])
+    insta = f' · <a href="https://www.instagram.com/{INSTAGRAM}/">@{INSTAGRAM}</a>' if INSTAGRAM else ""
+    html = head(t, k["path"], k["title"], k["desc"], up, alts=("medijski-kit/", "en/press-kit/")) + "\n" + header(t, up, k["home"], k["other"], k["nav"]) + f'''
+<main id="glavno" class="doc kit">
+<div class="label">ATV Offroad</div>
+<h1>{k["h1"]}</h1>
+<p class="lead">{k["lead"]}</p>
+<h2>{k["short_h"]}</h2><p>{k["short"]}</p>
+<h2>{k["long_h"]}</h2><p>{k["long"]}</p>
+<h2>{k["facts_h"]}</h2><table class="kit-facts">{facts}</table>
+<h2>{k["logo_h"]}</h2>
+<div class="kit-logos">
+  <a class="kit-logo" href="{up}assets/logo.svg" download><img src="{up}assets/logo.svg" alt="ATV Offroad logo" width="120" height="120"><span>SVG</span></a>
+  <a class="kit-logo" href="{up}assets/ikonica-192.png" download><img src="{up}assets/ikonica-192.png" alt="" width="96" height="96"><span>PNG 192</span></a>
+  <a class="kit-logo wide" href="{up}assets/og-{L}.jpg" download><img src="{up}assets/og-{L}.jpg" alt="" width="1200" height="630" loading="lazy"><span>1200 × 630</span></a>
+</div>
+<ul class="kit-colors">{colors}</ul>
+<p class="muted">{k["logo_note"]}</p>
+<h2>{k["shots_h"]}</h2>
+<div class="kit-shots">{shots}</div>
+<p class="muted">{k["shots_note"]}</p>
+<h2>{k["contact_h"]}</h2>
+<p><a href="mailto:{MAIL}">{MAIL}</a>{insta}</p>
+</main>
+{footer(t, k["foot"], k["other"], k["home"])}
+</body>
+</html>
+'''
+    d = os.path.join(ROOT, k["path"]); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+
+for L in ("sr", "en"):
+    kit(L)
 for L in ("sr", "en"):
     index(T[L]); news(L)
 print("ok")
