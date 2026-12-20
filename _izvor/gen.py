@@ -53,7 +53,7 @@ T = {
   og_title="ATV Offroad – mapa staza za kvad", og_desc="Snimaj ture, deli staze, vozi u grupi. I bez interneta.",
   skip="Preskoči na sadržaj", home_label="ATV Offroad, početna", nav_label="Glavni meni",
   nav=[("#funkcije","Funkcije"),("#slike","Slike"),("#privatnost","Privatnost"),("novosti/","Šta je novo")],
-  kicker="Android aplikacija za off-road",
+  kicker="Android aplikacija za off-road", winter="Zimsko izdanje",
   h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
   lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
   get="Preuzmi na", more="Šta sve ume",
@@ -123,7 +123,7 @@ T = {
   og_title="ATV Offroad – trail map for quads", og_desc="Record rides, share trails, ride as a group. Even offline.",
   skip="Skip to content", home_label="ATV Offroad, home", nav_label="Main menu",
   nav=[("#features","Features"),("#screens","Screens"),("#privacy","Privacy"),("whats-new/","What's new")],
-  kicker="Android app for off-road riding",
+  kicker="Android app for off-road riding", winter="Winter edition",
   h1="Record trails.<br><em>Ride with your crew.</em>",
   lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
   get="Get it on", more="See what it does",
@@ -298,14 +298,14 @@ def index(t):
     if INSTAGRAM: ld["sameAs"] = [f"https://www.instagram.com/{INSTAGRAM}/"]
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     facts = "".join(f'<li>{ic(i)}{l}</li>' for i, l in t["facts"])
-    big = "".join(f'''<article class="card big">
+    big = "".join(f'''<article class="card big spot">
         <div class="txt"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></div>
         <div class="peek"><img src="{up}assets/slike/{img}.webp" alt="" width="780" height="1688" loading="lazy"></div>
       </article>''' for i, h, p, img in t["f_big"])
-    small = "".join(f'<article class="card"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></article>' for i, h, p in t["f_small"])
+    small = "".join(f'<article class="card spot"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></article>' for i, h, p in t["f_small"])
     shots = "".join(f'<figure><img src="{up}assets/slike/{L}-{n}.webp" alt="{a}" width="780" height="1688" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c, a in t["shots"])
     promise = "".join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in t["promise"])
-    steps = "".join(f'<li><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
+    steps = "".join(f'<li class="spot"><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
     ig_btn = f'<a class="btn btn-ghost" href="https://ig.me/m/{INSTAGRAM}">{ic("insta")}{t["t_ig"]}</a>' if INSTAGRAM else ""
     bar = f'''<div class="tbar" hidden data-extra="{TESTERS_EXTRA}" data-txt="{t["bar_txt"]}" data-done="{t["bar_done"]}"><div class="tbar-top"><b></b><span>12</span></div><div class="tbar-track"><i></i></div></div>'''
@@ -344,7 +344,7 @@ def index(t):
   <div class="topo" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <div class="label">{t["kicker"]}</div>
+      <div class="label">{t["kicker"]}<span class="zima-tag">❄ {t["winter"]}</span></div>
       <h1>{t["h1"]}</h1>
       <p class="lead">{t["lead"]}</p>
       <div class="cta">
@@ -434,6 +434,7 @@ def index(t):
 {footer(t, t["foot"], t["other"], t["home"])}
 <script src="{up}assets/vrteska.js" defer></script>
 <script src="{up}assets/scena.js" defer></script>
+<script src="{up}assets/efekti.js" defer></script>
 {f'<script src="{up}assets/prijava.js" defer></script>' if TESTER_FORM and not PLAY_LIVE else ""}
 </body>
 </html>
