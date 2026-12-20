@@ -1,6 +1,7 @@
 # Pravi početnu stranu i stranu „Šta je novo“ na srpskom i engleskom iz jednog šablona.
 # Pokretanje iz korena repoa:  python3 _izvor/gen.py
 # Folder _izvor GitHub Pages ne objavljuje.
+from PIL import Image
 import json, os
 from urllib.parse import quote
 
@@ -15,12 +16,12 @@ SITE = "https://ponovi.github.io/"
 # Dok aplikacija nije javno na Google Play-u, dugmad vode na prijavu za testere.
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
+# Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
+IZJAVE = []
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
 INSTAGRAM = "atvoffroad.rs"
 # Forma za prijavu testera upisuje u bazu (RPC tester_signup). Dok je False, ostaju mejl i Instagram.
 TESTER_FORM = True
-# Testeri koje si u Play konzolu dodao ručno (ne preko forme); dodaju se na broj sa sajta.
-TESTERS_EXTRA = 0
 SUPA_URL = "https://wsqmrljxrkhwsvngzzvx.supabase.co"
 SUPA_KEY = "sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK"  # javni ključ, isti kao u aplikaciji; baza ga pušta samo do RPC-a
 
@@ -57,6 +58,7 @@ T = {
   og_title="ATV Offroad – mapa staza za kvad", og_desc="Snimaj ture, deli staze, vozi u grupi. I bez interneta.",
   skip="Preskoči na sadržaj", home_label="ATV Offroad, početna", nav_label="Glavni meni",
   nav=[("#funkcije","Funkcije"),("#slike","Slike"),("#privatnost","Privatnost"),("novosti/","Šta je novo")],
+  r_kicker="Sa terena", r_h2="Šta kažu <em>vozači</em>",
   kicker="Android aplikacija za off-road", winter="Zimsko izdanje",
   h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
   lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
@@ -71,7 +73,7 @@ T = {
   f_email="Gmail za Google Play", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
   f_send="Prijavi me", f_sending="Šaljem…", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši mejlom.",
   f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije mejlom ili porukom:",
-  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", bar_txt="Prijavljeno {n} od 12 vozača", bar_done="Imamo {n} vozača! Prijave i dalje primamo.", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti, treba im 12 vozača:", share_ok="Link je kopiran.", t_note="Google traži bar 12 testera pre javnog izlaska. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
+  t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti za rani pristup:", share_ok="Link je kopiran.", t_note="Prvi krug testiranja ima ograničen broj mesta. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
   foot_about="Besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom. Snimaj staze, vozi sa ekipom i budi bezbedan i tamo gde nema signala.",
   rights="Sva prava zadržana",
@@ -81,8 +83,8 @@ T = {
   scene_label="Animacija: vožnja se snima, ruta se crta na mapi, drugari voze ispred, a pinovi se pojavljuju usput.",
   f_id="funkcije", f_kicker="Funkcije", f_h2="Sve što treba <em>na terenu</em>",
   f_lead="Napravljeno za vožnju, ne za kancelariju: krupna tabla koja se čita u pokretu, dugmad za rukavice i mapa koja radi i u šumi.",
-  f_big=[("route","Snimi svaku vožnju","Jedan dodir i krećeš. Pređeni put, vreme, brzina, visina i nagib na tabli koja se čita u pokretu. Snima i sa ugašenim ekranom.","sr-snimanje"),
-         ("pin","Pinovi koji znače","Blato, kvar, vidikovac, opasnost, gorivo, vulkanizer, izvor, rampa, vitlo, parking. Jedan dodir dok voziš, i upozorenje kad se približiš.","sr-pin")],
+  f_big=[("route","Snimi svaku vožnju","Jedan dodir i krećeš. Pređeni put, vreme, brzina, visina i nagib na tabli koja se čita u pokretu. Snima i sa ugašenim ekranom.","sr-detalj-tabla"),
+         ("pin","Pinovi koji znače","Blato, kvar, vidikovac, opasnost, gorivo, vulkanizer, izvor, rampa, vitlo, parking. Jedan dodir dok voziš, i upozorenje kad se približiš.","sr-detalj-pin")],
   f_small=[("users","Vozite zajedno","Napravi sobu i pošalji kod. Drugari su na mapi uživo, i vidiš ko vozi, ko stoji i ko je bez signala."),
            ("map","Rute i offline mape","Tvoje rute i staze zajednice sa profilom visine, uvoz i izvoz GPX, i mapa za kraj bez signala."),
            ("shield","Bezbednost","SOS SMS sa tačnim koordinatama, upozorenja za zalazak, gorivo i skretanje, i nazad na start tvojim tragom."),
@@ -117,7 +119,7 @@ T = {
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
   end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
-  foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
+  foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
  "en": dict(
@@ -127,6 +129,7 @@ T = {
   og_title="ATV Offroad – trail map for quads", og_desc="Record rides, share trails, ride as a group. Even offline.",
   skip="Skip to content", home_label="ATV Offroad, home", nav_label="Main menu",
   nav=[("#features","Features"),("#screens","Screens"),("#privacy","Privacy"),("whats-new/","What's new")],
+  r_kicker="From the trail", r_h2="What riders <em>say</em>",
   kicker="Android app for off-road riding", winter="Winter edition",
   h1="Record trails.<br><em>Ride with your crew.</em>",
   lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
@@ -141,7 +144,7 @@ T = {
   f_email="Gmail for Google Play", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
   f_send="Sign me up", f_sending="Sending…", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
   f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
-  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", bar_txt="{n} of 12 riders signed up", bar_done="We have {n} riders! Sign-ups are still open.", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up too, they need 12 riders:", share_ok="Link copied.", t_note="Google needs at least 12 testers before a public launch. If you know someone who rides, send them this page.",
+  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up for early access too:", share_ok="Link copied.", t_note="The first testing round has a limited number of places. If you know someone who rides, send them this page.",
   insta_l="Instagram",
   foot_about="A free Android app for riding quads, side-by-sides and dirt bikes. Record trails, ride with your crew and stay safe even where there is no signal.",
   rights="All rights reserved",
@@ -151,8 +154,8 @@ T = {
   scene_label="Animation: a ride is recorded, the route draws on the map, friends ride ahead and pins appear along the way.",
   f_id="features", f_kicker="Features", f_h2="Everything you need <em>on the trail</em>",
   f_lead="Built for riding, not for the office: a big dashboard you can read on the move, buttons sized for gloves and a map that works deep in the woods.",
-  f_big=[("route","Record every ride","One tap and you're off. Distance, time, speed, elevation and slope on a dashboard you can read on the move. Keeps recording with the screen off.","en-snimanje"),
-         ("pin","Pins that matter","Mud, breakdown, viewpoint, hazard, fuel, tyre shop, spring, gate, winch point, parking. One tap while riding, and a warning when you get close.","en-pin")],
+  f_big=[("route","Record every ride","One tap and you're off. Distance, time, speed, elevation and slope on a dashboard you can read on the move. Keeps recording with the screen off.","en-detalj-tabla"),
+         ("pin","Pins that matter","Mud, breakdown, viewpoint, hazard, fuel, tyre shop, spring, gate, winch point, parking. One tap while riding, and a warning when you get close.","en-detalj-pin")],
   f_small=[("users","Ride together","Create a room and share the code. Friends are live on the map, and you see who is moving, who stopped and who lost signal."),
            ("map","Routes and offline maps","Your routes and community trails with elevation profile, GPX import and export, and maps for places with no signal."),
            ("shield","Safety","SOS text with your exact coordinates, sunset, fuel and off-route warnings, and back to start along your own track."),
@@ -187,7 +190,7 @@ T = {
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
   end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
-  foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
+  foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
 }
@@ -251,7 +254,7 @@ def footer(t, links, other, home):
     <p class="foot-about">{t["foot_about"]}</p>
     <div class="chips">{chips}</div>
     <nav aria-label="{t["foot_label"]}">{a}<a href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a></nav>
-    <p class="copy">© 2026 ATV Offroad · Replay Studio · {t["rights"]}</p>
+    <p class="copy">© 2026 ATV Offroad · Replay Studio · Jovan Janković, Aranđelovac · {t["rights"]}</p>
   </div>
 </footer>'''
 
@@ -297,7 +300,7 @@ def index(t):
     L = t["lang"]
     ld = {"@context":"https://schema.org","@type":"MobileApplication","name":"ATV Offroad","operatingSystem":"Android",
           "applicationCategory":"TravelApplication","inLanguage":["sr","en"],"description":t["desc"],
-          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"Replay Studio"},
+          "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Jovan Janković","address":{"@type":"PostalAddress","addressLocality":"Aranđelovac","addressCountry":"RS"}},"publisher":{"@type":"Organization","name":"Replay Studio"},
           "url":SITE+t["base"]}
     if PLAY_LIVE: ld["installUrl"] = PLAY
     if INSTAGRAM: ld["sameAs"] = [f"https://www.instagram.com/{INSTAGRAM}/"]
@@ -306,9 +309,10 @@ def index(t):
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",ans)}} for q, ans in t["faq"]]}
     extra = f'<link rel="preload" href="{up}assets/topo-hero.svg" as="image" type="image/svg+xml" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>\n'
     facts = "".join(f'<li>{ic(i)}{l}</li>' for i, l in t["facts"])
+    dim = {n: Image.open(os.path.join(ROOT, "assets/slike", n + ".webp")).size for *_, n in t["f_big"]}
     big = "".join(f'''<article class="card big spot">
         <div class="txt"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></div>
-        <div class="peek"><img src="{up}assets/slike/{img}.webp" srcset="{up}assets/slike/{img}-s.webp 400w, {up}assets/slike/{img}.webp 780w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="780" height="1688" loading="lazy"></div>
+        <div class="peek"><img src="{up}assets/slike/{img}.webp" srcset="{up}assets/slike/{img}-s.webp 400w, {up}assets/slike/{img}.webp 780w" sizes="(max-width: 1000px) 90vw, 480px" alt="" width="{dim[img][0]}" height="{dim[img][1]}" loading="lazy"></div>
       </article>''' for i, h, p, img in t["f_big"])
     small = "".join(f'<article class="card spot"><div class="ic">{ic(i)}</div><h3>{h}</h3><p>{p}</p></article>' for i, h, p in t["f_small"])
     shots = "".join(f'<figure><img src="{up}assets/slike/{L}-{n}.webp" srcset="{up}assets/slike/{L}-{n}-s.webp 400w, {up}assets/slike/{L}-{n}.webp 780w" sizes="236px" alt="{a}" width="780" height="1688" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c, a in t["shots"])
@@ -316,8 +320,7 @@ def index(t):
     steps = "".join(f'<li class="spot"><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
     ig_btn = f'<a class="btn btn-ghost" href="https://ig.me/m/{INSTAGRAM}">{ic("insta")}{t["t_ig"]}</a>' if INSTAGRAM else ""
-    bar = f'''<div class="tbar" hidden data-extra="{TESTERS_EXTRA}" data-txt="{t["bar_txt"]}" data-done="{t["bar_done"]}"><div class="tbar-top"><b></b><span>12</span></div><div class="tbar-track"><i></i></div></div>'''
-    form = bar + f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}">
+    form = f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}">
       <label class="f-email"><span>{t["f_email"]}</span><input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ime@gmail.com"></label>
       <label><span>{t["f_phone"]} <i>{t["f_opt"]}</i></span><input name="phone" maxlength="60" placeholder="Samsung A54"></label>
       <label><span>{t["f_vehicle"]} <i>{t["f_opt"]}</i></span><input name="vehicle" maxlength="60" placeholder="CFMOTO CForce 625"></label>
@@ -343,6 +346,14 @@ def index(t):
   </div>
 </section>
 '''
+    quotes = "" if not IZJAVE else f'''<section class="alt">
+  <div class="wrap">
+    <div class="label">{t["r_kicker"]}</div>
+    <h2>{t["r_h2"]}</h2>
+    <div class="quotes">{"".join(f'<figure class="spot"><blockquote>„{q}”</blockquote><figcaption><b>{n}</b>{v} · {m}</figcaption></figure>' for q, n, v, m in IZJAVE)}</div>
+  </div>
+</section>
+'''
     faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t["faq"])
     news = t["news_path"].replace("en/", "") if L == "en" else t["news_path"]
     html = head(t, t["base"], t["title"], t["desc"], up, extra) + "\n" + header(t, up, t["home"], t["other"], t["nav"]) + f'''
@@ -352,7 +363,7 @@ def index(t):
   <div class="topo" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <div class="label">{t["kicker"]}<span class="zima-tag">❄ {t["winter"]}</span></div>
+      <div class="label">{t["kicker"]}</div>
       <h1>{t["h1"]}</h1>
       <p class="lead">{t["lead"]}</p>
       <div class="cta">
@@ -409,7 +420,7 @@ def index(t):
 </section>
 
 {tester}
-<section class="alt">
+{quotes}<section class="alt">
   <div class="wrap news-teaser">
     <div>
       <div class="label">{t["n_kicker"]}</div>
@@ -453,7 +464,7 @@ def index(t):
 NEWS = {
  "sr": dict(path="novosti/", up="../", title="Šta je novo – ATV Offroad", desc="Novosti i izmene u aplikaciji ATV Offroad, po verzijama.",
    h1="Šta je <em>novo</em>", lead="Sve izmene u aplikaciji, od najnovije.", home="../", other="../en/whats-new/",
-   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),(f"mailto:{MAIL}","Kontakt")],
+   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../uslovi-koriscenja/","Uslovi korišćenja"),(f"mailto:{MAIL}","Kontakt")],
    nav=[("../#funkcije","Funkcije"),("../#slike","Slike")],
    back="← Nazad na početnu",
    rel=[("1.2","U pripremi","Uskoro na Google Play", [
@@ -471,7 +482,7 @@ NEWS = {
       ("Bezbednost i servis","SOS SMS sa lokacijom, upozorenja, nazad na start i servisna knjižica.")])]),
  "en": dict(path="en/whats-new/", up="../../", title="What's new – ATV Offroad", desc="Updates and changes in the ATV Offroad app, by version.",
    h1="What's <em>new</em>", lead="Every change in the app, newest first.", home="../", other="../../novosti/",
-   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),(f"mailto:{MAIL}","Contact")],
+   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../terms/","Terms of use"),(f"mailto:{MAIL}","Contact")],
    nav=[("../#features","Features"),("../#screens","Screens")],
    back="← Back to home",
    rel=[("1.2","In the works","Coming soon to Google Play", [
@@ -522,21 +533,21 @@ KIT = {
    h1="Medijski <em>kit</em>", lead="Sve što ti treba da pišeš o aplikaciji ATV Offroad ili da je podeliš sa svojim klubom. Slobodno koristi.",
    short_h="Ukratko", short="ATV Offroad je besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom: snimanje staza, grupna vožnja uživo, pinovi na terenu i SOS sa lokacijom, i bez signala.",
    long_h="Duži opis", long="Aplikaciju pravi Replay Studio iz Srbije, za vozače koji idu tamo gde nema puta ni signala. Vožnja se snima jednim dodirom i radi i sa ugašenim ekranom. Ekipa vidi jedni druge na mapi u realnom vremenu, a pinovi upozoravaju na blato, kvar ili opasnost. Nema reklama ni praćenja, a lokacija ostaje u telefonu dok vozač sam ne podeli rutu.",
-   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Zatvoreni test, uskoro na Google Play"),("Autor","Replay Studio, Srbija")],
+   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Zatvoreni test, uskoro na Google Play"),("Autor","Replay Studio (Jovan Janković), Aranđelovac, Srbija")],
    logo_h="Logo i boje", logo_note="Logo ne menjaj i ne razvlači. Na svetloj pozadini stavi ga na tamnu podlogu.",
    shots_h="Snimci ekrana", shots_note="Klikni sliku za punu veličinu (780 × 1688).",
    contact_h="Kontakt", nav=[("../#funkcije","Funkcije"),("../#tester","Postani tester")],
-   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../novosti/","Šta je novo")]),
+   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../uslovi-koriscenja/","Uslovi korišćenja"),("../novosti/","Šta je novo")]),
  "en": dict(path="en/press-kit/", up="../../", other="../../medijski-kit/", home="../",
    title="Press kit – ATV Offroad", desc="Logo, screenshots, description and contact for press, clubs and partners.",
    h1="Press <em>kit</em>", lead="Everything you need to write about ATV Offroad or share it with your club. Free to use.",
    short_h="In short", short="ATV Offroad is a free Android app for riding quads, side-by-sides and dirt bikes: trail recording, live group rides, trail pins and SOS with your location, even with no signal.",
    long_h="Longer description", long="The app is made by Replay Studio from Serbia, for riders who go where there is no road and no signal. A ride records with one tap and keeps going with the screen off. The crew sees each other live on the map, and pins warn about mud, breakdowns or hazards. No ads, no tracking, and location stays on the phone until the rider shares a route.",
-   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Closed testing, coming soon to Google Play"),("Made by","Replay Studio, Serbia")],
+   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Closed testing, coming soon to Google Play"),("Made by","Replay Studio (Jovan Janković), Aranđelovac, Serbia")],
    logo_h="Logo and colours", logo_note="Don't alter or stretch the logo. On light backgrounds, put it on a dark tile.",
    shots_h="Screenshots", shots_note="Click an image for full size (780 × 1688).",
    contact_h="Contact", nav=[("../#features","Features"),("../#tester","Become a tester")],
-   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../whats-new/","What's new")]),
+   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../terms/","Terms of use"),("../whats-new/","What's new")]),
 }
 
 def kit(L):
@@ -575,12 +586,14 @@ def kit(L):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
 
 import re as _re
-for f in ("brisanje-naloga/index.html", "en/delete-account/index.html", "404.html"):
+for f in ("brisanje-naloga/index.html", "en/delete-account/index.html", "politika-privatnosti/index.html", "politika-privatnosti/en/index.html", "404.html"):
     fp = os.path.join(ROOT, f); h = open(fp, encoding="utf-8").read()
     open(fp, "w", encoding="utf-8").write(_re.sub(r'assets/sajt\.css(\?v=\w+)?"', f'assets/sajt.css?v={V("sajt.css")}"', h))
 
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from uslovi import terms
 for L in ("sr", "en"):
-    kit(L)
+    kit(L); terms(L, ROOT, SITE, MAIL, V("sajt.css"))
 for L in ("sr", "en"):
     index(T[L]); news(L)
 print("ok")
