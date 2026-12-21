@@ -66,7 +66,7 @@
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
 .srch{flex:1;min-height:40px;border-radius:11px;border:1px solid var(--line);background:var(--bg);padding:0 12px;min-width:180px;font-size:14px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
-.seg button{border:none;background:none;padding:0 12px;min-height:38px;font-size:13.5px;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button{white-space:nowrap;border:none;background:none;padding:0 12px;min-height:38px;font-size:13.5px;font-weight:600;color:var(--mute);cursor:pointer}
 .seg button[aria-pressed=true]{background:#26262c;color:var(--ink)}
 .seg button i{font-style:normal;font-family:var(--mono);font-size:11.5px;margin-left:5px;opacity:.8}
 .tw{overflow-x:auto}
@@ -84,8 +84,27 @@
 .clamp.open{display:block;-webkit-line-clamp:unset}
 .adm td.empty{padding:34px 20px;text-align:center;color:var(--mute);font-size:14px}
 .sk{height:14px;border-radius:6px;background:linear-gradient(90deg,#1f1f24,#2a2a30,#1f1f24);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.b.sm{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:9px}
+.b.red{color:#f87171}.b.red:hover{border-color:rgba(239,68,68,.6)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.sub{font-size:12.5px;color:var(--mute);margin-top:4px;max-width:420px}
+.chart{padding:14px 20px 18px;position:relative}
+.chart svg{display:block;width:100%;height:180px;overflow:visible}
+.chart .ax{font-family:var(--mono);font-size:10.5px;fill:var(--mute)}
+.chart .tot{font-size:13px;color:var(--mute);margin:0 0 8px}
+.chart .tot b{color:var(--ink);font-family:var(--mono);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:#09090b;border:1px solid #3f3f46;border-radius:9px;padding:6px 10px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px}
+.tip b{font-family:var(--mono);font-weight:500;color:var(--amber);margin-left:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cols>div{padding:16px 20px;border-right:1px solid var(--line)}
+.cols>div:last-child{border-right:none}
+.cols h3{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li:last-child{border-bottom:none}
+.li .dim{color:var(--mute);font-size:12.5px}
+.none{color:var(--mute);font-size:13.5px;padding:6px 0}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.head h1{font-size:36px}.adm-top .who,.adm-top .pill{display:none}.srch{min-width:0;flex:1 1 100%}.adm table{min-width:680px}.adm-top .in{gap:8px}.adm-top .b{padding:0 11px}.adm th,.adm td{padding-left:14px;padding-right:14px}.card>header,.tools{padding-left:14px;padding-right:14px}.card .note{margin-left:0;flex-basis:100%}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.head h1{font-size:36px}.adm-top .who,.adm-top .pill{display:none}.srch{min-width:0;flex:1 1 100%}.adm table{min-width:680px}.adm-top .in{gap:8px}.adm-top .b{padding:0 11px}.adm th,.adm td{padding-left:14px;padding-right:14px}.card>header,.tools{padding-left:14px;padding-right:14px}.card .note{margin-left:0;flex-basis:100%}.cols{grid-template-columns:1fr}#gSeg{margin-left:0!important;max-width:100%;overflow-x:auto}.cols>div{border-right:none;border-bottom:1px solid var(--line)}.chart{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
@@ -117,19 +136,32 @@
       <span class="upd" id="upd" role="status"></span>
     </div>
     <p class="msg err" id="pMsg" role="alert" hidden></p>
+    <p class="msg" id="pMsgOk" role="status"></p>
     <div class="grp">Zajednica</div>
     <div class="kpis" id="kpiA"></div>
     <div class="grp">Stanje</div>
     <div class="kpis" id="kpiB"></div>
 
+    <section class="card" id="s-rast">
+      <header><h2>Rast, 30 dana</h2>
+        <div class="seg" role="group" aria-label="Mera" id="gSeg" style="margin-left:auto">
+          <button type="button" data-m="users" aria-pressed="true">Novi vozači</button>
+          <button type="button" data-m="routes" aria-pressed="false">Nove rute</button>
+          <button type="button" data-m="testers" aria-pressed="false">Testeri</button>
+          <button type="button" data-m="errors" aria-pressed="false">Greške</button>
+        </div></header>
+      <div class="chart"><p class="tot" id="gTot"></p><svg id="gSvg" role="img" aria-label="Grafikon po danima"></svg><div class="tip" id="gTip" hidden></div></div>
+    </section>
+
     <nav class="jump" aria-label="Odeljci">
       <a href="#s-testeri">Prijave testera<i id="nT">–</i></a>
       <a href="#s-rute">Prijavljene rute<i id="nR">–</i></a>
       <a href="#s-greske">Greške<i id="nE">–</i></a>
+      <a href="#s-zajednica">Zabrane i dnevnik<i id="nL">–</i></a>
     </nav>
 
     <section class="card" id="s-testeri">
-      <header><h2>Prijave testera<small id="tCount"></small></h2></header>
+      <header><h2>Prijave testera<small id="tCount"></small></h2><span class="note">Prvo dodaj nove adrese u Play Console, pa im pošalji poziv.</span><button type="button" class="b p" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></header>
       <div class="tools">
         <input class="srch" id="q" type="search" placeholder="Traži mejl, telefon, vozilo…" aria-label="Pretraga testera">
         <div class="seg" role="group" aria-label="Status">
@@ -138,21 +170,32 @@
           <button type="button" data-f="invited" aria-pressed="false">Pozvani<i id="fInv">0</i></button>
         </div>
         <button type="button" class="b" id="copy">Kopiraj nove adrese</button>
-        <button type="button" class="b" id="invited">Označi nove kao pozvane</button>
-        <button type="button" class="b p" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button>
+        <button type="button" class="b" id="invited">Samo označi kao pozvane</button>
+        <button type="button" class="b" id="testMail" title="Pošalji poziv samo na svoj mejl, da vidiš kako izgleda">Probni mejl meni</button>
+        <button type="button" class="b warn" id="sendInv">Pošalji poziv novima</button>
       </div>
       <p class="msg" id="tMsg" role="status" style="margin:0;padding:0 20px"></p>
       <div class="tw"><table><thead><tr><th>Mejl</th><th>Telefon</th><th>Vozilo</th><th>Jezik</th><th>Prijavljen</th><th>Status</th></tr></thead><tbody id="testers"></tbody></table></div>
     </section>
 
     <section class="card" id="s-rute">
-      <header><h2>Prijavljene rute<small id="rCount"></small></h2><span class="note">Rešavaju se u aplikaciji, u Admin panelu.</span></header>
-      <div class="tw"><table><thead><tr><th>Ruta</th><th>Vozač</th><th>Razlozi</th><th>Prijava</th><th>Poslednja</th></tr></thead><tbody id="reports"></tbody></table></div>
+      <header><h2>Prijavljene rute<small id="rCount"></small></h2><span class="note">Skloni: ruta postaje privatna, vozač dobija obaveštenje. Odbaci: prijave se brišu, ruta ostaje.</span></header>
+      <div class="tw"><table><thead><tr><th>Ruta</th><th>Vozač</th><th>Razlozi</th><th>Prijava</th><th>Poslednja</th><th>Akcija</th></tr></thead><tbody id="reports"></tbody></table></div>
     </section>
 
     <section class="card" id="s-greske">
-      <header><h2>Poslednje greške<small id="eCount"></small></h2><span class="note">Klikni poruku za ceo tekst.</span></header>
-      <div class="tw"><table><thead><tr><th>Vreme</th><th>Vrsta</th><th>Poruka</th><th>Verzija</th></tr></thead><tbody id="errors"></tbody></table></div>
+      <header><h2>Greške, 14 dana<small id="eCount"></small></h2><span class="note">Iste greške su spojene. Klikni poruku za ceo tekst.</span></header>
+      <div class="tw"><table><thead><tr><th>Poruka</th><th>Puta</th><th>Verzije</th><th>Poslednja</th></tr></thead><tbody id="errors"></tbody></table></div>
+    </section>
+
+    <section class="card" id="s-zajednica">
+      <header><h2>Zabrane i moderatori</h2></header>
+      <div class="cols">
+        <div><h3>Zabranjeno objavljivanje</h3><div id="bans"></div></div>
+        <div><h3>Moderatori</h3><div id="mods"></div></div>
+      </div>
+      <header style="border-top:1px solid var(--line)"><h2>Dnevnik akcija<small id="lCount"></small></h2><span class="note">Poslednjih 30, iz aplikacije i sa ove strane.</span></header>
+      <div class="tw"><table><thead><tr><th>Kada</th><th>Ko</th><th>Akcija</th><th>Na čemu</th></tr></thead><tbody id="log"></tbody></table></div>
     </section>
   </section>
 </main>
@@ -163,7 +206,10 @@ const URL_ = 'https://wsqmrljxrkhwsvngzzvx.supabase.co', KEY = 'sb_publishable_G
 const $ = (id) => document.getElementById(id);
 const REASONS = { naziv: 'Naziv', opasna: 'Opasna', posed: 'Posed', spam: 'Spam' };
 let token = sessionStorage.getItem('atv_admin_token');
-let testers = [], filter = 'all', armed = null;
+const LOG = { hide: 'Sklonio rutu', dismiss: 'Odbacio prijave', delete: 'Obrisao rutu', ban: 'Zabranio objavljivanje', unban: 'Ukinuo zabranu',
+  mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', announce: 'Obaveštenje', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku' };
+const METRIC = { users: 'novih vozača', routes: 'novih ruta', testers: 'prijava testera', errors: 'grešaka' };
+let testers = [], filter = 'all', growth = [], metric = 'users';
 
 async function api(path, body, auth = true) {
   const r = await fetch(URL_ + path, {
@@ -180,6 +226,20 @@ const rpc = (name, args) => api('/rest/v1/rpc/' + name, args);
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function cell(tr, content, cls) { const td = el('td', cls); if (content instanceof Node) td.appendChild(content); else td.textContent = content ?? ''; tr.appendChild(td); return td; }
+// Dva klika umesto confirm(): prvi naoruža dugme, drugi u roku od 4 s izvršava.
+function twice(b, ask, fn) {
+  if (!b._armed) { b._label = b.textContent; b.textContent = ask; b.classList.add('warn');
+    b._armed = setTimeout(() => { b._armed = null; b.textContent = b._label; b.classList.remove('warn'); }, 4000); return; }
+  clearTimeout(b._armed); b._armed = null; b.textContent = b._label; b.classList.remove('warn'); fn();
+}
+function btn(text, cls, onClick) { const b = el('button', 'b sm ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', () => onClick(b)); return b; }
+async function act(b, ask, name, args, done) {
+  twice(b, ask, async () => {
+    b.disabled = true;
+    try { await rpc(name, args); await load(); if (done) msg('pMsgOk', done); }
+    catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; b.disabled = false; }
+  });
+}
 function link(href, text) { const a = el('a', null, text); a.href = href; return a; }
 const fmt = (d) => d ? new Date(d).toLocaleString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–';
 function ago(d) {
@@ -208,7 +268,8 @@ function renderTesters() {
   const q = $('q').value.trim().toLowerCase();
   const nNew = testers.filter((x) => x.status === 'new').length;
   $('fAll').textContent = testers.length; $('fNew').textContent = nNew; $('fInv').textContent = testers.length - nNew;
-  $('copy').disabled = $('invited').disabled = !nNew; $('csv').disabled = !testers.length;
+  $('copy').disabled = $('invited').disabled = $('sendInv').disabled = !nNew;
+  $('sendInv').textContent = nNew ? 'Pošalji poziv novima (' + nNew + ')' : 'Pošalji poziv novima'; $('csv').disabled = !testers.length;
   const rows = testers.filter((x) => (filter === 'all' || (filter === 'new') === (x.status === 'new'))
     && (!q || [x.email, x.phone, x.vehicle].some((v) => String(v || '').toLowerCase().includes(q))));
   $('tCount').textContent = rows.length === testers.length ? testers.length : rows.length + ' / ' + testers.length;
@@ -225,40 +286,92 @@ function renderTesters() {
 
 function renderReports(list) {
   $('rCount').textContent = list.length; $('nR').textContent = list.length;
-  if (!list.length) return emptyRow($('reports'), 5, 'Nema otvorenih prijava ruta.');
+  if (!list.length) return emptyRow($('reports'), 6, 'Nema otvorenih prijava ruta.');
   $('reports').replaceChildren(...list.map((r) => { const tr = el('tr');
     const name = cell(tr, r.name || 'Bez naziva'); if (r.autoHidden) name.append(' ', el('span', 'tag t-red', 'SKRIVENA'));
+    if ((r.notes || []).length) name.appendChild(el('div', 'sub', r.notes.map((n) => '„' + n + '”').join('  ')));
     cell(tr, (r.owner || 'Vozač') + (r.vehicle ? ' · ' + r.vehicle : ''));
     const rs = cell(tr, ''); Object.entries(r.reasons || {}).forEach(([k, n]) => rs.appendChild(el('span', 'tag t-new', (REASONS[k] || k) + ' ×' + n)));
     cell(tr, String(r.count ?? ''), 'nw');
     const d = cell(tr, ago(r.last), 'nw dim'); d.title = fmt(r.last);
+    const a = el('div', 'acts'), id = String(r.routeId);
+    a.append(btn('Odbaci', '', (b) => act(b, 'Potvrdi', 'admin_dismiss_reports', { p_id: id }, 'Prijave odbačene.')),
+      btn('Skloni', 'red', (b) => act(b, 'Potvrdi', 'admin_hide_route', { p_id: id }, 'Ruta sklonjena.')));
+    if (r.ownerId) a.append(btn('Zabrani vozača', 'red', (b) => act(b, 'Potvrdi zabranu', 'admin_ban_user', { p_user: r.ownerId }, 'Vozaču je zabranjeno objavljivanje.')));
+    cell(tr, a);
     return tr; }));
+}
+
+function renderPeople(dash) {
+  const bans = dash.bans || [], mods = dash.mods || [], log = dash.log || [];
+  const list = (box, items, none, row) => box.replaceChildren(...(items.length ? items.map(row) : [el('div', 'none', none)]));
+  list($('bans'), bans, 'Niko nema zabranu.', (x) => { const d = el('div', 'li'), t = el('div', null, x.nickname);
+    t.appendChild(el('div', 'dim', 'od ' + fmt(x.since))); d.append(t, btn('Ukini', '', (b) => act(b, 'Potvrdi', 'admin_unban_user', { p_user: x.userId }, 'Zabrana ukinuta.'))); return d; });
+  list($('mods'), mods, 'Nema moderatora. Dodaju se u aplikaciji.', (x) => { const d = el('div', 'li');
+    d.append(el('div', null, x.nickname), btn('Ukloni', 'red', (b) => act(b, 'Potvrdi', 'admin_set_role', { p_user: x.userId, p_role: 'none' }, 'Moderator uklonjen.'))); return d; });
+  $('lCount').textContent = log.length; $('nL').textContent = bans.length;
+  if (!log.length) return emptyRow($('log'), 4, 'Još nema akcija.');
+  $('log').replaceChildren(...log.map((l) => { const tr = el('tr');
+    const d = cell(tr, ago(l.at), 'nw dim'); d.title = fmt(l.at);
+    cell(tr, l.actor || '–'); cell(tr, LOG[l.action] || l.action);
+    const t = cell(tr, l.target || '–'); if (l.note) t.appendChild(el('div', 'sub', l.note));
+    return tr; }));
+}
+
+function renderGrowth() {
+  const svg = $('gSvg'), NS = 'http://www.w3.org/2000/svg', W = svg.clientWidth || 800, H = 180, B = 20;
+  const vals = growth.map((g) => Number(g[metric]) || 0), max = Math.max(1, ...vals), n = vals.length || 1;
+  const total = vals.reduce((a, b) => a + b, 0);
+  $('gTot').replaceChildren('Ukupno ', el('b', null, String(total)), ' ' + METRIC[metric] + ' za 30 dana');
+  const step = Math.pow(10, Math.floor(Math.log10(max))), top = Math.ceil(max / step) * step;
+  const y = (v) => (H - B) - (v / top) * (H - B - 8), bw = W / n;
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const kids = [];
+  [0, top / 2, top].forEach((v) => { kids.push(mk('line', { x1: 0, x2: W, y1: y(v), y2: y(v), stroke: '#2a2a30', 'stroke-width': 1 }));
+    const t = mk('text', { x: W, y: y(v) - 4, 'text-anchor': 'end', class: 'ax' }); t.textContent = Number.isInteger(v) ? v : v.toFixed(1); kids.push(t); });
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  growth.forEach((g, i) => {
+    const v = vals[i], x = i * bw + 1, w = Math.max(2, bw - 2), h = (H - B) - y(v);
+    if (v > 0) kids.push(mk('path', { d: `M${x},${H - B}V${H - B - h + Math.min(4, h)}q0,-${Math.min(4, h)} ${Math.min(4, w / 2)},-${Math.min(4, h)}H${x + w - Math.min(4, w / 2)}q${Math.min(4, w / 2)},0 ${Math.min(4, w / 2)},${Math.min(4, h)}V${H - B}Z`, fill: '#f59e0b' }));
+    if (i % 7 === (n - 1) % 7) { const t = mk('text', { x: x + w / 2, y: H - 4, 'text-anchor': 'middle', class: 'ax' });
+      t.textContent = new Date(g.d + 'T12:00').toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'numeric' }); kids.push(t); }
+    const hit = mk('rect', { x: i * bw, y: 0, width: bw, height: H - B, fill: 'transparent' });
+    hit.addEventListener('mouseenter', () => { const tip = $('gTip'); tip.hidden = false;
+      tip.replaceChildren(new Date(g.d + 'T12:00').toLocaleDateString('sr-Latn-RS', { weekday: 'short', day: 'numeric', month: 'numeric' }), el('b', null, String(v)));
+      tip.style.left = (svg.getBoundingClientRect().left - svg.parentNode.getBoundingClientRect().left + x + w / 2) + 'px';
+      tip.style.top = (svg.offsetTop + y(v)) + 'px'; });
+    hit.addEventListener('mouseleave', () => { $('gTip').hidden = true; });
+    kids.push(hit);
+  });
+  svg.replaceChildren(...kids);
 }
 
 function renderErrors(list) {
   $('eCount').textContent = list.length; $('nE').textContent = list.length;
   if (!list.length) return emptyRow($('errors'), 4, 'Nema prijavljenih grešaka.');
   $('errors').replaceChildren(...list.map((e) => { const tr = el('tr');
-    const d = cell(tr, ago(e.at), 'nw dim'); d.title = fmt(e.at);
-    cell(tr, el('span', 'tag t-red', e.kind || '–'));
-    const m = el('div', 'clamp', e.message); m.title = 'Klikni za ceo tekst'; m.addEventListener('click', () => m.classList.toggle('open')); cell(tr, m);
-    cell(tr, e.version || '–', 'nw dim');
+    const m = el('div', 'clamp', e.message); m.title = 'Klikni za ceo tekst'; m.addEventListener('click', () => m.classList.toggle('open'));
+    const c = cell(tr, el('span', 'tag t-red', e.kind || '–')); c.appendChild(m);
+    cell(tr, String(e.count), 'nw');
+    cell(tr, (e.versions || []).join(', ') || '–', 'dim');
+    const d = cell(tr, ago(e.last), 'nw dim'); d.title = 'Prva: ' + fmt(e.first) + '\nPoslednja: ' + fmt(e.last);
     return tr; }));
 }
 
 async function load() {
   msg('tMsg'); $('pMsg').hidden = true;
   $('reload').classList.add('spin'); $('reload').disabled = true;
-  if (!$('kpiA').children.length) { skeleton($('testers'), 6); skeleton($('reports'), 5); skeleton($('errors'), 4); }
+  if (!$('kpiA').children.length) { skeleton($('testers'), 6); skeleton($('reports'), 6); skeleton($('errors'), 4); skeleton($('log'), 4); }
   try {
-    const [dash, list] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers')]);
-    testers = list || [];
+    const [dash, list, gr, eg] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers'),
+      rpc('admin_growth', { p_days: 30 }), rpc('admin_error_groups', { p_days: 14 })]);
+    testers = list || []; growth = gr || [];
     const s = dash.stats || {}, a = dash.activity || {}, reports = dash.reports || [];
     kpis($('kpiA'), [['Vozači', s.users], ['Javne rute', s.publicRoutes], ['Novi vozači 7 d', a.newUsers7], ['Nove rute 7 d', a.newRoutes7], ['Sobe za vožnju 24 h', s.rooms]]);
     kpis($('kpiB'), [['Aktivni danas', a.active1], ['Aktivni 7 dana', a.active7],
       ['Otvorene prijave ruta', reports.length, reports.length ? 'hot' : ''], ['Greške 24 h', a.errors1, a.errors1 > 0 ? 'bad' : ''], ['Najmanja verzija', dash.minVersion]]);
     $('nT').textContent = testers.length;
-    renderTesters(); renderReports(reports); renderErrors(dash.errors || []);
+    renderTesters(); renderReports(reports); renderErrors(eg || []); renderPeople(dash); renderGrowth();
     $('upd').textContent = 'Osveženo u ' + new Date().toLocaleTimeString('sr-Latn-RS', { hour: '2-digit', minute: '2-digit' });
   } catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; }
   finally { $('reload').classList.remove('spin'); $('reload').disabled = false; }
@@ -291,8 +404,8 @@ $('logout').addEventListener('click', () => {
 });
 $('reload').addEventListener('click', load);
 $('q').addEventListener('input', renderTesters);
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
-  filter = b.dataset.f; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTesters();
+document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+  filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTesters();
 }));
 $('csv').addEventListener('click', () => {
   const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
@@ -306,16 +419,37 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(fresh.join(', ')); msg('tMsg', 'Kopirano ' + fresh.length + ' adresa.'); }
   catch { msg('tMsg', 'Kopiranje nije uspelo.', true); }
 });
-// Dva klika umesto confirm(): prvi naoruža dugme, drugi (u roku od 4 s) potvrđuje.
-$('invited').addEventListener('click', async () => {
-  const b = $('invited'), ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
-  if (!ids.length) return;
-  if (!armed) { b.textContent = 'Potvrdi: ' + ids.length + ' kao pozvani'; b.classList.add('warn');
-    armed = setTimeout(() => { armed = null; b.textContent = 'Označi nove kao pozvane'; b.classList.remove('warn'); }, 4000); return; }
-  clearTimeout(armed); armed = null; b.textContent = 'Označi nove kao pozvane'; b.classList.remove('warn');
-  try { await rpc('admin_testers_invited', { p_ids: ids }); await load(); msg('tMsg', 'Označeno ' + ids.length + ' kao pozvani.'); }
-  catch (e) { msg('tMsg', e.message, true); }
+$('invited').addEventListener('click', (ev) => {
+  const ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
+  if (ids.length) twice(ev.currentTarget, 'Potvrdi: ' + ids.length + ' bez mejla', async () => {
+    try { await rpc('admin_testers_invited', { p_ids: ids }); await load(); msg('tMsg', 'Označeno ' + ids.length + ' kao pozvani.'); }
+    catch (e) { msg('tMsg', e.message, true); }
+  });
 });
+async function invite(body) {
+  const r = await fetch(URL_ + '/functions/v1/tester-invite', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || data.message || ('Greška ' + r.status));
+  return data;
+}
+$('testMail').addEventListener('click', async (ev) => {
+  const b = ev.currentTarget; b.disabled = true; msg('tMsg', 'Šaljem probni mejl…');
+  try { await invite({ test: true }); msg('tMsg', 'Probni mejl je poslat na tvoju adresu.'); }
+  catch (e) { msg('tMsg', e.message, true); } finally { b.disabled = false; }
+});
+$('sendInv').addEventListener('click', (ev) => {
+  const b = ev.currentTarget, ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
+  if (ids.length) twice(b, 'Potvrdi slanje na ' + ids.length + ' adresa', async () => {
+    b.disabled = true; msg('tMsg', 'Šaljem pozive…');
+    try { const r = await invite({ ids }); await load(); msg('tMsg', 'Poslato ' + r.sent + ' poziva.' + (r.error ? ' ' + r.error : ''), !!r.error); }
+    catch (e) { msg('tMsg', e.message, true); b.disabled = false; }
+  });
+});
+document.querySelectorAll('#gSeg button').forEach((b) => b.addEventListener('click', () => {
+  metric = b.dataset.m; document.querySelectorAll('#gSeg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderGrowth();
+}));
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => growth.length && renderGrowth(), 150); });
 
 if (token) { rpc('my_role').then((r) => (r === 'admin' ? showPanel() : logout()), logout); } else logout();
 </script>
