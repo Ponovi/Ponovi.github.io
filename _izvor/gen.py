@@ -12,7 +12,7 @@ def V(name):
     return hashlib.sha1(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 PLAY = "https://play.google.com/store/apps/details?id=com.atv.offroad"
 MAIL = "replay34300@gmail.com"
-SITE = "https://ponovi.github.io/"
+SITE = "https://atvoffroad.rs/"
 # Dok aplikacija nije javno na Google Play-u, dugmad vode na prijavu za testere.
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
