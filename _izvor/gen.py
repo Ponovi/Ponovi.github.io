@@ -234,10 +234,11 @@ def head(t, path, title, desc, up, extra="", alts=None):
 def header(t, up, home, other, nav):
     links = "".join(f'<a href="{h}">{l}</a>' for h, l in nav)
     return f'''<body>
+<script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima")</script>
 <a class="skip" href="#glavno">{t["skip"]}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34">ATV <b>OFFROAD</b></a>
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
     <nav class="nav" aria-label="{t["nav_label"]}">{links}<a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></nav>
   </div>
 </header>'''
