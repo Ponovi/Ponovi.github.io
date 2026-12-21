@@ -505,6 +505,15 @@ NEWS = {
       ("Safety and service","SOS text with your location, warnings, back to start and a service log.")])]),
 }
 
+
+# „Šta je novo” se puni iz changelog.json (isti fajl koristi aplikacija: atv-mapa/src/changelog.json).
+# Kopiraj ga ovde posle svake verzije aplikacije; bez fajla ostaje lista iznad.
+_cl = os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json")
+if os.path.exists(_cl):
+    _rel = json.load(open(_cl, encoding="utf-8"))
+    for _L in ("sr", "en"):
+        NEWS[_L]["rel"] = [(r["version"], r["status"][_L], r["note"][_L], [tuple(it[_L]) for it in r["items"]]) for r in _rel]
+
 def news(L):
     t = dict(T[L]); n = NEWS[L]; up = n["up"]; t["_up"] = up
     t["other_lang"] = "en" if L == "sr" else "sr"

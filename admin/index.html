@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – ATV Offroad</title>
+<meta name="theme-color" content="#09090b">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/sajt.css?v=654aec7b">
+<style>
+.adm{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+.adm h1{font-size:44px;margin:6px 0 18px}
+.adm form.login{display:grid;gap:10px;max-width:360px}
+.adm input,.adm button{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.adm button{cursor:pointer;font-weight:700}
+.adm button.p{background:var(--amber);color:var(--amber-ink);border:none}
+.adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.adm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 26px}
+.adm .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.adm .stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--amber)}
+.adm .stat span{font-size:12px;color:var(--mute)}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}
+.adm th,.adm td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.adm th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.adm .msg{min-height:22px;color:var(--mute)}
+.adm .err{color:var(--red)}
+.adm h2{font-size:30px;margin:26px 0 8px}
+.adm .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;border:1px solid}
+</style>
+</head>
+<body>
+<main class="adm">
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+  <div class="label" style="margin-top:22px">Samo za admina</div>
+  <h1>Admin</h1>
+
+  <form class="login" id="login" hidden>
+    <input type="email" name="email" autocomplete="username" placeholder="Mejl naloga u aplikaciji" required>
+    <input type="password" name="password" autocomplete="current-password" placeholder="Lozinka" required>
+    <button class="p" type="submit">Prijavi se</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="row"><span class="msg" id="who"></span><button type="button" id="reload">Osveži</button><button type="button" id="logout">Odjavi se</button></div>
+    <div class="stats" id="stats"></div>
+
+    <h2>Prijave testera</h2>
+    <div class="row">
+      <button type="button" class="p" id="csv">Preuzmi CSV</button>
+      <button type="button" id="copy">Kopiraj nove adrese</button>
+      <button type="button" id="invited">Označi nove kao pozvane</button>
+      <span class="msg" id="tMsg" role="status"></span>
+    </div>
+    <table><thead><tr><th>Mejl</th><th>Telefon</th><th>Vozilo</th><th>Jezik</th><th>Datum</th><th>Status</th></tr></thead><tbody id="testers"></tbody></table>
+
+    <h2>Poslednje greške</h2>
+    <table><thead><tr><th>Vreme</th><th>Vrsta</th><th>Poruka</th><th>Verzija</th></tr></thead><tbody id="errors"></tbody></table>
+  </section>
+</main>
+<script>
+// Admin strana: prijava istim nalogom kao u aplikaciji. Svaku funkciju baza ponovo proverava (is_admin),
+// pa bez admin naloga strana ne dobija ništa. Ključ ispod je javni (publishable), isti kao na početnoj.
+const URL_ = 'https://wsqmrljxrkhwsvngzzvx.supabase.co', KEY = 'sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK';
+const $ = (id) => document.getElementById(id);
+let token = sessionStorage.getItem('atv_admin_token');
+let testers = [];
+
+async function api(path, body, auth = true) {
+  const r = await fetch(URL_ + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (auth && token ? token : KEY) },
+    body: JSON.stringify(body || {}),
+  });
+  const data = await r.json().catch(() => null);
+  if (r.status === 401) { logout(); throw new Error('Sesija je istekla. Prijavi se ponovo.'); }
+  if (!r.ok) throw new Error((data && (data.message || data.error_description || data.msg)) || ('Greška ' + r.status));
+  return data;
+}
+const rpc = (name, args) => api('/rest/v1/rpc/' + name, args);
+
+function cell(tr, text) { const td = document.createElement('td'); td.textContent = text ?? ''; tr.appendChild(td); return td; }
+const fmt = (d) => new Date(d).toLocaleString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+function logout() {
+  token = null; sessionStorage.removeItem('atv_admin_token');
+  $('panel').hidden = true; $('login').hidden = false;
+}
+
+async function load() {
+  $('tMsg').textContent = '';
+  const [dash, list] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers')]);
+  testers = list || [];
+  const s = dash.stats || {}, a = dash.activity || {};
+  $('stats').replaceChildren(...[
+    ['Vozači', s.users], ['Javne rute', s.publicRoutes], ['Aktivni danas', a.active1], ['Aktivni 7 dana', a.active7],
+    ['Novi vozači 7 d', a.newUsers7], ['Nove rute 7 d', a.newRoutes7], ['Otvorene prijave', (dash.reports || []).length],
+    ['Prijave testera', testers.length], ['Greške 24 h', a.errors1], ['Najmanja verzija', dash.minVersion],
+  ].map(([label, n]) => { const d = document.createElement('div'); d.className = 'stat';
+    const b = document.createElement('b'); b.textContent = n ?? '–'; const sp = document.createElement('span'); sp.textContent = label;
+    d.append(b, sp); return d; }));
+  $('testers').replaceChildren(...testers.map((x) => { const tr = document.createElement('tr');
+    cell(tr, x.email); cell(tr, x.phone); cell(tr, x.vehicle); cell(tr, (x.lang || '').toUpperCase()); cell(tr, fmt(x.createdAt));
+    const st = cell(tr, ''); const tg = document.createElement('span'); tg.className = 'tag';
+    tg.textContent = x.status === 'new' ? 'NOVO' : 'POZVAN'; tg.style.color = x.status === 'new' ? 'var(--amber)' : 'var(--green)'; st.appendChild(tg);
+    return tr; }));
+  $('errors').replaceChildren(...(dash.errors || []).map((e) => { const tr = document.createElement('tr');
+    cell(tr, fmt(e.at)); cell(tr, e.kind); cell(tr, e.message); cell(tr, e.version); return tr; }));
+}
+function showPanel() { $('login').hidden = true; $('panel').hidden = false; load().catch((e) => { $('tMsg').textContent = e.message; $('tMsg').className = 'msg err'; }); }
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  $('loginMsg').textContent = 'Prijavljujem…'; $('loginMsg').className = 'msg';
+  try {
+    const r = await api('/auth/v1/token?grant_type=password', { email: d.get('email'), password: d.get('password') }, false);
+    token = r.access_token; sessionStorage.setItem('atv_admin_token', token);
+    const role = await rpc('my_role');
+    if (role !== 'admin') { logout(); throw new Error('Ovaj nalog nije admin.'); }
+    $('who').textContent = 'Prijavljen: ' + (r.user && r.user.email || '');
+    e.target.reset(); $('loginMsg').textContent = '';
+    showPanel();
+  } catch (err) { $('loginMsg').textContent = err.message; $('loginMsg').className = 'msg err'; }
+});
+$('logout').addEventListener('click', () => { fetch(URL_ + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token } }).catch(() => {}); logout(); });
+$('reload').addEventListener('click', showPanel);
+$('csv').addEventListener('click', () => {
+  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['email', 'telefon', 'vozilo', 'jezik', 'datum', 'status'], ...testers.map((x) => [x.email, x.phone, x.vehicle, x.lang, x.createdAt, x.status])];
+  const blob = new Blob(['\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'testeri-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('copy').addEventListener('click', async () => {
+  const fresh = testers.filter((x) => x.status === 'new').map((x) => x.email);
+  try { await navigator.clipboard.writeText(fresh.join(', ')); $('tMsg').textContent = 'Kopirano ' + fresh.length + ' adresa.'; }
+  catch { $('tMsg').textContent = 'Kopiranje nije uspelo.'; }
+});
+$('invited').addEventListener('click', async () => {
+  const ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
+  if (!ids.length) return;
+  try { await rpc('admin_testers_invited', { p_ids: ids }); await load(); $('tMsg').textContent = 'Označeno ' + ids.length + ' kao pozvani.'; }
+  catch (e) { $('tMsg').textContent = e.message; $('tMsg').className = 'msg err'; }
+});
+
+if (token) { rpc('my_role').then((r) => (r === 'admin' ? showPanel() : logout()), logout); } else logout();
+</script>
+</body>
+</html>

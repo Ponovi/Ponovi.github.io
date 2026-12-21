@@ -1,0 +1,42 @@
+[
+  {
+    "version": "1.2",
+    "status": { "sr": "U pripremi", "en": "In the works" },
+    "note": { "sr": "Uskoro na Google Play", "en": "Coming soon to Google Play" },
+    "items": [
+      { "sr": ["Engleski jezik", "Aplikacija je na srpskom i engleskom. Jezik biraš pri prvom pokretanju, a menjaš ga u profilu. I obaveštenja stižu na tvom jeziku."],
+        "en": ["English language", "The app speaks Serbian and English. Pick your language on first launch and change it in your profile. Notifications arrive in your language too."] },
+      { "sr": ["Novi izgled „Topografija”", "Tamne tople boje, izohipse u prozorima, uske cifre koje se čitaju u vožnji i jedna amber boja za sva glavna dugmad."],
+        "en": ["New “Topography” look", "Warm dark colours, contour lines in every sheet, narrow digits you can read while riding and one amber colour for every main button."] },
+      { "sr": ["Veći brzinomer", "Brzina je krupno levo, a pored nje pređeni put, vreme i visina. Nagib i GPS su u donjem redu."],
+        "en": ["Bigger speedometer", "Speed sits large on the left, with distance, time and altitude next to it. Slope and GPS are on the bottom row."] },
+      { "sr": ["Nova slika vožnje", "Kartica za deljenje sa izohipsama, ogromnim kilometrima i tri podatka: vožnja, uspon i maksimalna brzina."],
+        "en": ["New ride card", "A share card with contour lines, huge kilometres and three numbers: ride time, climb and top speed."] },
+      { "sr": ["Novi pinovi i ruta", "Pin je tamna kapljica sa ikonicom u boji, a linija rute ima tamni obod da se vidi i na svetloj mapi."],
+        "en": ["New pins and route line", "Pins are dark drops with a coloured icon, and the route line has a dark outline so it stays visible on light maps."] },
+      { "sr": ["Tvoje ime na rutama", "Rute u Zajednici uvek pokazuju trenutno ime i avatar vozača, i kad ih promeniš posle objave."],
+        "en": ["Your name on routes", "Community routes always show the rider's current name and avatar, even if they change them after publishing."] },
+      { "sr": ["Provereni pinovi", "Pin koji je admin lično proverio ima oznaku „Provereno”."],
+        "en": ["Verified pins", "A pin the admin has checked in person carries a “Verified” mark."] },
+      { "sr": ["Noćna mapa", "Novi sloj mape za vožnju po mraku."],
+        "en": ["Night map", "A new map layer for riding after dark."] },
+      { "sr": ["Tri puta manja", "APK je sa 13 MB pao na 3,3 MB, a aplikacija se brže pokreće."],
+        "en": ["Three times smaller", "The APK went from 13 MB to 3.3 MB, and the app starts faster."] }
+    ]
+  },
+  {
+    "version": "1.1",
+    "status": { "sr": "Prva verzija", "en": "First version" },
+    "note": { "sr": "", "en": "" },
+    "items": [
+      { "sr": ["Snimanje vožnje", "Pređeni put, vreme, brzina, visina i nagib, i snimanje sa ugašenim ekranom."],
+        "en": ["Ride recording", "Distance, time, speed, altitude and slope, and recording with the screen off."] },
+      { "sr": ["Grupna vožnja", "Soba sa kodom, drugari uživo na mapi i poziv u pomoć celoj sobi."],
+        "en": ["Group rides", "A room with a code, friends live on the map and a call for help to the whole room."] },
+      { "sr": ["Pinovi, rute i zajednica", "Pinovi za teren, zvanične tačke, uvoz i izvoz GPX i objava ruta u zajednici."],
+        "en": ["Pins, routes and community", "Pins for the terrain, official points, GPX import and export, and sharing routes with the community."] },
+      { "sr": ["Bezbednost i servis", "SOS SMS sa lokacijom, upozorenja, nazad na start i servisna knjižica."],
+        "en": ["Safety and service", "SOS text with your location, alerts, back to start and a service log."] }
+    ]
+  }
+]
