@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.atv.offroad",
+    "sha256_cert_fingerprints": ["D0:55:C5:91:8C:F9:8A:3B:53:FB:E1:E1:3D:2D:5C:00:71:D6:D8:D0:06:13:E4:D0:7D:D9:51:D1:0B:B8:99:6E"]
+  }
+}]

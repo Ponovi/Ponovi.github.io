@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="sr" href="https://atvoffroad.rs/politika-privatnosti/">
 <link rel="alternate" hreflang="en" href="https://atvoffroad.rs/politika-privatnosti/en/">
 <meta name="theme-color" content="#09090b">
-<link rel="stylesheet" href="../../assets/sajt.css?v=654aec7b">
+<link rel="stylesheet" href="../../assets/sajt.css?v=f9854252">
 </head>
 <body>
 <script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima")</script>
@@ -41,6 +41,8 @@
 <tr><td data-l="Data">Precise location (GPS)</td><td data-l="Why">Showing your position on the map, recording routes, off-route and nearby-point alerts, SOS message</td><td data-l="Stored">On the phone. In the cloud only as part of a route you save, or during a group ride</td></tr>
 <tr><td data-l="Data">Background location</td><td data-l="Why">Only while you record a ride or are in a group ride room, so it keeps working with the screen off. A persistent notification is shown on the phone</td><td data-l="Stored">On the phone, as part of the recorded route. In a room it is sent only to room members (see “Group ride” below)</td></tr>
 <tr><td data-l="Data">Routes and points (pins)</td><td data-l="Why">Your ride history, stats, sharing</td><td data-l="Stored">On the phone. In the cloud if you are signed in</td></tr>
+<tr><td data-l="Data">Pin photo, if you add one</td><td data-l="Why">To show what the place looks like. Before saving we shrink it and strip the file data (location, time, phone)</td><td data-l="Stored">On the phone. In the cloud if you are signed in. Others see it only with a public route</td></tr>
+<tr><td data-l="Data">“Passable / not passable” report</td><td data-l="Why">So riders know whether a route can be ridden. The route shows only the latest report and its date, without your name</td><td data-l="Stored">Cloud, linked to your account</td></tr>
 <tr><td data-l="Data">Email and password</td><td data-l="Why">Signing in. We never see your password; it is stored encrypted</td><td data-l="Stored">Cloud (Supabase)</td></tr>
 <tr><td data-l="Data">Nickname, vehicle model and avatar (helmet)</td><td data-l="Why">Shown with routes you publish to the Community and in group rides</td><td data-l="Stored">Cloud</td></tr>
 <tr><td data-l="Data">SOS phone number</td><td data-l="Why">Quickly sending an SOS message to a person you choose</td><td data-l="Stored">On the phone and in your cloud profile. Only you can see it</td></tr>
@@ -49,14 +51,14 @@
 <tr><td data-l="Data">Settings (map layer, sound, vehicle service, language)</td><td data-l="Why">So the app remembers your choices</td><td data-l="Stored">On the phone only</td></tr>
 </tbody>
 </table>
-<p>We do not collect contacts, photos, messages or data about other apps. There are no analytics or advertising libraries.</p>
+<p>We do not collect contacts, messages, photos you did not add to a pin yourself, or data about other apps. There are no analytics or advertising libraries.</p>
 
 <h2>Tester sign-up on the website</h2>
-<p>If you sign up for testing on this website, we keep the Gmail address you enter and, if you enter them, your phone and vehicle model and your language. We use them only to invite you to the Google Play test, we do not publish them and we share them with no one except Google Play (we add the address to the testers list). They are stored in the database (Supabase, Frankfurt) and deleted when the app is publicly released, or earlier if you write to us.</p>
+<p>If you sign up for testing on this website, we keep the Gmail address you enter and, if you enter them, your phone and vehicle model and your language. We use them only to send you the test invite and we do not publish them. The invite email is sent by the Resend service, which therefore receives your address and the text of the invite. If testing moves to Google Play, we also add the address to their testers list. They are stored in the database (Supabase, Frankfurt) and deleted when the app is publicly released, or earlier if you write to us.</p>
 
 <h2>What is shared and with whom</h2>
 <ul>
-<li><strong>Community.</strong> Routes are private until you publish them. Before publishing, a public route is trimmed by 200 m at the start and end so nobody can see where you live or park, and timestamps are removed. Your nickname and vehicle model are shown with it.</li>
+<li><strong>Community.</strong> Routes are private until you publish them. Before publishing, a public route is trimmed by 200 m at the start and end so nobody can see where you live or park, and timestamps are removed. Your nickname and vehicle model are shown with it, along with photos of pins outside those 200 m.</li>
 <li><strong>Group ride.</strong> While you are in a room, your current position, heading, speed, nickname, vehicle model and avatar are sent only to members of that room. If you press “Tell the room I need help”, room members also get that notice. If you lose signal, others see your last known position for up to 15 minutes. A room expires after 24 hours.</li>
 <li><strong>SOS.</strong> The app opens your SMS app with a message and your location. You send it, and it goes only to the number you choose.</li>
 <li><strong>Official points</strong> (hazards, fuel, springs) are placed by the app's administrator and moderators and everyone can see them. Temporary points (for example mud or a fallen tree) disappear by themselves when they expire, at the latest after 30 days.</li>
@@ -68,7 +70,7 @@
 <ol>
 <li>Only publish routes you actually rode.</li>
 <li>No routes through private land, protected areas or closed roads.</li>
-<li>No insults, swearing or ads in names and descriptions.</li>
+<li>No insults, swearing or ads in names, descriptions and photos.</li>
 <li>Mark dangerous spots with a pin, don't keep them quiet.</li>
 <li>Routes that break the rules are removed, and repeat offences mean a publishing ban.</li>
 </ol>
@@ -77,13 +79,15 @@
 <h2>Third-party services</h2>
 <ul>
 <li><strong>Supabase</strong> (server in Frankfurt, EU): account, profile, cloud routes and group rides.</li>
+<li><strong>Resend</strong> (USA): sends the test invite email. It receives your address and the text of the email.</li>
+<li><strong>GitHub</strong> (USA): hosts this website and the app download file, and keeps a weekly database backup in private storage.</li>
 <li><strong>Map providers</strong> (CyclOSM / OpenStreetMap France, OpenTopoMap, Esri): the phone downloads map images from them. As with any website, they see your IP address and the part of the map being loaded. We do not send them your route or account.</li>
 <li><strong>Google Play services</strong> may be used to determine location on the phone, under Google's terms.</li>
 <li><strong>Firebase Cloud Messaging</strong> (Google): delivers notifications to the phone. It receives only the phone's token and the message text, without your location or route. You can turn notifications off in the phone settings.</li>
 </ul>
 
 <h2>How long we keep data</h2>
-<p>Cloud data is kept while you have an account. When you delete a route, it is also deleted from the cloud. Group rooms expire after 24 hours. Data on the phone stays until you delete it or uninstall the app.</p>
+<p>Cloud data is kept while you have an account. When you delete a route, it is also deleted from the cloud. Group rooms expire after 24 hours. Database backups are kept for at most 35 days, after which deleted data is gone from them too. Data on the phone stays until you delete it or uninstall the app.</p>
 
 <h2>Deleting your account and data</h2>
 <p>In the app open <strong>Profile → Delete account</strong>. This immediately and permanently deletes your account, profile, all your cloud routes and your public routes in the Community. If you cannot access the app, send a request to the contact address above and we will delete the account within 30 days.</p>

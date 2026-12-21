@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta u aplikaciji – ATV Offroad</title>
+<meta name="description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ruta u aplikaciji – ATV Offroad">
+<meta property="og:description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
+<meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/sajt.css?v=f9854252">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a></div></header>
+<main class="doc nf">
+<div class="label">ATV Offroad</div>
+<h1>Ruta u aplikaciji</h1>
+<p class="lead">Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad. <span lang="en">A friend sent you a route. Open it in the ATV Offroad app.</span></p>
+<div class="cta"><a class="btn btn-play" id="otvori" href="../preuzmi/">Otvori u aplikaciji · Open</a>
+<a class="btn btn-ghost" href="../preuzmi/">Nemam aplikaciju</a> <a class="btn btn-ghost" href="../en/download/" lang="en">Get the app</a></div>
+</main>
+<script>
+// Android otvara link pravo u aplikaciji; dugme to radi i kad je link otvoren u pregledaču.
+if (/Android/i.test(navigator.userAgent)) document.getElementById('otvori').href =
+  'intent://' + location.host + location.pathname + location.search.replace(/[^\w?=&-]/g, '') +
+  '#Intent;scheme=https;package=com.atv.offroad;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/preuzmi/') + ';end';
+</script>
+</body>
+</html>

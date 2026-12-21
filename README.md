@@ -6,6 +6,9 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 |---|---|
 | Početna | `index.html`, `en/index.html` |
 | Šta je novo | `novosti/`, `en/whats-new/` |
+| Preuzimanje APK-a | `preuzmi/`, `en/download/` |
+| Staze za kvad (tekst za pretragu) | `staze-za-kvad/`, `en/atv-trails-serbia/` |
+| Linkovi iz aplikacije (noindex) | `r/`, `soba/` |
 | Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 | Uslovi korišćenja | `uslovi-koriscenja/`, `en/terms/` |
@@ -19,6 +22,9 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 - Admin strana `admin/`: prijava nalogom iz aplikacije; baza proverava admin ulogu za svaku funkciju. Prijave testera (CSV), statistika i greške.
 - Uslovi korišćenja se prave iz `_izvor/uslovi.py` (isti generator ih pokreće).
 - Izjave testera: lista `IZJAVE` u `_izvor/gen.py`. Odeljak „Šta kažu vozači” se pojavi tek kad lista nije prazna. Samo prave izjave, uz pristanak vozača.
+- Preuzimanje i strane za linkove se prave iz `_izvor/strane.py` (isti generator ih pokreće).
+- Nova verzija APK-a: zameni `atv-offroad.apk` u korenu, podigni `APP_VERSION` u `_izvor/gen.py`, prekopiraj `changelog.json` i pokreni generator.
+- `.well-known/assetlinks.json` sadrži otisak ključa kojim je APK potpisan. Bez njega linkovi rute otvaraju sajt umesto aplikacije.
 - Stil: `assets/sajt.css`. Animacija na vrhu: `assets/scena.js`. Vrteška slika: `assets/vrteska.js`.
 - Snimci ekrana: `assets/slike/` (`sr-*` i `en-*`, 780×1688).
 

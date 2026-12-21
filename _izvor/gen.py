@@ -16,6 +16,8 @@ SITE = "https://atvoffroad.rs/"
 # Dok aplikacija nije javno na Google Play-u, dugmad vode na prijavu za testere.
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
+# Verzija fajla atv-offroad.apk u korenu sajta (strane preuzmi/ i en/download/).
+APP_VERSION = "1.3.0"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
 IZJAVE = []
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
@@ -66,11 +68,11 @@ T = {
   soon="Uskoro na Google Play", tester_btn="Postani tester",
   t_id="tester", t_kicker="Rani pristup", t_h2="Vozi pre <em>svih ostalih</em>",
   t_lead="Pre izlaska na Google Play tražimo vozače koji će aplikaciju testirati na terenu. Besplatno je, a tvoje primedbe ulaze u sledeću verziju.",
-  t_steps=[("Upiši svoj Gmail","Adresu sa kojom ulaziš na Google Play na telefonu. Samo za poziv u test, nigde je ne objavljujemo."),
-           ("Stiže ti poziv","Link za test na Google Play-u. Otvoriš ga na telefonu i klikneš „Postani tester”."),
-           ("Instaliraj i vozi","Aplikacija se instalira i ažurira kao svaka druga. Ostani u testu bar 14 dana.")],
-  t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail za Google Play: \nTelefon (model): \nŠta vozim: \n",
-  f_email="Gmail za Google Play", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
+  t_steps=[("Upiši svoj Gmail","Na njega stiže poziv. Koristimo ga samo za test i nigde ga ne objavljujemo."),
+           ("Stiže ti poziv","Mejl sa linkom za preuzimanje. Otvoriš ga na svom Android telefonu."),
+           ("Instaliraj i vozi","Aplikacija još nije na Google Play-u, pa telefon jednom traži dozvolu za instalaciju. Na strani za preuzimanje piše kako.")],
+  t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail: \nTelefon (model): \nŠta vozim: \n",
+  f_email="Tvoj Gmail", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
   f_send="Prijavi me", f_sending="Šaljem…", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši mejlom.",
   f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije mejlom ili porukom:",
   t_cta="Prijavi se mejlom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti za rani pristup:", share_ok="Link je kopiran.", t_note="Prvi krug testiranja ima ograničen broj mesta. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
@@ -107,19 +109,20 @@ T = {
            ("Lokacija ostaje u telefonu","U oblak ide samo ruta koju sačuvaš dok si prijavljen, ili dok si u grupnoj vožnji."),
            ("Brisanje u dva dodira","Profil → Obriši nalog briše nalog i sve podatke u oblaku odmah.")],
   privacy="politika-privatnosti/", privacy_l="Politika privatnosti", delete="brisanje-naloga/", delete_l="Brisanje naloga i podataka",
-  n_kicker="Šta je novo", n_h2="Uskoro <em>verzija 1.2</em>",
-  n_lead="Novi izgled „Topografija”, engleski jezik, veći brzinomer i tri puta manja aplikacija.", n_link="Sve novosti",
+  n_kicker="Šta je novo", n_h2="Nova <em>verzija 1.3</em>",
+  n_lead="Link koji otvara rutu ili sobu, rute najbliže tebi, ocena prohodnosti i slika uz pin.", n_link="Sve novosti",
   q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
   faq=[("Kada izlazi na Google Play?","Čim prođe test sa vozačima. Do tada je možeš dobiti pre svih, ako se prijaviš kao tester."),
        ("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
        ("Da li radi bez interneta?","Da. Snimanje vožnje, pinovi, SOS poruka i nazad na start rade bez interneta. Mapu za kraj gde voziš skineš unapred, preko menija Offline mapa. Za grupnu vožnju i zajednicu treba signal."),
+       ("Gde smem da vozim kvad?","Registrovan kvad sme na javne puteve, a u šumi samo na puteve namenjene vozilima. Nacionalni parkovi imaju stroža pravila. Više na strani <a href=\"staze-za-kvad/\">Staze za kvad u Srbiji</a>."),
        ("Da li mi treba nalog?","Ne za snimanje i čuvanje ruta u telefonu. Nalog (besplatan) treba za grupne sobe, objavu ruta u zajednici i čuvanje ruta u oblaku."),
        ("Da li troši bateriju?","GPS troši bateriju kao i svaka navigacija. Aplikacija koristi lokaciju u pozadini samo dok snimaš turu, i tada se vidi obaveštenje „Snimanje ture je aktivno”."),
        ("Ima li verzija za iPhone?","Za sada samo Android."),
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
   end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
-  foot_label="Podnožje", foot=[("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
+  foot_label="Podnožje", foot=[("staze-za-kvad/","Staze za kvad"),("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
  "en": dict(
@@ -137,11 +140,11 @@ T = {
   soon="Coming soon to Google Play", tester_btn="Become a tester",
   t_id="tester", t_kicker="Early access", t_h2="Ride it <em>before anyone else</em>",
   t_lead="Before launch on Google Play we are looking for riders to test the app on real trails. It is free, and your feedback goes into the next version.",
-  t_steps=[("Enter your Gmail","The address you use for Google Play on your phone. Only for the test invite, we never publish it."),
-           ("Get the invite","A Google Play test link. Open it on your phone and tap “Become a tester”."),
-           ("Install and ride","The app installs and updates like any other. Stay in the test for at least 14 days.")],
-  t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail for Google Play: \nPhone (model): \nWhat I ride: \n",
-  f_email="Gmail for Google Play", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
+  t_steps=[("Enter your Gmail","The invite goes there. We use it only for testing and never publish it."),
+           ("Get the invite","An email with a download link. Open it on your Android phone."),
+           ("Install and ride","The app is not on Google Play yet, so your phone asks once for permission to install it. The download page shows how.")],
+  t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail: \nPhone (model): \nWhat I ride: \n",
+  f_email="Your Gmail", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
   f_send="Sign me up", f_sending="Sending…", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
   f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
   t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up for early access too:", share_ok="Link copied.", t_note="The first testing round has a limited number of places. If you know someone who rides, send them this page.",
@@ -178,19 +181,20 @@ T = {
            ("Location stays on your phone","Only a route you save while signed in, or a live group ride, goes to the cloud."),
            ("Delete in two taps","Profile → Delete account removes your account and all cloud data right away.")],
   privacy="../politika-privatnosti/en/", privacy_l="Privacy policy", delete="delete-account/", delete_l="Delete your account and data",
-  n_kicker="What's new", n_h2="Coming soon: <em>version 1.2</em>",
-  n_lead="The new “Topography” look, English language, a bigger speedometer and an app three times smaller.", n_link="All updates",
+  n_kicker="What's new", n_h2="New: <em>version 1.3</em>",
+  n_lead="Links that open a route or room, routes nearest to you, passable reports and photos on pins.", n_link="All updates",
   q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",
   faq=[("When does it launch on Google Play?","As soon as testing with riders is done. Until then you can get it early by signing up as a tester."),
        ("Is the app free?","Yes. No ads and no subscription."),
        ("Does it work without internet?","Yes. Recording, pins, the SOS text and back to start all work offline. Download the map for your area ahead of time from the Offline map menu. Group rides and the community need a signal."),
+       ("Where can I ride a quad in Serbia?","A registered quad may use public roads, and in forests only roads meant for vehicles. National parks have stricter rules. More on the page <a href=\"atv-trails-serbia/\">ATV trails in Serbia</a>."),
        ("Do I need an account?","Not to record and keep routes on your phone. A free account is needed for ride rooms, sharing routes with the community and cloud backup."),
        ("Does it drain the battery?","GPS uses battery like any navigation app. The app uses location in the background only while you record a ride, and a notification shows while it does."),
        ("Is there an iPhone version?","Android only for now."),
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
   end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
-  foot_label="Footer", foot=[("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
+  foot_label="Footer", foot=[("atv-trails-serbia/","ATV trails in Serbia"),("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
 }
@@ -547,7 +551,7 @@ KIT = {
    h1="Medijski <em>kit</em>", lead="Sve što ti treba da pišeš o aplikaciji ATV Offroad ili da je podeliš sa svojim klubom. Slobodno koristi.",
    short_h="Ukratko", short="ATV Offroad je besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom: snimanje staza, grupna vožnja uživo, pinovi na terenu i SOS sa lokacijom, i bez signala.",
    long_h="Duži opis", long="Aplikaciju pravi Replay Studio RS iz Srbije, za vozače koji idu tamo gde nema puta ni signala. Vožnja se snima jednim dodirom i radi i sa ugašenim ekranom. Ekipa vidi jedni druge na mapi u realnom vremenu, a pinovi upozoravaju na blato, kvar ili opasnost. Nema reklama ni praćenja, a lokacija ostaje u telefonu dok vozač sam ne podeli rutu.",
-   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Zatvoreni test, uskoro na Google Play"),("Autor","Replay Studio RS (Jovan Janković), Aranđelovac, Srbija")],
+   facts_h="Činjenice", facts=[("Platforma","Android"),("Cena","Besplatno, bez reklama i pretplate"),("Jezici","srpski i engleski"),("Status","Test sa vozačima, uskoro na Google Play"),("Autor","Replay Studio RS (Jovan Janković), Aranđelovac, Srbija")],
    logo_h="Logo i boje", logo_note="Logo ne menjaj i ne razvlači. Na svetloj pozadini stavi ga na tamnu podlogu.",
    shots_h="Snimci ekrana", shots_note="Klikni sliku za punu veličinu (780 × 1688).",
    contact_h="Kontakt", nav=[("../#funkcije","Funkcije"),("../#tester","Postani tester")],
@@ -557,7 +561,7 @@ KIT = {
    h1="Press <em>kit</em>", lead="Everything you need to write about ATV Offroad or share it with your club. Free to use.",
    short_h="In short", short="ATV Offroad is a free Android app for riding quads, side-by-sides and dirt bikes: trail recording, live group rides, trail pins and SOS with your location, even with no signal.",
    long_h="Longer description", long="The app is made by Replay Studio RS from Serbia, for riders who go where there is no road and no signal. A ride records with one tap and keeps going with the screen off. The crew sees each other live on the map, and pins warn about mud, breakdowns or hazards. No ads, no tracking, and location stays on the phone until the rider shares a route.",
-   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Closed testing, coming soon to Google Play"),("Made by","Replay Studio RS (Jovan Janković), Aranđelovac, Serbia")],
+   facts_h="Facts", facts=[("Platform","Android"),("Price","Free, no ads or subscription"),("Languages","Serbian and English"),("Status","Testing with riders, coming soon to Google Play"),("Made by","Replay Studio RS (Jovan Janković), Aranđelovac, Serbia")],
    logo_h="Logo and colours", logo_note="Don't alter or stretch the logo. On light backgrounds, put it on a dark tile.",
    shots_h="Screenshots", shots_note="Click an image for full size (780 × 1688).",
    contact_h="Contact", nav=[("../#features","Features"),("../#tester","Become a tester")],
@@ -606,7 +610,10 @@ for f in ("brisanje-naloga/index.html", "en/delete-account/index.html", "politik
 
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from uslovi import terms
+from strane import pages, open_pages
+open_pages(ROOT, V("sajt.css"))
 for L in ("sr", "en"):
+    pages(L, dict(T[L]), lambda p: "../" * p.count("/"), globals())
     kit(L); terms(L, ROOT, SITE, MAIL, V("sajt.css"))
 for L in ("sr", "en"):
     index(T[L]); news(L)
