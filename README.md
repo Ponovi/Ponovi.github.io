@@ -9,11 +9,14 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 | Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 | Uslovi korišćenja | `uslovi-koriscenja/`, `en/terms/` |
+| Admin (skrivena, noindex) | `admin/` |
 
 Čist HTML i CSS, bez builda. GitHub objavi svaku izmenu za minut.
 
 - Početna i „Šta je novo” se prave iz `_izvor/gen.py` (oba jezika iz jednog šablona):
   izmeni tekst tamo pa pokreni `python3 _izvor/gen.py`. Folder `_izvor` se ne objavljuje.
+- „Šta je novo” se puni iz `_izvor/changelog.json`, kopije fajla `atv-mapa/src/changelog.json` (isti tekst vidi aplikacija posle ažuriranja).
+- Admin strana `admin/`: prijava nalogom iz aplikacije; baza proverava admin ulogu za svaku funkciju. Prijave testera (CSV), statistika i greške.
 - Uslovi korišćenja se prave iz `_izvor/uslovi.py` (isti generator ih pokreće).
 - Izjave testera: lista `IZJAVE` u `_izvor/gen.py`. Odeljak „Šta kažu vozači” se pojavi tek kad lista nije prazna. Samo prave izjave, uz pristanak vozača.
 - Stil: `assets/sajt.css`. Animacija na vrhu: `assets/scena.js`. Vrteška slika: `assets/vrteska.js`.
