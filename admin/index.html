@@ -164,6 +164,7 @@
     <nav class="jump" aria-label="Odeljci">
       <a href="#s-testeri">Prijave testera<i id="nT">–</i></a>
       <a href="#s-rute">Prijavljene rute<i id="nR">–</i></a>
+      <a href="#s-javne">Javne rute<i id="nP">–</i></a>
       <a href="#s-greske">Greške<i id="nE">–</i></a>
       <a href="#s-zajednica">Zabrane i dnevnik<i id="nL">–</i></a>
       <a href="#s-vozaci">Vozači</a>
@@ -171,7 +172,7 @@
     </nav>
 
     <section class="card" id="s-testeri">
-      <header><h2>Prijave testera<small id="tCount"></small></h2><span class="note">Prvo dodaj nove adrese u Play Console, pa im pošalji poziv.</span><button type="button" class="b p" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></header>
+      <header><h2>Prijave testera<small id="tCount"></small></h2><span class="note">Poziv vodi na stranu za preuzimanje aplikacije.</span><button type="button" class="b p" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></header>
       <div class="tools">
         <input class="srch" id="q" type="search" placeholder="Traži mejl, telefon, vozilo…" aria-label="Pretraga testera">
         <div class="seg" role="group" aria-label="Status">
@@ -191,6 +192,11 @@
     <section class="card" id="s-rute">
       <header><h2>Prijavljene rute<small id="rCount"></small></h2><span class="note">Skloni: ruta postaje privatna, vozač dobija obaveštenje. Odbaci: prijave se brišu, ruta ostaje.</span></header>
       <div class="tw"><table><thead><tr><th>Ruta</th><th>Vozač</th><th>Razlozi</th><th>Prijava</th><th>Poslednja</th><th>Akcija</th></tr></thead><tbody id="reports"></tbody></table></div>
+    </section>
+
+    <section class="card" id="s-javne">
+      <header><h2>Javne rute<small id="pCount"></small></h2><span class="note">Skloni: ruta postaje privatna. Obriši: ruta zauvek nestaje iz oblaka.</span></header>
+      <div class="tw"><table><thead><tr><th>Ruta</th><th>Vozač</th><th>Dužina</th><th>Prohodnost</th><th>Objavljena</th><th>Akcija</th></tr></thead><tbody id="pubs"></tbody></table></div>
     </section>
 
     <section class="card" id="s-greske">
@@ -216,8 +222,9 @@
 
     <section class="card" id="s-poruka">
       <header><h2>Poruka vozačima</h2><span class="note">Stiže kao push. Baner ostaje vidljiv u aplikaciji do isteka.</span></header>
+      <div class="tools" id="aNow" hidden></div>
       <form class="frm" id="aForm">
-        <textarea id="aText" maxlength="300" rows="3" placeholder="Npr. Nova verzija je na Google Play-u, ažuriraj aplikaciju." required></textarea>
+        <textarea id="aText" maxlength="300" rows="3" placeholder="Npr. Nova verzija je na atvoffroad.rs/preuzmi" required></textarea>
         <div class="row2">
           <select id="aTarget" aria-label="Kome">
             <option value="announce">Svima: baner + push</option>
@@ -230,7 +237,7 @@
         </div>
         <p class="msg" id="aMsg" role="status"></p>
       </form>
-      <header style="border-top:1px solid var(--line)"><h2>Najmanja verzija</h2><span class="note">Starije verzije aplikacije traže ažuriranje.</span></header>
+      <header style="border-top:1px solid var(--line)"><h2>Najmanja verzija</h2><span class="note">Starije verzije traže ažuriranje. Dugme u aplikaciji vodi na stranu za preuzimanje tek od verzije 1.3.0.</span></header>
       <form class="frm row2" id="vForm">
         <input id="vIn" placeholder="npr. 1.9.0" pattern="\d+\.\d+\.\d+" required aria-label="Najmanja verzija">
         <button class="b" type="submit" id="vSave">Sačuvaj</button>
@@ -247,7 +254,7 @@ const $ = (id) => document.getElementById(id);
 const REASONS = { naziv: 'Naziv', opasna: 'Opasna', posed: 'Posed', spam: 'Spam' };
 let token = sessionStorage.getItem('atv_admin_token');
 const LOG = { hide: 'Sklonio rutu', dismiss: 'Odbacio prijave', delete: 'Obrisao rutu', ban: 'Zabranio objavljivanje', unban: 'Ukinuo zabranu',
-  mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', announce: 'Obaveštenje', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku',
+  mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', announce: 'Obaveštenje', announce_clear: 'Povukao baner', route_pin_edit: 'Izmenio pin u ruti', route_pin_del: 'Obrisao pin u ruti', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku',
   push: 'Poslao push', min_version: 'Najmanja verzija', profile_reset: 'Resetovao profil', tester_add: 'Dodao testera', tester_del: 'Uklonio testera' };
 const METRIC = { users: 'novih vozača', routes: 'novih ruta', testers: 'prijava testera', errors: 'grešaka' };
 let testers = [], filter = 'all', growth = [], metric = 'users';
@@ -270,12 +277,13 @@ function expSoon() {
   try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000 - Date.now() < 120000; }
   catch { return false; }
 }
+// body === null šalje GET (čitanje tabele ili pogleda), sve ostalo POST.
 async function api(path, body, auth = true, retry = true) {
   if (auth && token && expSoon()) await refresh();
   const r = await fetch(URL_ + path, {
-    method: 'POST',
+    method: body === null ? 'GET' : 'POST',
     headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (auth && token ? token : KEY) },
-    body: JSON.stringify(body || {}),
+    body: body === null ? undefined : JSON.stringify(body || {}),
   });
   const data = await r.json().catch(() => null);
   if (r.status === 401 && auth && retry && await refresh()) return api(path, body, auth, false);
@@ -363,6 +371,35 @@ function renderReports(list) {
     return tr; }));
 }
 
+function renderPublic(list) {
+  $('pCount').textContent = list.length; $('nP').textContent = list.length;
+  if (!list.length) return emptyRow($('pubs'), 6, 'Još nema javnih ruta.');
+  $('pubs').replaceChildren(...list.map((r) => { const tr = el('tr'), id = String(r.id);
+    cell(tr, r.name || 'Bez naziva'); cell(tr, r.author || 'Vozač');
+    cell(tr, r.km != null ? Number(r.km).toFixed(1).replace('.', ',') + ' km' : '–', 'nw dim');
+    const c = cell(tr, r.check ? el('span', 'tag ' + (r.check.ok ? 't-ok' : 't-red'), r.check.ok ? 'PROHODNO' : 'NIJE PROHODNO') : '–', r.check ? '' : 'dim');
+    if (r.check) c.appendChild(el('div', 'sub', ago(r.check.at)));
+    const d = cell(tr, ago(r.created_at), 'nw dim'); d.title = fmt(r.created_at);
+    const a = el('div', 'acts');
+    a.append(btn('Skloni', '', (b) => act(b, 'Potvrdi', 'admin_hide_route', { p_id: id }, 'Ruta sklonjena.')),
+      btn('Obriši', 'red', (b) => act(b, 'Obriši zauvek', 'admin_delete_route', { p_id: id }, 'Ruta obrisana.')));
+    cell(tr, a);
+    return tr; }));
+}
+
+function renderBanner(b) {
+  $('aNow').hidden = !b; if (!b) return;
+  const t = el('div', null, b.text); t.style.flex = '1'; t.appendChild(el('div', 'sub', 'Baner je vidljiv do ' + fmt(b.expires_at)));
+  $('aNow').replaceChildren(t, btn('Povuci baner', 'red', (x) => act(x, 'Potvrdi', 'admin_clear_announcement', {}, 'Baner je povučen.')));
+}
+
+// Poruka jednom vozaču: bira ga kao primaoca u formi „Poruka vozačima”.
+function writeTo(u) {
+  const s = $('aTarget'); s.querySelector('[data-user]')?.remove();
+  const o = el('option', null, 'Samo: ' + u.nickname + ' (push)'); o.value = u.userId; o.dataset.user = '1'; s.appendChild(o);
+  s.value = u.userId; $('aDays').hidden = true; $('s-poruka').scrollIntoView(); $('aText').focus();
+}
+
 const UTAG = { admin: ['ADMIN', 't-new'], mod: ['MOD', 't-new'] };
 async function findUsers() {
   const q = $('uq').value.trim(); if (q.length < 2) return;
@@ -381,6 +418,7 @@ async function findUsers() {
       const a = el('div', 'acts'), id = u.userId;
       const go = (b, name, args, done) => twice(b, 'Potvrdi', async () => { b.disabled = true;
         try { await rpc(name, args); msg('pMsgOk', done); await findUsers(); } catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; b.disabled = false; } });
+      a.append(btn('Poruka', '', () => writeTo(u)));
       a.append(btn(u.tester ? 'Ukloni testera' : 'Tester', '', (b) => go(b, 'admin_set_tester', { p_user: id, p_on: !u.tester }, u.tester ? 'Tester uklonjen.' : 'Dodat kao tester.')));
       if (u.role !== 'admin') a.append(btn(u.role === 'mod' ? 'Ukloni moda' : 'Moderator', '', (b) => go(b, 'admin_set_role', { p_user: id, p_role: u.role === 'mod' ? 'none' : 'mod' }, 'Uloga promenjena.')));
       if (u.role !== 'admin') a.append(u.banned ? btn('Ukini zabranu', '', (b) => go(b, 'admin_unban_user', { p_user: id }, 'Zabrana ukinuta.'))
@@ -396,7 +434,7 @@ function renderPeople(dash) {
   const list = (box, items, none, row) => box.replaceChildren(...(items.length ? items.map(row) : [el('div', 'none', none)]));
   list($('bans'), bans, 'Niko nema zabranu.', (x) => { const d = el('div', 'li'), t = el('div', null, x.nickname);
     t.appendChild(el('div', 'dim', 'od ' + fmt(x.since))); d.append(t, btn('Ukini', '', (b) => act(b, 'Potvrdi', 'admin_unban_user', { p_user: x.userId }, 'Zabrana ukinuta.'))); return d; });
-  list($('mods'), mods, 'Nema moderatora. Dodaju se u aplikaciji.', (x) => { const d = el('div', 'li');
+  list($('mods'), mods, 'Nema moderatora. Dodaj ih ispod, u odeljku Vozači.', (x) => { const d = el('div', 'li');
     d.append(el('div', null, x.nickname), btn('Ukloni', 'red', (b) => act(b, 'Potvrdi', 'admin_set_role', { p_user: x.userId, p_role: 'none' }, 'Moderator uklonjen.'))); return d; });
   $('lCount').textContent = log.length; $('nL').textContent = bans.length;
   if (!log.length) return emptyRow($('log'), 4, 'Još nema akcija.');
@@ -450,10 +488,12 @@ function renderErrors(list) {
 async function load() {
   msg('tMsg'); $('pMsg').hidden = true;
   $('reload').classList.add('spin'); $('reload').disabled = true;
-  if (!$('kpiA').children.length) { skeleton($('testers'), 6); skeleton($('reports'), 6); skeleton($('errors'), 4); skeleton($('log'), 4); }
+  if (!$('kpiA').children.length) { skeleton($('testers'), 6); skeleton($('reports'), 6); skeleton($('pubs'), 6); skeleton($('errors'), 4); skeleton($('log'), 4); }
   try {
-    const [dash, list, gr, eg] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers'),
-      rpc('admin_growth', { p_days: 30 }), rpc('admin_error_groups', { p_days: 14 })]);
+    const [dash, list, gr, eg, pubs, ban] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers'),
+      rpc('admin_growth', { p_days: 30 }), rpc('admin_error_groups', { p_days: 14 }),
+      api('/rest/v1/public_routes?select=id,created_at,name:public_payload->>name,author:public_payload->>author,km:public_payload->distanceKm,check:public_payload->check&order=created_at.desc&limit=200', null),
+      api('/rest/v1/announcements?select=text,expires_at&order=id.desc&limit=1', null)]);
     testers = list || []; growth = gr || [];
     const s = dash.stats || {}, a = dash.activity || {}, reports = dash.reports || [];
     kpis($('kpiA'), [['Vozači', s.users], ['Javne rute', s.publicRoutes], ['Novi vozači 7 d', a.newUsers7], ['Nove rute 7 d', a.newRoutes7], ['Sobe za vožnju 24 h', s.rooms]]);
@@ -461,7 +501,7 @@ async function load() {
       ['Otvorene prijave ruta', reports.length, reports.length ? 'hot' : ''], ['Greške 24 h', a.errors1, a.errors1 > 0 ? 'bad' : ''], ['Najmanja verzija', dash.minVersion]]);
     $('nT').textContent = testers.length;
     if (document.activeElement !== $('vIn')) $('vIn').value = dash.minVersion || '';
-    renderTesters(); renderReports(reports); renderErrors(eg || []); renderPeople(dash); renderGrowth();
+    renderTesters(); renderReports(reports); renderErrors(eg || []); renderPeople(dash); renderGrowth(); renderPublic(pubs || []); renderBanner((ban || [])[0]);
     $('upd').textContent = 'Osveženo u ' + new Date().toLocaleTimeString('sr-Latn-RS', { hour: '2-digit', minute: '2-digit' });
   } catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; }
   finally { $('reload').classList.remove('spin'); $('reload').disabled = false; }
@@ -548,11 +588,13 @@ $('aTarget').addEventListener('change', () => { $('aDays').hidden = $('aTarget')
 $('aForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const t = $('aText').value.trim(), target = $('aTarget').value; if (!t) return;
-  twice($('aSend'), target === 'testers' ? 'Potvrdi: testerima' : 'Potvrdi: svima', async () => {
+  const toUser = !['announce', 'all', 'testers'].includes(target);
+  twice($('aSend'), target === 'testers' ? 'Potvrdi: testerima' : toUser ? 'Potvrdi: jednom vozaču' : 'Potvrdi: svima', async () => {
     $('aSend').disabled = true; msg('aMsg', 'Šaljem…');
     try {
       if (target === 'announce') { await rpc('admin_announce', { p_text: t, p_days: Number($('aDays').value) }); msg('aMsg', 'Poslato. Baner je aktivan ' + $('aDays').value + ' d.'); }
-      else { const n = await rpc('admin_push', { p_target: target, p_text: t }); msg('aMsg', 'Poslato na ' + n + ' telefona.'); }
+      else { const n = await rpc('admin_push', toUser ? { p_target: 'user', p_text: t, p_user: target } : { p_target: target, p_text: t });
+        msg('aMsg', n ? 'Poslato na ' + n + ' telefona.' : 'Nije stiglo nikome: nijedan telefon nema uključena obaveštenja.', !n); }
       $('aText').value = ''; $('aCnt').textContent = '0 / 300'; load();
     } catch (err) { msg('aMsg', err.message, true); } finally { $('aSend').disabled = false; }
   });

@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="sr" href="https://atvoffroad.rs/politika-privatnosti/">
 <link rel="alternate" hreflang="en" href="https://atvoffroad.rs/politika-privatnosti/en/">
 <meta name="theme-color" content="#09090b">
-<link rel="stylesheet" href="../assets/sajt.css?v=654aec7b">
+<link rel="stylesheet" href="../assets/sajt.css?v=6a2ec421">
 </head>
 <body>
 <script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima")</script>
@@ -41,6 +41,8 @@
 <tr><td data-l="Podatak">Precizna lokacija (GPS)</td><td data-l="Zašto">Prikaz tvoje pozicije na mapi, snimanje rute, upozorenja o skretanju i blizini tačaka, SOS poruka</td><td data-l="Gde se čuva">U telefonu. U oblak samo kao deo rute koju sačuvaš ili u grupnoj vožnji</td></tr>
 <tr><td data-l="Podatak">Lokacija u pozadini</td><td data-l="Zašto">Samo dok snimaš turu ili si u sobi za grupnu vožnju, da to radi i kad je ekran ugašen. Tada se vidi trajno obaveštenje na telefonu</td><td data-l="Gde se čuva">U telefonu, kao deo snimljene rute. U sobi se šalje samo članovima sobe (vidi „Grupna vožnja” ispod)</td></tr>
 <tr><td data-l="Podatak">Rute i tačke (pinovi)</td><td data-l="Zašto">Tvoja istorija vožnji, statistika, deljenje</td><td data-l="Gde se čuva">U telefonu. U oblaku ako si prijavljen</td></tr>
+<tr><td data-l="Podatak">Slika uz pin, ako je dodaš</td><td data-l="Zašto">Da se vidi kako mesto izgleda. Pre čuvanja je smanjimo i skinemo podatke iz fajla (lokaciju, vreme, telefon)</td><td data-l="Gde se čuva">U telefonu. U oblaku ako si prijavljen. Drugi je vide samo uz javnu rutu</td></tr>
+<tr><td data-l="Podatak">Ocena „prohodno / nije prohodno”</td><td data-l="Zašto">Da vozači znaju da li se ruta može proći. Uz rutu se vidi samo poslednja ocena i datum, bez tvog imena</td><td data-l="Gde se čuva">Oblak, uz tvoj nalog</td></tr>
 <tr><td data-l="Podatak">E-pošta i lozinka</td><td data-l="Zašto">Prijava na nalog. Lozinku ne vidimo, čuva se šifrovano</td><td data-l="Gde se čuva">Oblak (Supabase)</td></tr>
 <tr><td data-l="Podatak">Nadimak, model vozila i avatar (kaciga)</td><td data-l="Zašto">Prikaz uz rute koje objaviš u Zajednici i u grupnoj vožnji</td><td data-l="Gde se čuva">Oblak</td></tr>
 <tr><td data-l="Podatak">SOS broj telefona</td><td data-l="Zašto">Brzo slanje SOS poruke osobi koju sam izabereš</td><td data-l="Gde se čuva">U telefonu i u tvom profilu u oblaku. Vidiš ga samo ti</td></tr>
@@ -49,14 +51,14 @@
 <tr><td data-l="Podatak">Podešavanja (sloj mape, zvuk, servis vozila, jezik)</td><td data-l="Zašto">Da aplikacija zapamti tvoj izbor</td><td data-l="Gde se čuva">Samo u telefonu</td></tr>
 </tbody>
 </table>
-<p>Ne prikupljamo kontakte, fotografije, poruke ni podatke o drugim aplikacijama. Nema analitike ni reklamnih biblioteka.</p>
+<p>Ne prikupljamo kontakte, poruke, fotografije koje nisi sam dodao uz pin, ni podatke o drugim aplikacijama. Nema analitike ni reklamnih biblioteka.</p>
 
 <h2>Prijava za testere na sajtu</h2>
-<p>Ako se na ovom sajtu prijaviš za testiranje, čuvamo Gmail adresu koju upišeš i, ako ih upišeš, model telefona i vozila i jezik. Koristimo ih samo da te pozovemo u test na Google Play-u, ne objavljujemo ih i ne delimo ni sa kim osim sa Google Play-om (adresu upisujemo na spisak testera). Čuvaju se u bazi (Supabase, Frankfurt) i brišemo ih kad aplikacija javno izađe ili ranije, ako nam pišeš.</p>
+<p>Ako se na ovom sajtu prijaviš za testiranje, čuvamo Gmail adresu koju upišeš i, ako ih upišeš, model telefona i vozila i jezik. Koristimo ih samo da ti pošaljemo poziv za test i ne objavljujemo ih. Mejl sa pozivom šalje servis Resend, koji zato dobija tvoju adresu i tekst poziva. Ako test pređe na Google Play, adresu upisujemo i na njihov spisak testera. Čuvaju se u bazi (Supabase, Frankfurt) i brišemo ih kad aplikacija javno izađe ili ranije, ako nam pišeš.</p>
 
 <h2>Šta se deli i sa kim</h2>
 <ul>
-<li><strong>Zajednica.</strong> Rute su privatne dok ih sam ne objaviš. Javna ruta se pre objave skraćuje za po 200 m sa početka i kraja, da se ne vidi gde živiš ili parkiraš, i u nju ne idu vremenske oznake. Uz nju se vide tvoj nadimak i model vozila.</li>
+<li><strong>Zajednica.</strong> Rute su privatne dok ih sam ne objaviš. Javna ruta se pre objave skraćuje za po 200 m sa početka i kraja, da se ne vidi gde živiš ili parkiraš, i u nju ne idu vremenske oznake. Uz nju se vide tvoj nadimak i model vozila, i slike pinova koji nisu u tih 200 m.</li>
 <li><strong>Grupna vožnja.</strong> Dok si u sobi, tvoja trenutna pozicija, smer, brzina, nadimak, model vozila i avatar šalju se samo članovima te sobe. Ako pritisneš „Javi sobi da mi treba pomoć”, članovi sobe dobijaju i to obaveštenje. Ako izgubiš signal, ostali vide tvoju poslednju poznatu poziciju najduže 15 minuta. Soba ističe posle 24 sata.</li>
 <li><strong>SOS.</strong> Aplikacija otvara tvoju SMS aplikaciju sa porukom i lokacijom. Poruku šalješ ti, i ona ide samo broju koji izabereš.</li>
 <li><strong>Zvanične tačke</strong> (upozorenja, gorivo, izvori) postavljaju administrator i moderatori aplikacije i vide ih svi korisnici. Privremene tačke (na primer blato ili srušeno drvo) same nestaju kad im istekne rok, najkasnije posle 30 dana.</li>
@@ -68,7 +70,7 @@
 <ol>
 <li>Objavljuj samo rute koje si stvarno vozio.</li>
 <li>Bez ruta kroz privatne posede, zaštićena područja i zabranjene puteve.</li>
-<li>Bez uvreda, psovki i reklama u nazivima i opisima.</li>
+<li>Bez uvreda, psovki i reklama u nazivima, opisima i slikama.</li>
 <li>Označi opasna mesta pinom, ne prećutkuj ih.</li>
 <li>Rute koje krše pravila se sklanjaju, a ponovljeno kršenje znači zabranu objavljivanja.</li>
 </ol>
@@ -77,13 +79,15 @@
 <h2>Spoljne usluge</h2>
 <ul>
 <li><strong>Supabase</strong> (server u Frankfurtu, EU): nalog, profil, rute u oblaku i grupne vožnje.</li>
+<li><strong>Resend</strong> (SAD): šalje mejl sa pozivom za test. Dobija tvoju adresu i tekst mejla.</li>
+<li><strong>GitHub</strong> (SAD): objavljuje ovaj sajt i fajl za preuzimanje aplikacije, i u privatnom prostoru čuva nedeljnu rezervnu kopiju baze.</li>
 <li><strong>Pružaoci mapa</strong> (CyclOSM / OpenStreetMap Francuska, OpenTopoMap, Esri): telefon od njih preuzima slike mape. Kao i kod svake internet stranice, oni pri tome vide IP adresu i deo mape koji se učitava. Ne šaljemo im tvoju rutu ni nalog.</li>
 <li><strong>Google Play usluge</strong> mogu da se koriste za određivanje lokacije na telefonu, prema Google-ovim pravilima.</li>
 <li><strong>Firebase Cloud Messaging</strong> (Google): isporučuje obaveštenja na telefon. Dobija samo token telefona i tekst poruke, bez tvoje lokacije i rute. Obaveštenja možeš da isključiš u podešavanjima telefona.</li>
 </ul>
 
 <h2>Koliko dugo čuvamo podatke</h2>
-<p>Podaci u oblaku čuvaju se dok imaš nalog. Kad obrišeš rutu, briše se i iz oblaka. Grupne sobe ističu posle 24 sata. Podaci u telefonu ostaju dok ih ne obrišeš ili dok ne deinstaliraš aplikaciju.</p>
+<p>Podaci u oblaku čuvaju se dok imaš nalog. Kad obrišeš rutu, briše se i iz oblaka. Grupne sobe ističu posle 24 sata. Rezervne kopije baze čuvamo najduže 35 dana, pa obrisani podaci tada nestaju i iz njih. Podaci u telefonu ostaju dok ih ne obrišeš ili dok ne deinstaliraš aplikaciju.</p>
 
 <h2>Brisanje naloga i podataka</h2>
 <p>U aplikaciji otvori <strong>Profil → Obriši nalog</strong>. Time se odmah i trajno brišu nalog, profil, sve tvoje rute u oblaku i javne rute iz Zajednice. Ako ne možeš da pristupiš aplikaciji, pošalji zahtev na kontakt adresu iznad i obrisaćemo nalog u roku od 30 dana.</p>

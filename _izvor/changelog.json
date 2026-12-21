@@ -1,8 +1,27 @@
 [
   {
+    "version": "1.3",
+    "status": { "sr": "Najnovija", "en": "Latest" },
+    "note": { "sr": "Za testere, uskoro na Google Play", "en": "For testers, coming soon to Google Play" },
+    "items": [
+      { "sr": ["Link koji otvara rutu ili sobu", "Pošalji link drugaru. Kad ga dodirne, ruta ili soba se otvara pravo u aplikaciji."],
+        "en": ["Links that open a route or room", "Send a link to a friend. One tap opens the route or room right in the app."] },
+      { "sr": ["Najbliže meni", "Rute u Zajednici mogu da se poređaju po udaljenosti od tebe."],
+        "en": ["Nearest to me", "Community routes can be sorted by distance from you."] },
+      { "sr": ["Prohodno ili nije", "Oceni rutu koju si prošao. Ostali vide poslednju ocenu i datum."],
+        "en": ["Passable or not", "Rate a route you rode. Others see the latest report and its date."] },
+      { "sr": ["Slika uz pin", "Slikaj blato, rampu ili vidikovac i dodaj sliku uz tačku."],
+        "en": ["Photos on pins", "Take a photo of the mud, gate or viewpoint and add it to the pin."] },
+      { "sr": ["Čitljivija slova", "Najsitniji tekst u aplikaciji je uvećan."],
+        "en": ["Easier to read", "The smallest text in the app is now larger."] },
+      { "sr": ["Offline mape", "Za offline se preuzimaju CYCLO, NOĆ i TOPO. HIBRID radi samo uz internet."],
+        "en": ["Offline maps", "CYCLO, NIGHT and TOPO can be downloaded for offline use. HYBRID needs internet."] }
+    ]
+  },
+  {
     "version": "1.2",
-    "status": { "sr": "U pripremi", "en": "In the works" },
-    "note": { "sr": "Uskoro na Google Play", "en": "Coming soon to Google Play" },
+    "status": { "sr": "Veliko osveženje", "en": "Big refresh" },
+    "note": { "sr": "", "en": "" },
     "items": [
       { "sr": ["Engleski jezik", "Aplikacija je na srpskom i engleskom. Jezik biraš pri prvom pokretanju, a menjaš ga u profilu. I obaveštenja stižu na tvom jeziku."],
         "en": ["English language", "The app speaks Serbian and English. Pick your language on first launch and change it in your profile. Notifications arrive in your language too."] },

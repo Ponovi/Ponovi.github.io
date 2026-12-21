@@ -1,0 +1,2 @@
+# GitHub Pages (Jekyll) inače preskače foldere sa tačkom; Android ovde proverava linkove za aplikaciju.
+include: [".well-known"]
