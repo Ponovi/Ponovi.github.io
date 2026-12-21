@@ -17,7 +17,7 @@ SITE = "https://atvoffroad.rs/"
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
 # Verzija fajla atv-offroad.apk u korenu sajta (strane preuzmi/ i en/download/).
-APP_VERSION = "1.3.1"
+APP_VERSION = "1.3.3"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
 IZJAVE = []
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
