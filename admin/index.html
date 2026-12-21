@@ -254,7 +254,7 @@ const $ = (id) => document.getElementById(id);
 const REASONS = { naziv: 'Naziv', opasna: 'Opasna', posed: 'Posed', spam: 'Spam' };
 let token = sessionStorage.getItem('atv_admin_token');
 const LOG = { hide: 'Sklonio rutu', dismiss: 'Odbacio prijave', delete: 'Obrisao rutu', ban: 'Zabranio objavljivanje', unban: 'Ukinuo zabranu',
-  mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', announce: 'Obaveštenje', announce_clear: 'Povukao baner', route_pin_edit: 'Izmenio pin u ruti', route_pin_del: 'Obrisao pin u ruti', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku',
+  mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', admin_add: 'Dodao admina', admin_del: 'Uklonio admina', announce: 'Obaveštenje', announce_clear: 'Povukao baner', route_pin_edit: 'Izmenio pin u ruti', route_pin_del: 'Obrisao pin u ruti', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku',
   push: 'Poslao push', min_version: 'Najmanja verzija', profile_reset: 'Resetovao profil', tester_add: 'Dodao testera', tester_del: 'Uklonio testera' };
 const METRIC = { users: 'novih vozača', routes: 'novih ruta', testers: 'prijava testera', errors: 'grešaka' };
 let testers = [], filter = 'all', growth = [], metric = 'users';
@@ -421,6 +421,8 @@ async function findUsers() {
       a.append(btn('Poruka', '', () => writeTo(u)));
       a.append(btn(u.tester ? 'Ukloni testera' : 'Tester', '', (b) => go(b, 'admin_set_tester', { p_user: id, p_on: !u.tester }, u.tester ? 'Tester uklonjen.' : 'Dodat kao tester.')));
       if (u.role !== 'admin') a.append(btn(u.role === 'mod' ? 'Ukloni moda' : 'Moderator', '', (b) => go(b, 'admin_set_role', { p_user: id, p_role: u.role === 'mod' ? 'none' : 'mod' }, 'Uloga promenjena.')));
+      a.append(btn(u.role === 'admin' ? 'Ukloni admina' : 'Admin', 'red', (b) => go(b, 'admin_set_role', { p_user: id, p_role: u.role === 'admin' ? 'none' : 'admin' },
+        u.role === 'admin' ? 'Admin uklonjen.' : 'Sada je admin, sa svim pravima kao i ti.')));
       if (u.role !== 'admin') a.append(u.banned ? btn('Ukini zabranu', '', (b) => go(b, 'admin_unban_user', { p_user: id }, 'Zabrana ukinuta.'))
         : btn('Zabrani', 'red', (b) => go(b, 'admin_ban_user', { p_user: id }, 'Vozaču je zabranjeno objavljivanje.')));
       a.append(btn('Reset profila', 'red', (b) => go(b, 'admin_reset_profile', { p_user: id }, 'Nadimak i avatar su vraćeni na početne.')));
