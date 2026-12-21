@@ -9,54 +9,151 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/sajt.css?v=654aec7b">
 <style>
-.adm{max-width:960px;margin:0 auto;padding:28px 20px 60px}
-.adm h1{font-size:44px;margin:6px 0 18px}
-.adm form.login{display:grid;gap:10px;max-width:360px}
-.adm input,.adm button{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
-.adm button{cursor:pointer;font-weight:700}
-.adm button.p{background:var(--amber);color:var(--amber-ink);border:none}
-.adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.adm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 26px}
-.adm .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.adm .stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--amber)}
-.adm .stat span{font-size:12px;color:var(--mute)}
+.adm-top{position:sticky;top:0;z-index:5;background:rgba(9,9,11,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.adm-top .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.adm-top .pill{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:3px 10px}
+.adm-top .sp{flex:1}
+.adm-top .who{font-size:13px;color:var(--mute);text-align:right;line-height:1.35}
+.adm-top .who b{display:block;color:var(--ink);font-weight:600}
+.adm{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+[hidden]{display:none!important}
+.adm section{padding:0}
+.b{white-space:nowrap}
+.adm button,.adm input,.adm-top button{font:inherit;color:var(--ink)}
+.b{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,background .15s}
+.b:hover{border-color:#3f3f46;background:#1d1d22}
+.b:disabled{opacity:.45;cursor:default}
+.b.p{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:var(--amber-ink);border:none}
+.b.p:hover{filter:brightness(1.06)}
+.b.warn{border-color:rgba(245,158,11,.6);color:var(--amber)}
+.b svg{width:16px;height:16px}
+.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* prijava */
+.login{max-width:400px;margin:8vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px}
+.login h1{font-size:34px;margin:6px 0 4px}
+.login p.s{color:var(--mute);font-size:14px;margin:0 0 20px}
+.login label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+.login input{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+.login input:focus,.srch:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.login .b{width:100%;justify-content:center;min-height:48px;margin-top:18px;font-size:15px}
+.msg{min-height:20px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.err{color:var(--red)}
+
+/* pregled */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{font-size:44px;margin:4px 0 0;line-height:1}
+.head .upd{font-size:13px;color:var(--mute)}
+.grp{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi b{display:block;font-family:var(--head);font-size:34px;line-height:1.05;letter-spacing:.01em}
+.kpi span{font-size:12.5px;color:var(--mute)}
+.kpi.hot{border-color:rgba(245,158,11,.45)}.kpi.hot b{color:var(--amber)}
+.kpi.bad{border-color:rgba(239,68,68,.45)}.kpi.bad b{color:var(--red)}
+.kpi.hot::before,.kpi.bad::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber)}
+.kpi.bad::before{background:var(--red)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.jump a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card)}
+.jump a:hover{border-color:#3f3f46}
+.jump a i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:6px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:16px;scroll-margin-top:80px}
+.card>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--line)}
+.card h2{font-size:26px;margin:0;line-height:1.1}
+.card h2 small{font-family:var(--mono);font-size:13px;color:var(--mute);margin-left:8px;font-weight:500}
+.card .note{font-size:13px;color:var(--mute);margin-left:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.srch{flex:1;min-height:40px;border-radius:11px;border:1px solid var(--line);background:var(--bg);padding:0 12px;min-width:180px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
+.seg button{border:none;background:none;padding:0 12px;min-height:38px;font-size:13.5px;font-weight:600;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:#26262c;color:var(--ink)}
+.seg button i{font-style:normal;font-family:var(--mono);font-size:11.5px;margin-left:5px;opacity:.8}
+.tw{overflow-x:auto}
 .adm table{width:100%;border-collapse:collapse;font-size:14px}
-.adm th,.adm td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-.adm th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.adm .msg{min-height:22px;color:var(--mute)}
-.adm .err{color:var(--red)}
-.adm h2{font-size:30px;margin:26px 0 8px}
-.adm .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px;border:1px solid}
+.adm th,.adm td{text-align:left;padding:11px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.adm tbody tr:last-child td{border-bottom:none}
+.adm tbody tr:hover td{background:rgba(255,255,255,.02)}
+.adm th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap;padding-top:12px;padding-bottom:12px}
+.adm td a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #52525b}
+.adm td a:hover{color:var(--amber);border-color:var(--amber)}
+.adm td.nw{white-space:nowrap}.adm td.dim{color:var(--mute)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;padding:3px 8px;border-radius:7px;border:1px solid currentColor;white-space:nowrap;margin:0 4px 4px 0}
+.t-new{color:var(--amber)}.t-ok{color:var(--green)}.t-red{color:#f87171}.t-mute{color:var(--mute)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;overflow-wrap:anywhere;max-width:620px}
+.clamp.open{display:block;-webkit-line-clamp:unset}
+.adm td.empty{padding:34px 20px;text-align:center;color:var(--mute);font-size:14px}
+.sk{height:14px;border-radius:6px;background:linear-gradient(90deg,#1f1f24,#2a2a30,#1f1f24);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.head h1{font-size:36px}.adm-top .who,.adm-top .pill{display:none}.srch{min-width:0;flex:1 1 100%}.adm table{min-width:680px}.adm-top .in{gap:8px}.adm-top .b{padding:0 11px}.adm th,.adm td{padding-left:14px;padding-right:14px}.card>header,.tools{padding-left:14px;padding-right:14px}.card .note{margin-left:0;flex-basis:100%}}
 </style>
 </head>
 <body>
-<main class="adm">
+<div class="adm-top"><div class="in">
   <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
-  <div class="label" style="margin-top:22px">Samo za admina</div>
-  <h1>Admin</h1>
+  <span class="pill">Admin</span>
+  <span class="sp"></span>
+  <span class="who" id="who" hidden></span>
+  <button type="button" class="b" id="reload" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Osveži</button>
+  <button type="button" class="b" id="logout" hidden>Odjavi se</button>
+</div></div>
 
+<main class="adm">
   <form class="login" id="login" hidden>
-    <input type="email" name="email" autocomplete="username" placeholder="Mejl naloga u aplikaciji" required>
-    <input type="password" name="password" autocomplete="current-password" placeholder="Lozinka" required>
-    <button class="p" type="submit">Prijavi se</button>
+    <div class="label">Samo za admina</div>
+    <h1>Prijava</h1>
+    <p class="s">Isti nalog kao u aplikaciji. Pristup imaju samo admin nalozi.</p>
+    <label for="em">Mejl</label>
+    <input id="em" type="email" name="email" autocomplete="username" required>
+    <label for="pw">Lozinka</label>
+    <input id="pw" type="password" name="password" autocomplete="current-password" required>
+    <button class="b p" type="submit">Prijavi se</button>
     <p class="msg" id="loginMsg" role="status"></p>
   </form>
 
   <section id="panel" hidden>
-    <div class="row"><span class="msg" id="who"></span><button type="button" id="reload">Osveži</button><button type="button" id="logout">Odjavi se</button></div>
-    <div class="stats" id="stats"></div>
-
-    <h2>Prijave testera</h2>
-    <div class="row">
-      <button type="button" class="p" id="csv">Preuzmi CSV</button>
-      <button type="button" id="copy">Kopiraj nove adrese</button>
-      <button type="button" id="invited">Označi nove kao pozvane</button>
-      <span class="msg" id="tMsg" role="status"></span>
+    <div class="head">
+      <div><div class="label">Pregled</div><h1>Kontrolna tabla</h1></div>
+      <span class="upd" id="upd" role="status"></span>
     </div>
-    <table><thead><tr><th>Mejl</th><th>Telefon</th><th>Vozilo</th><th>Jezik</th><th>Datum</th><th>Status</th></tr></thead><tbody id="testers"></tbody></table>
+    <p class="msg err" id="pMsg" role="alert" hidden></p>
+    <div class="grp">Zajednica</div>
+    <div class="kpis" id="kpiA"></div>
+    <div class="grp">Stanje</div>
+    <div class="kpis" id="kpiB"></div>
 
-    <h2>Poslednje greške</h2>
-    <table><thead><tr><th>Vreme</th><th>Vrsta</th><th>Poruka</th><th>Verzija</th></tr></thead><tbody id="errors"></tbody></table>
+    <nav class="jump" aria-label="Odeljci">
+      <a href="#s-testeri">Prijave testera<i id="nT">–</i></a>
+      <a href="#s-rute">Prijavljene rute<i id="nR">–</i></a>
+      <a href="#s-greske">Greške<i id="nE">–</i></a>
+    </nav>
+
+    <section class="card" id="s-testeri">
+      <header><h2>Prijave testera<small id="tCount"></small></h2></header>
+      <div class="tools">
+        <input class="srch" id="q" type="search" placeholder="Traži mejl, telefon, vozilo…" aria-label="Pretraga testera">
+        <div class="seg" role="group" aria-label="Status">
+          <button type="button" data-f="all" aria-pressed="true">Svi<i id="fAll">0</i></button>
+          <button type="button" data-f="new" aria-pressed="false">Novi<i id="fNew">0</i></button>
+          <button type="button" data-f="invited" aria-pressed="false">Pozvani<i id="fInv">0</i></button>
+        </div>
+        <button type="button" class="b" id="copy">Kopiraj nove adrese</button>
+        <button type="button" class="b" id="invited">Označi nove kao pozvane</button>
+        <button type="button" class="b p" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button>
+      </div>
+      <p class="msg" id="tMsg" role="status" style="margin:0;padding:0 20px"></p>
+      <div class="tw"><table><thead><tr><th>Mejl</th><th>Telefon</th><th>Vozilo</th><th>Jezik</th><th>Prijavljen</th><th>Status</th></tr></thead><tbody id="testers"></tbody></table></div>
+    </section>
+
+    <section class="card" id="s-rute">
+      <header><h2>Prijavljene rute<small id="rCount"></small></h2><span class="note">Rešavaju se u aplikaciji, u Admin panelu.</span></header>
+      <div class="tw"><table><thead><tr><th>Ruta</th><th>Vozač</th><th>Razlozi</th><th>Prijava</th><th>Poslednja</th></tr></thead><tbody id="reports"></tbody></table></div>
+    </section>
+
+    <section class="card" id="s-greske">
+      <header><h2>Poslednje greške<small id="eCount"></small></h2><span class="note">Klikni poruku za ceo tekst.</span></header>
+      <div class="tw"><table><thead><tr><th>Vreme</th><th>Vrsta</th><th>Poruka</th><th>Verzija</th></tr></thead><tbody id="errors"></tbody></table></div>
+    </section>
   </section>
 </main>
 <script>
@@ -64,8 +161,9 @@
 // pa bez admin naloga strana ne dobija ništa. Ključ ispod je javni (publishable), isti kao na početnoj.
 const URL_ = 'https://wsqmrljxrkhwsvngzzvx.supabase.co', KEY = 'sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK';
 const $ = (id) => document.getElementById(id);
+const REASONS = { naziv: 'Naziv', opasna: 'Opasna', posed: 'Posed', spam: 'Spam' };
 let token = sessionStorage.getItem('atv_admin_token');
-let testers = [];
+let testers = [], filter = 'all', armed = null;
 
 async function api(path, body, auth = true) {
   const r = await fetch(URL_ + path, {
@@ -80,52 +178,122 @@ async function api(path, body, auth = true) {
 }
 const rpc = (name, args) => api('/rest/v1/rpc/' + name, args);
 
-function cell(tr, text) { const td = document.createElement('td'); td.textContent = text ?? ''; tr.appendChild(td); return td; }
-const fmt = (d) => new Date(d).toLocaleString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function cell(tr, content, cls) { const td = el('td', cls); if (content instanceof Node) td.appendChild(content); else td.textContent = content ?? ''; tr.appendChild(td); return td; }
+function link(href, text) { const a = el('a', null, text); a.href = href; return a; }
+const fmt = (d) => d ? new Date(d).toLocaleString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–';
+function ago(d) {
+  if (!d) return '–';
+  const m = Math.round((Date.now() - new Date(d)) / 60000);
+  if (m < 1) return 'upravo'; if (m < 60) return 'pre ' + m + ' min'; const h = Math.round(m / 60);
+  if (h < 24) return 'pre ' + h + ' h'; return 'pre ' + Math.round(h / 24) + ' d';
+}
+function msg(id, text, bad) { $(id).textContent = text || ''; $(id).className = 'msg' + (bad ? ' err' : ''); }
+function emptyRow(tbody, cols, text) { const tr = el('tr'); const td = cell(tr, text, 'empty'); td.colSpan = cols; tbody.replaceChildren(tr); }
+function skeleton(tbody, cols) { tbody.replaceChildren(...[1, 2, 3].map(() => { const tr = el('tr'); for (let i = 0; i < cols; i++) cell(tr, el('div', 'sk')); return tr; })); }
 
 function logout() {
   token = null; sessionStorage.removeItem('atv_admin_token');
   $('panel').hidden = true; $('login').hidden = false;
+  ['who', 'reload', 'logout'].forEach((id) => { $(id).hidden = true; });
+}
+
+function kpis(box, list) {
+  box.replaceChildren(...list.map(([label, n, tone]) => {
+    const d = el('div', 'kpi' + (tone ? ' ' + tone : '')); d.append(el('b', null, n ?? '–'), el('span', null, label)); return d;
+  }));
+}
+
+function renderTesters() {
+  const q = $('q').value.trim().toLowerCase();
+  const nNew = testers.filter((x) => x.status === 'new').length;
+  $('fAll').textContent = testers.length; $('fNew').textContent = nNew; $('fInv').textContent = testers.length - nNew;
+  $('copy').disabled = $('invited').disabled = !nNew; $('csv').disabled = !testers.length;
+  const rows = testers.filter((x) => (filter === 'all' || (filter === 'new') === (x.status === 'new'))
+    && (!q || [x.email, x.phone, x.vehicle].some((v) => String(v || '').toLowerCase().includes(q))));
+  $('tCount').textContent = rows.length === testers.length ? testers.length : rows.length + ' / ' + testers.length;
+  if (!rows.length) return emptyRow($('testers'), 6, testers.length ? 'Nema rezultata za ovaj filter.' : 'Još nema prijava testera.');
+  $('testers').replaceChildren(...rows.map((x) => { const tr = el('tr');
+    cell(tr, x.email ? link('mailto:' + x.email, x.email) : '–');
+    cell(tr, x.phone ? link('tel:' + String(x.phone).replace(/[^\d+]/g, ''), x.phone) : '–', 'nw');
+    cell(tr, x.vehicle || '–', x.vehicle ? '' : 'dim');
+    cell(tr, el('span', 'tag t-mute', (x.lang || '–').toUpperCase()));
+    const d = cell(tr, ago(x.createdAt), 'nw dim'); d.title = fmt(x.createdAt);
+    cell(tr, x.status === 'new' ? el('span', 'tag t-new', 'NOVO') : el('span', 'tag t-ok', 'POZVAN'));
+    return tr; }));
+}
+
+function renderReports(list) {
+  $('rCount').textContent = list.length; $('nR').textContent = list.length;
+  if (!list.length) return emptyRow($('reports'), 5, 'Nema otvorenih prijava ruta.');
+  $('reports').replaceChildren(...list.map((r) => { const tr = el('tr');
+    const name = cell(tr, r.name || 'Bez naziva'); if (r.autoHidden) name.append(' ', el('span', 'tag t-red', 'SKRIVENA'));
+    cell(tr, (r.owner || 'Vozač') + (r.vehicle ? ' · ' + r.vehicle : ''));
+    const rs = cell(tr, ''); Object.entries(r.reasons || {}).forEach(([k, n]) => rs.appendChild(el('span', 'tag t-new', (REASONS[k] || k) + ' ×' + n)));
+    cell(tr, String(r.count ?? ''), 'nw');
+    const d = cell(tr, ago(r.last), 'nw dim'); d.title = fmt(r.last);
+    return tr; }));
+}
+
+function renderErrors(list) {
+  $('eCount').textContent = list.length; $('nE').textContent = list.length;
+  if (!list.length) return emptyRow($('errors'), 4, 'Nema prijavljenih grešaka.');
+  $('errors').replaceChildren(...list.map((e) => { const tr = el('tr');
+    const d = cell(tr, ago(e.at), 'nw dim'); d.title = fmt(e.at);
+    cell(tr, el('span', 'tag t-red', e.kind || '–'));
+    const m = el('div', 'clamp', e.message); m.title = 'Klikni za ceo tekst'; m.addEventListener('click', () => m.classList.toggle('open')); cell(tr, m);
+    cell(tr, e.version || '–', 'nw dim');
+    return tr; }));
 }
 
 async function load() {
-  $('tMsg').textContent = '';
-  const [dash, list] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers')]);
-  testers = list || [];
-  const s = dash.stats || {}, a = dash.activity || {};
-  $('stats').replaceChildren(...[
-    ['Vozači', s.users], ['Javne rute', s.publicRoutes], ['Aktivni danas', a.active1], ['Aktivni 7 dana', a.active7],
-    ['Novi vozači 7 d', a.newUsers7], ['Nove rute 7 d', a.newRoutes7], ['Otvorene prijave', (dash.reports || []).length],
-    ['Prijave testera', testers.length], ['Greške 24 h', a.errors1], ['Najmanja verzija', dash.minVersion],
-  ].map(([label, n]) => { const d = document.createElement('div'); d.className = 'stat';
-    const b = document.createElement('b'); b.textContent = n ?? '–'; const sp = document.createElement('span'); sp.textContent = label;
-    d.append(b, sp); return d; }));
-  $('testers').replaceChildren(...testers.map((x) => { const tr = document.createElement('tr');
-    cell(tr, x.email); cell(tr, x.phone); cell(tr, x.vehicle); cell(tr, (x.lang || '').toUpperCase()); cell(tr, fmt(x.createdAt));
-    const st = cell(tr, ''); const tg = document.createElement('span'); tg.className = 'tag';
-    tg.textContent = x.status === 'new' ? 'NOVO' : 'POZVAN'; tg.style.color = x.status === 'new' ? 'var(--amber)' : 'var(--green)'; st.appendChild(tg);
-    return tr; }));
-  $('errors').replaceChildren(...(dash.errors || []).map((e) => { const tr = document.createElement('tr');
-    cell(tr, fmt(e.at)); cell(tr, e.kind); cell(tr, e.message); cell(tr, e.version); return tr; }));
+  msg('tMsg'); $('pMsg').hidden = true;
+  $('reload').classList.add('spin'); $('reload').disabled = true;
+  if (!$('kpiA').children.length) { skeleton($('testers'), 6); skeleton($('reports'), 5); skeleton($('errors'), 4); }
+  try {
+    const [dash, list] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers')]);
+    testers = list || [];
+    const s = dash.stats || {}, a = dash.activity || {}, reports = dash.reports || [];
+    kpis($('kpiA'), [['Vozači', s.users], ['Javne rute', s.publicRoutes], ['Novi vozači 7 d', a.newUsers7], ['Nove rute 7 d', a.newRoutes7], ['Sobe za vožnju 24 h', s.rooms]]);
+    kpis($('kpiB'), [['Aktivni danas', a.active1], ['Aktivni 7 dana', a.active7],
+      ['Otvorene prijave ruta', reports.length, reports.length ? 'hot' : ''], ['Greške 24 h', a.errors1, a.errors1 > 0 ? 'bad' : ''], ['Najmanja verzija', dash.minVersion]]);
+    $('nT').textContent = testers.length;
+    renderTesters(); renderReports(reports); renderErrors(dash.errors || []);
+    $('upd').textContent = 'Osveženo u ' + new Date().toLocaleTimeString('sr-Latn-RS', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; }
+  finally { $('reload').classList.remove('spin'); $('reload').disabled = false; }
 }
-function showPanel() { $('login').hidden = true; $('panel').hidden = false; load().catch((e) => { $('tMsg').textContent = e.message; $('tMsg').className = 'msg err'; }); }
+function showPanel(email) {
+  $('login').hidden = true; $('panel').hidden = false; $('reload').hidden = $('logout').hidden = false;
+  if (email) sessionStorage.setItem('atv_admin_email', email);
+  const em = sessionStorage.getItem('atv_admin_email');
+  if (em) { $('who').replaceChildren('Prijavljen', el('b', null, em)); $('who').hidden = false; }
+  load();
+}
 
 $('login').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const d = new FormData(e.target);
-  $('loginMsg').textContent = 'Prijavljujem…'; $('loginMsg').className = 'msg';
+  const d = new FormData(e.target), btn = e.target.querySelector('button');
+  msg('loginMsg', 'Prijavljujem…'); btn.disabled = true;
   try {
     const r = await api('/auth/v1/token?grant_type=password', { email: d.get('email'), password: d.get('password') }, false);
     token = r.access_token; sessionStorage.setItem('atv_admin_token', token);
     const role = await rpc('my_role');
     if (role !== 'admin') { logout(); throw new Error('Ovaj nalog nije admin.'); }
-    $('who').textContent = 'Prijavljen: ' + (r.user && r.user.email || '');
-    e.target.reset(); $('loginMsg').textContent = '';
-    showPanel();
-  } catch (err) { $('loginMsg').textContent = err.message; $('loginMsg').className = 'msg err'; }
+    e.target.reset(); msg('loginMsg');
+    showPanel(r.user && r.user.email);
+  } catch (err) { msg('loginMsg', err.message, true); }
+  finally { btn.disabled = false; }
 });
-$('logout').addEventListener('click', () => { fetch(URL_ + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token } }).catch(() => {}); logout(); });
-$('reload').addEventListener('click', showPanel);
+$('logout').addEventListener('click', () => {
+  fetch(URL_ + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token } }).catch(() => {});
+  sessionStorage.removeItem('atv_admin_email'); logout();
+});
+$('reload').addEventListener('click', load);
+$('q').addEventListener('input', renderTesters);
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  filter = b.dataset.f; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTesters();
+}));
 $('csv').addEventListener('click', () => {
   const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const rows = [['email', 'telefon', 'vozilo', 'jezik', 'datum', 'status'], ...testers.map((x) => [x.email, x.phone, x.vehicle, x.lang, x.createdAt, x.status])];
@@ -135,14 +303,18 @@ $('csv').addEventListener('click', () => {
 });
 $('copy').addEventListener('click', async () => {
   const fresh = testers.filter((x) => x.status === 'new').map((x) => x.email);
-  try { await navigator.clipboard.writeText(fresh.join(', ')); $('tMsg').textContent = 'Kopirano ' + fresh.length + ' adresa.'; }
-  catch { $('tMsg').textContent = 'Kopiranje nije uspelo.'; }
+  try { await navigator.clipboard.writeText(fresh.join(', ')); msg('tMsg', 'Kopirano ' + fresh.length + ' adresa.'); }
+  catch { msg('tMsg', 'Kopiranje nije uspelo.', true); }
 });
+// Dva klika umesto confirm(): prvi naoruža dugme, drugi (u roku od 4 s) potvrđuje.
 $('invited').addEventListener('click', async () => {
-  const ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
+  const b = $('invited'), ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
   if (!ids.length) return;
-  try { await rpc('admin_testers_invited', { p_ids: ids }); await load(); $('tMsg').textContent = 'Označeno ' + ids.length + ' kao pozvani.'; }
-  catch (e) { $('tMsg').textContent = e.message; $('tMsg').className = 'msg err'; }
+  if (!armed) { b.textContent = 'Potvrdi: ' + ids.length + ' kao pozvani'; b.classList.add('warn');
+    armed = setTimeout(() => { armed = null; b.textContent = 'Označi nove kao pozvane'; b.classList.remove('warn'); }, 4000); return; }
+  clearTimeout(armed); armed = null; b.textContent = 'Označi nove kao pozvane'; b.classList.remove('warn');
+  try { await rpc('admin_testers_invited', { p_ids: ids }); await load(); msg('tMsg', 'Označeno ' + ids.length + ' kao pozvani.'); }
+  catch (e) { msg('tMsg', e.message, true); }
 });
 
 if (token) { rpc('my_role').then((r) => (r === 'admin' ? showPanel() : logout()), logout); } else logout();
