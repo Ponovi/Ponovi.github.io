@@ -11,7 +11,9 @@
       { "sr": ["Promena šifre u aplikaciji", "Kod stigne na mejl, upišeš ga i postaviš novu šifru."],
         "en": ["Change your password in the app", "A code arrives by email. Enter it and set a new password."] },
       { "sr": ["Oznake uloga", "Admin je crven sa krunom, moderator plav sa štitom, a tester zelen."],
-        "en": ["Role badges", "Admins are red with a crown, moderators blue with a shield and testers green."] }
+        "en": ["Role badges", "Admins are red with a crown, moderators blue with a shield and testers green."] },
+      { "sr": ["Moj nalog na sajtu", "Na atvoffroad.rs/nalog nacrtaj rutu ili ubaci GPX, pa ti stigne u telefon."],
+        "en": ["My account on the website", "Draw a route or import a GPX at atvoffroad.rs/en/account and it reaches your phone."] }
     ]
   },
   {

@@ -1,0 +1,87 @@
+/* Strane „Moj nalog” i ruta. Boje i slova dolaze iz sajt.css. */
+.n-page{max-width:1160px;margin:0 auto;padding:36px 20px 72px;min-height:70vh}
+.n-page h1{font-size:clamp(38px,6vw,60px);overflow-wrap:anywhere}
+.n-page h2{font-size:30px;margin:0}
+.n-page section{margin-top:32px;padding:0}
+.n-page section h2{margin-bottom:12px}
+.n-page p{margin:0}
+.n-mute{color:var(--mute);font-size:15px}
+.n-lead{color:#d4d4d8}
+.n-note{color:var(--mute);font-size:14.5px;line-height:1.5}
+.n-page>div>.n-note{margin-top:20px}
+.n-empty{padding:40px 0;color:#d4d4d8;display:grid;gap:14px;justify-items:start}
+.n-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.n-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid #3a3a42;background:transparent;color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s}
+.n-btn:hover{border-color:#5b5b66;background:rgba(255,255,255,.04)}
+.n-btn.main{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:700}
+.n-btn.main:hover{background:#fbbf24}
+.n-btn.red{background:#dc2626;border-color:#dc2626;color:#fff}
+.n-btn:disabled{opacity:.5;cursor:default}
+.n-btn.vis{min-width:158px;color:#d4d4d8}
+.n-btn.vis.on{border-color:#5bc08a;color:#5bc08a}
+.n-link{min-height:46px;min-width:46px;padding:0 8px;border:0;background:none;color:#d4d4d8;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.n-link:hover{color:var(--amber)}
+.n-link.red{color:#f87171}.n-link.red:hover{color:#fca5a5}
+.n-page label{display:grid;gap:7px;font-size:14.5px;font-weight:600;color:#d4d4d8}
+.n-page input:not([type=file]){height:52px;width:100%;padding:0 16px;border-radius:14px;border:1px solid #3a3a42;background:#0c0c0e;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.n-page input:focus{outline:2px solid var(--amber);outline-offset:1px}
+.n-login{max-width:420px;margin:28px auto 0;display:grid;gap:16px}
+.n-login h2{font-size:40px}
+.n-login .n-btn{min-height:52px}
+.n-msg{color:#f87171;font-weight:600;font-size:15px}.n-msg:empty{display:none}
+.n-ava{width:44px;height:44px;border-radius:50%;flex:none}
+/* moj nalog */
+.n-me{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-bottom:40px}
+.n-me .n-ava{width:84px;height:84px}
+.n-me>div{flex:1 1 200px}
+.n-me p{margin-top:6px}
+.n-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.n-list,.n-pins{list-style:none;margin:0;padding:0}
+.n-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.n-name{flex:1 1 260px;display:grid;gap:3px}
+.n-name a{color:var(--ink);font-size:18px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.n-name a:hover{color:var(--amber)}
+.n-only{min-width:158px;font-size:15px;color:var(--mute)}
+.n-len{font:700 32px/1 var(--head);min-width:3.6em}
+.n-save{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+.n-save label{flex:1 1 260px}
+.n-save .n-btn{min-height:52px}
+#nalog>.n-lead{margin:12px 0 18px}
+/* ruta */
+.n-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px;align-items:start}
+.n-side{display:grid;gap:18px}
+.n-who{display:flex;align-items:center;gap:12px;color:#d4d4d8}
+.n-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:8px 0}
+.n-stats b{display:block;font:700 36px/1 var(--head)}
+.n-stats span{color:var(--mute);font-size:15px}
+.n-ok{color:#5bc08a}.n-bad{color:#ff8a7e}
+.n-map{height:min(62vh,500px);border-radius:20px;overflow:hidden;background:#17171b;isolation:isolate}
+.n-map.tall{height:min(66vh,620px);margin-top:14px}
+.n-map.tall.leaflet-container{cursor:crosshair}
+.n-dark{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.75)}
+.leaflet-container{font:13px/1.4 "Inter",system-ui,sans-serif}
+.leaflet-container .leaflet-control-attribution{background:rgba(9,9,11,.78);color:#a1a1aa;font-size:10.5px}
+.leaflet-container .leaflet-control-attribution a{color:#d4d4d8}
+.leaflet-container .leaflet-bar a{width:40px;height:40px;line-height:40px;background:#17171b;color:var(--ink);border-color:var(--line)}
+.leaflet-container .leaflet-bar a.leaflet-disabled{color:#5b5b66}
+.leaflet-container .leaflet-control-layers{background:#17171b;color:var(--ink);border-color:var(--line)}
+.leaflet-container .leaflet-control-layers-toggle{background-color:transparent;filter:invert(1) brightness(1.8)}
+.leaflet-container .leaflet-control-layers label{display:block;font-size:14px;font-weight:500;padding:5px 0}
+.n-page .leaflet-container input{width:auto;height:auto}
+.n-ele{display:block;width:100%;height:120px}
+.n-ele .area{fill:rgba(245,158,11,.16)}
+.n-ele .line{fill:none;stroke:var(--amber);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.n-ends{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
+.n-pins li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.n-pins i{width:12px;height:12px;border-radius:50%;flex:none}
+.n-pins li>span:first-of-type{flex:1;overflow-wrap:anywhere}
+.n-dialog{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:24px}
+.n-dialog::backdrop{background:rgba(0,0,0,.7)}
+.n-dialog h2{font-size:30px;margin:0}.n-dialog p{color:#d4d4d8;margin:12px 0 20px}
+.n-dialog .n-row{justify-content:flex-end}
+.n-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;padding:13px 18px;border-radius:14px;background:#17171b;border:1px solid #5bc08a;font-weight:600;font-size:15px;z-index:30;visibility:hidden}
+.n-toast.on{visibility:visible}.n-toast.bad{border-color:#f87171}
+#uvod{text-align:center;padding:36px 0 8px}#uvod h1{margin:0 0 14px}#uvod .lead{margin:0 auto 22px}
+#uvod .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+[lang=en] .samo-sr,html:not([lang=en]) .samo-en{display:none}
+@media(max-width:860px){.n-route{grid-template-columns:minmax(0,1fr);gap:28px}}

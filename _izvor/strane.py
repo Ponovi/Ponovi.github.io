@@ -108,9 +108,20 @@ TRAILS = {
   cta="Become a tester", home="../#tester"),
 }
 
-# Link koji aplikacija deli: /r/?id=<ruta> i /soba/?k=<kod>. Strana ne prikazuje ništa o ruti ni sobi.
-OPEN = {"r/": ("Ruta u aplikaciji", "Route in the app", "Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.", "A friend sent you a route. Open it in the ATV Offroad app."),
-        "soba/": ("Grupna vožnja", "Group ride", "Drugar te zove u sobu za grupnu vožnju. Otvori je u aplikaciji ATV Offroad.", "A friend invited you to a group ride room. Open it in the ATV Offroad app.")}
+# Link koji aplikacija deli: /soba/?k=<kod>. Strana ne prikazuje ništa o sobi.
+OPEN = {"soba/": ("Grupna vožnja", "Group ride", "Drugar te zove u sobu za grupnu vožnju. Otvori je u aplikaciji ATV Offroad.", "A friend invited you to a group ride room. Open it in the ATV Offroad app.")}
+
+# Moj nalog i ruta (/r/?id=<ruta>): sadržaj crta assets/nalog/*.js posle prijave; bez nje se o ruti ne vidi ništa.
+ACC = {"sr": dict(title="Moj nalog – ATV Offroad", desc="Tvoje rute iz aplikacije ATV Offroad: pregled na mapi, GPX, crtanje i objava.", rules="politika-privatnosti/#pravila"),
+       "en": dict(title="My account – ATV Offroad", desc="Your ATV Offroad routes: view on the map, GPX, drawing and publishing.", rules="politika-privatnosti/en/#pravila")}
+NOJS = '<noscript><p class="n-empty">Za ovu stranu uključi JavaScript. / This page needs JavaScript.</p></noscript>'
+INTENT = r'''<script>
+// Android otvara link pravo u aplikaciji; dugme to radi i kad je link otvoren u pregledaču.
+if (/Android/i.test(navigator.userAgent)) document.getElementById('otvori').href =
+  'intent://' + location.host + location.pathname + location.search.replace(/[^\w?=&-]/g, '') +
+  '#Intent;scheme=https;package=com.atv.offroad;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/preuzmi/') + ';end';
+</script>'''
+TOAST = '<div id="javi" class="n-toast" role="status"></div>'
 
 
 def _save(root, path, html):
@@ -165,6 +176,65 @@ def pages(L, t, up_of, g):
 ''')
 
 
+def _assets(up, g):
+    return f'''<link rel="stylesheet" href="{up}assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="{up}assets/nalog/nalog.css?v={g["V"]("nalog/nalog.css")}">
+<script defer src="{up}assets/leaflet/leaflet.js"></script>
+'''
+
+
+def account(L, t, g):
+    p = ACC[L]; path = g["ACCT"][L][0]; up = "../" * path.count("/"); t["_up"] = up
+    alts = (g["ACCT"]["sr"][0], g["ACCT"]["en"][0]); other = up + alts[1 if L == "sr" else 0]; home = up + t["base"]
+    foot = [(home + h if not h.startswith(("mailto:", "../")) else (up + h[3:] if h.startswith("../") else h), l) for h, l in t["foot"]]
+    _save(g["ROOT"], path, g["head"](t, path, p["title"], p["desc"], up, '<meta name="robots" content="noindex">\n' + _assets(up, g), alts) + "\n" + g["header"](t, up, home, other, []) + f'''
+<main id="glavno" class="n-page"><div id="nalog" data-up="{up}" data-rules="{up}{p["rules"]}"></div>{NOJS}</main>
+{TOAST}
+<script type="module" src="{up}assets/nalog/nalog.js?v={g["V"]("nalog/nalog.js")}"></script>
+{g["footer"](t, foot, other, home)}
+</body>
+</html>
+''')
+
+
+def route_page(g):
+    up = "../"
+    _save(g["ROOT"], "r/", f'''<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta – ATV Offroad</title>
+<meta name="description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ruta – ATV Offroad">
+<meta property="og:description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
+<meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/sajt.css?v={g["V"]("sajt.css")}">
+{_assets(up, g)}<script>if(!/^(sr|hr|bs|me|cnr|sh)/i.test(navigator.language))document.documentElement.lang='en'</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+<nav class="nav"><a class="acct samo-sr" href="../nalog/">{g["ic"]("user")}Moj nalog</a><a class="acct samo-en" href="../en/account/">{g["ic"]("user")}My account</a></nav></div></header>
+<main class="n-page">
+<div id="uvod">
+<h1><span class="samo-sr">Ruta za tebe</span><span class="samo-en">A route for you</span></h1>
+<p class="lead"><span class="samo-sr">Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad, ili se prijavi i pogledaj je ovde.</span><span class="samo-en">A friend sent you a route. Open it in the ATV Offroad app, or sign in and view it here.</span></p>
+<div class="cta"><a class="btn btn-play" id="otvori" href="../preuzmi/"><span class="samo-sr">Otvori u aplikaciji</span><span class="samo-en">Open in the app</span></a>
+<a class="btn btn-ghost samo-sr" href="../preuzmi/">Nemam aplikaciju</a><a class="btn btn-ghost samo-en" href="../en/download/">Get the app</a></div>
+</div>
+<div id="ruta"></div>{NOJS}
+</main>
+{TOAST}
+{INTENT}
+<script type="module" src="../assets/nalog/ruta.js?v={g["V"]("nalog/ruta.js")}"></script>
+</body>
+</html>
+''')
+
+
 def open_pages(root, css):
     for path, (hs, he, ps, pe) in OPEN.items():
         _save(root, path, f'''<!DOCTYPE html>
@@ -191,12 +261,7 @@ def open_pages(root, css):
 <div class="cta"><a class="btn btn-play" id="otvori" href="../preuzmi/">Otvori u aplikaciji · Open</a>
 <a class="btn btn-ghost" href="../preuzmi/">Nemam aplikaciju</a> <a class="btn btn-ghost" href="../en/download/" lang="en">Get the app</a></div>
 </main>
-<script>
-// Android otvara link pravo u aplikaciji; dugme to radi i kad je link otvoren u pregledaču.
-if (/Android/i.test(navigator.userAgent)) document.getElementById('otvori').href =
-  'intent://' + location.host + location.pathname + location.search.replace(/[^\\w?=&-]/g, '') +
-  '#Intent;scheme=https;package=com.atv.offroad;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/preuzmi/') + ';end';
-</script>
+{INTENT}
 </body>
 </html>
 ''')

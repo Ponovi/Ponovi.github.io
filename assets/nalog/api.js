@@ -1,0 +1,77 @@
+// Prijava i podaci za „Moj nalog” i stranu rute: isti Supabase nalog kao u aplikaciji.
+// Ključ je javni (kao u aplikaciji); šta ko sme da čita i menja odlučuje baza (RLS).
+import { t } from '../app/i18n.js';
+
+const URL_ = 'https://wsqmrljxrkhwsvngzzvx.supabase.co', KEY = 'sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK';
+const STORE = 'atv_nalog';
+const read = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+let mem = null; // privatni režim bez skladišta: prijava traje dok je strana otvorena
+const session = () => read() || mem;
+function save(d) {
+  mem = d && { access: d.access_token, refresh: d.refresh_token, exp: Date.now() + d.expires_in * 1000, user: { id: d.user.id, email: d.user.email } };
+  try { if (mem) localStorage.setItem(STORE, JSON.stringify(mem)); else localStorage.removeItem(STORE); } catch { /* ostaje mem */ }
+}
+export const currentUser = () => session()?.user || null;
+
+async function send(path, { method = 'GET', body, headers = {}, token = KEY } = {}) {
+  let r;
+  try {
+    r = await fetch(URL_ + path, { method, headers: { apikey: KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body) });
+  } catch { throw new Error(t('Nema veze sa serverom. Proveri internet.')); }
+  return { r, data: await r.json().catch(() => null) };
+}
+
+export async function signIn(email, password) {
+  const { r, data } = await send('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
+  if (r.ok) { save(data); return; }
+  const code = data?.error_code || '';
+  if (r.status === 429) throw new Error(t('Previše pokušaja. Sačekaj malo pa probaj ponovo.'));
+  if (code === 'email_not_confirmed') throw new Error(t('Nalog još nije potvrđen. Otvori aplikaciju i upiši kod iz mejla.'));
+  throw new Error(t(r.status === 400 ? 'Mejl ili šifra nisu ispravni.' : 'Nešto nije uspelo. Probaj ponovo.'));
+}
+
+export async function signOut() {
+  const s = session();
+  save(null);
+  if (s) await send('/auth/v1/logout?scope=local', { method: 'POST', token: s.access }).catch(() => {});
+}
+
+const expired = () => Object.assign(new Error(t('Prijava je istekla. Prijavi se ponovo.')), { expired: true });
+// Jedan jezičak osvežava prijavu, ostali čekaju i uzimaju njegovu (kod za osvežavanje važi jednom).
+const alone = (fn) => (navigator.locks ? navigator.locks.request('atv_nalog', fn) : fn());
+async function token(old) {
+  const fresh = (s) => s && s.access !== old && s.exp - Date.now() > 60000;
+  if (!session()) throw expired();
+  if (!fresh(session())) await alone(async () => {
+    const s = session();
+    if (!s) throw expired();
+    if (fresh(s)) return;
+    const { r, data } = await send('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh } });
+    if (r.ok) save(data);
+    else if (r.status >= 500 || r.status === 429) throw new Error(t('Nešto nije uspelo. Probaj ponovo.'));
+    else { save(null); throw expired(); }
+  });
+  return session().access;
+}
+
+async function rest(path, opt = {}) {
+  let access = await token();
+  let { r, data } = await send('/rest/v1/' + path, { ...opt, token: access });
+  if (r.status === 401) {
+    access = await token(access);
+    ({ r, data } = await send('/rest/v1/' + path, { ...opt, token: access }));
+  }
+  if (!r.ok) { console.error('Server:', r.status, data); throw new Error(t('Nešto nije uspelo. Probaj ponovo.')); }
+  return data;
+}
+
+const q = encodeURIComponent;
+const mine = () => 'user_id=eq.' + q(currentUser()?.id || '');
+export const myProfile = async () => (await rest(`profiles?id=eq.${q(currentUser()?.id || '')}&select=nickname,avatar`))[0] || {};
+export const myRoutes = () => rest(`routes?${mine()}&select=id,name,distance_km,visibility,created_at,createdAt:payload->>createdAt,imported:payload->imported&order=created_at.desc`);
+export const myRoute = async (id) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=payload,visibility`))[0] || null;
+export const publicRoute = async (id) => (await rest(`public_routes?id=eq.${q(id)}&select=public_payload`))[0]?.public_payload || null;
+export const insertRoute = (row) => rest('routes', { method: 'POST', body: { ...row, user_id: currentUser().id }, headers: { Prefer: 'return=minimal' } });
+export const updateRoute = async (id, row) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=visibility`, { method: 'PATCH', body: row, headers: { Prefer: 'return=representation' } }))[0];
+export const deleteRoute = (id) => rest(`routes?${mine()}&id=eq.${q(id)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
