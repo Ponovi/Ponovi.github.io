@@ -8,10 +8,11 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 | Šta je novo | `novosti/`, `en/whats-new/` |
 | Preuzimanje APK-a | `preuzmi/`, `en/download/` |
 | Staze za kvad (tekst za pretragu) | `staze-za-kvad/`, `en/atv-trails-serbia/` |
-| Linkovi iz aplikacije (noindex) | `r/`, `soba/` |
+| Linkovi iz aplikacije (noindex); `r/` posle prijave prikazuje rutu na mapi | `r/`, `soba/` |
 | Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 | Uslovi korišćenja | `uslovi-koriscenja/`, `en/terms/` |
+| Moj nalog (rute, GPX, crtanje; noindex) | `nalog/`, `en/account/` |
 | Admin (skrivena, noindex) | `admin/` |
 
 Čist HTML i CSS, bez builda. GitHub objavi svaku izmenu za minut.
@@ -25,6 +26,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 - Preuzimanje i strane za linkove se prave iz `_izvor/strane.py` (isti generator ih pokreće).
 - Nova verzija APK-a: zameni `atv-offroad.apk` u korenu, podigni `APP_VERSION` u `_izvor/gen.py`, prekopiraj `changelog.json` i pokreni generator.
 - `.well-known/assetlinks.json` sadrži otisak ključa kojim je APK potpisan. Bez njega linkovi rute otvaraju sajt umesto aplikacije.
+- „Moj nalog” i ruta: kod je u `assets/nalog/`, a mapa je Leaflet iz `assets/leaflet/`. `assets/app/` je kopija koda aplikacije (GPX, skraćivanje javne rute, avatari); generator je osvežava kad je `atv-mapa` u susednom folderu. Uvezena i nacrtana ruta je uvek privatna.
 - Stil: `assets/sajt.css`. Animacija na vrhu: `assets/scena.js`. Vrteška slika: `assets/vrteska.js`.
 - Snimci ekrana: `assets/slike/` (`sr-*` i `en-*`, 780×1688).
 

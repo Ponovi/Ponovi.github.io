@@ -16,6 +16,8 @@ SITE = "https://atvoffroad.rs/"
 # Dok aplikacija nije javno na Google Play-u, dugmad vode na prijavu za testere.
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
+# Strana naloga (strane.py) i njen naziv u zaglavlju.
+ACCT = {"sr": ("nalog/", "Moj nalog"), "en": ("en/account/", "My account")}
 # Verzija fajla atv-offroad.apk u korenu sajta (strane preuzmi/ i en/download/).
 APP_VERSION = "1.4.0"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
@@ -28,6 +30,7 @@ SUPA_URL = "https://wsqmrljxrkhwsvngzzvx.supabase.co"
 SUPA_KEY = "sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK"  # javni ključ, isti kao u aplikaciji; baza ga pušta samo do RPC-a
 
 ICONS = {
+ "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  "route": '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/>',
  "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
  "pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
@@ -243,7 +246,7 @@ def header(t, up, home, other, nav):
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
-    <nav class="nav" aria-label="{t["nav_label"]}">{links}<a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></nav>
+    <nav class="nav" aria-label="{t["nav_label"]}">{links}<a class="acct" href="{up}{ACCT[t["lang"]][0]}">{ic("user")}{ACCT[t["lang"]][1]}</a><a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></nav>
   </div>
 </header>'''
 
@@ -610,10 +613,17 @@ for f in ("brisanje-naloga/index.html", "en/delete-account/index.html", "politik
 
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from uslovi import terms
-from strane import pages, open_pages
-open_pages(ROOT, V("sajt.css"))
+from strane import pages, open_pages, account, route_page
+# GPX, privatnost javne rute i avatari su isti kod kao u aplikaciji: kopira se kad je atv-mapa pored ovog repoa.
+import shutil
+_APP = os.path.join(os.path.dirname(ROOT), "atv-mapa", "src")
+if os.path.isdir(_APP):
+    for f in ("services/gpx.js", "services/cloudPayload.js", "utils/geo.js", "utils/elevation.js", "utils/id.js", "utils/avatars.js", "utils/sanitize.js"):
+        shutil.copyfile(os.path.join(_APP, f), os.path.join(ROOT, "assets/app", f))
+open_pages(ROOT, V("sajt.css")); route_page(globals())
 for L in ("sr", "en"):
     pages(L, dict(T[L]), lambda p: "../" * p.count("/"), globals())
+    account(L, dict(T[L]), globals())
     kit(L); terms(L, ROOT, SITE, MAIL, V("sajt.css"))
 for L in ("sr", "en"):
     index(T[L]); news(L)
