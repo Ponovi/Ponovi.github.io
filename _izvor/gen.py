@@ -17,7 +17,7 @@ SITE = "https://atvoffroad.rs/"
 # Kad izađe: PLAY_LIVE = True i ponovo pokreni generator.
 PLAY_LIVE = False
 # Verzija fajla atv-offroad.apk u korenu sajta (strane preuzmi/ i en/download/).
-APP_VERSION = "1.3.3"
+APP_VERSION = "1.4.0"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
 IZJAVE = []
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
@@ -107,10 +107,10 @@ T = {
   p_id="privatnost", p_kicker="Privatnost", p_h2="Tvoja vožnja je <em>tvoja</em>",
   promise=[("Nema reklama ni praćenja","Nema analitike, reklamnih biblioteka i ne prodajemo podatke."),
            ("Lokacija ostaje u telefonu","U oblak ide samo ruta koju sačuvaš dok si prijavljen, ili dok si u grupnoj vožnji."),
-           ("Brisanje u dva dodira","Profil → Obriši nalog briše nalog i sve podatke u oblaku odmah.")],
+           ("Brisanje iz aplikacije","Profil → Nalog → Obriši nalog briše nalog i sve podatke u oblaku odmah.")],
   privacy="politika-privatnosti/", privacy_l="Politika privatnosti", delete="brisanje-naloga/", delete_l="Brisanje naloga i podataka",
-  n_kicker="Šta je novo", n_h2="Nova <em>verzija 1.3</em>",
-  n_lead="Link koji otvara rutu ili sobu, rute najbliže tebi, ocena prohodnosti i slika uz pin.", n_link="Sve novosti",
+  n_kicker="Šta je novo", n_h2="Nova <em>verzija 1.4</em>",
+  n_lead="Sređen profil, izmene koje se pamte same, promena šifre u aplikaciji i oznake uloga.", n_link="Sve novosti",
   q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
   faq=[("Kada izlazi na Google Play?","Čim prođe test sa vozačima. Do tada je možeš dobiti pre svih, ako se prijaviš kao tester."),
        ("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
@@ -179,10 +179,10 @@ T = {
   p_id="privacy", p_kicker="Privacy", p_h2="Your ride is <em>yours</em>",
   promise=[("No ads, no tracking","No analytics, no ad libraries, and we never sell data."),
            ("Location stays on your phone","Only a route you save while signed in, or a live group ride, goes to the cloud."),
-           ("Delete in two taps","Profile → Delete account removes your account and all cloud data right away.")],
+           ("Delete it in the app","Profile → Account → Delete account removes your account and all cloud data right away.")],
   privacy="../politika-privatnosti/en/", privacy_l="Privacy policy", delete="delete-account/", delete_l="Delete your account and data",
-  n_kicker="What's new", n_h2="New: <em>version 1.3</em>",
-  n_lead="Links that open a route or room, routes nearest to you, passable reports and photos on pins.", n_link="All updates",
+  n_kicker="What's new", n_h2="New: <em>version 1.4</em>",
+  n_lead="A tidier profile, changes that save themselves, password change in the app and role badges.", n_link="All updates",
   q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",
   faq=[("When does it launch on Google Play?","As soon as testing with riders is done. Until then you can get it early by signing up as a tester."),
        ("Is the app free?","Yes. No ads and no subscription."),
