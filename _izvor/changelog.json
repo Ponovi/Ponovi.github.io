@@ -1,8 +1,23 @@
 [
   {
-    "version": "1.3",
+    "version": "1.4",
     "status": { "sr": "Najnovija", "en": "Latest" },
     "note": { "sr": "Za testere, uskoro na Google Play", "en": "For testers, coming soon to Google Play" },
+    "items": [
+      { "sr": ["Sređen profil", "Profil je sada kratak spisak. Vozač i mašina, SOS broj, nalog i podešavanja imaju svaki svoju stranu."],
+        "en": ["Tidier profile", "Your profile is now a short list. Rider and machine, SOS number, account and settings each have their own page."] },
+      { "sr": ["Izmene se pamte same", "U profilu više nema dugmeta za čuvanje. Upiši i vrati se nazad."],
+        "en": ["Changes save themselves", "No more save button in the profile. Type and go back."] },
+      { "sr": ["Promena šifre u aplikaciji", "Kod stigne na mejl, upišeš ga i postaviš novu šifru."],
+        "en": ["Change your password in the app", "A code arrives by email. Enter it and set a new password."] },
+      { "sr": ["Oznake uloga", "Admin je crven sa krunom, moderator plav sa štitom, a tester zelen."],
+        "en": ["Role badges", "Admins are red with a crown, moderators blue with a shield and testers green."] }
+    ]
+  },
+  {
+    "version": "1.3",
+    "status": { "sr": "Deljenje i ocene ruta", "en": "Sharing and route reports" },
+    "note": { "sr": "", "en": "" },
     "items": [
       { "sr": ["Link koji otvara rutu ili sobu", "Pošalji link drugaru. Kad ga dodirne, ruta ili soba se otvara pravo u aplikaciji."],
         "en": ["Links that open a route or room", "Send a link to a friend. One tap opens the route or room right in the app."] },
