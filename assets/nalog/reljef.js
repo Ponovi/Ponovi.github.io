@@ -71,8 +71,8 @@ export async function routePicture(canvas, track, color) {
     for (const [x, y] of pts) g.lineTo((x - left) * k, (y - top) * k);
     g.stroke();
   }
-  for (const [p, fill] of [[pts.at(-1), '#f4f4f5'], [pts[0], '#5bc08a']]) {
-    g.beginPath(); g.arc((p[0] - left) * k, (p[1] - top) * k, W / 75, 0, 7); g.fillStyle = fill; g.fill();
-    g.lineWidth = W / 220; g.strokeStyle = '#09090b'; g.stroke();
+  // Početak je bela tačka sa tamnim jezgrom, a kraj žuta, kao na mapi.
+  for (const [p, out, core] of [[pts.at(-1), '#09090b', '#f5a524'], [pts[0], '#fff', '#09090b']]) {
+    for (const [fill, r] of [[out, W / 60], [core, W / 105]]) { g.beginPath(); g.arc((p[0] - left) * k, (p[1] - top) * k, r, 0, 7); g.fillStyle = fill; g.fill(); }
   }
 }

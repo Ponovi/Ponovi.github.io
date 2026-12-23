@@ -636,6 +636,18 @@ _APP = os.path.join(os.path.dirname(ROOT), "atv-mapa", "src")
 if os.path.isdir(_APP):
     for f in ("services/gpx.js", "services/cloudPayload.js", "utils/geo.js", "utils/elevation.js", "utils/id.js", "utils/avatars.js", "utils/sanitize.js"):
         shutil.copyfile(os.path.join(_APP, f), os.path.join(ROOT, "assets/app", f))
+    # Ikonice tačaka: isti crteži i boje kao u aplikaciji, samo bez React ikonica i bez npm paketa.
+    _c = open(os.path.join(_APP, "constants.js"), encoding="utf-8").read()
+    _c = _c[_c.index("const ICON = {"):_c.index("export const DIFFICULTIES")]
+    _c = _re.sub(r"^(  \w+: \[)\w+, ", r"\1null, ", _c, flags=_re.M)
+    _c = _re.sub(r"^    icon: \w+,\n", "", _c, flags=_re.M)
+    _i = open(os.path.join(_APP, "map/icons.js"), encoding="utf-8").read()
+    _i, _n = _re.subn(r"^import L from 'leaflet';$", "const L = globalThis.L;", _i, flags=_re.M)
+    _i = _i.replace("'../constants.js'", "'./pinovi.js'").replace("'../utils/", "'./utils/")
+    assert _n == 1 and "./pinovi.js" in _i and "null, '<" in _c
+    _head = "// Pravi _izvor/gen.py iz atv-mapa/src/%s: ne menjaj ovde.\n"
+    open(os.path.join(ROOT, "assets/app/pinovi.js"), "w", encoding="utf-8").write(_head % "constants.js" + "import { t } from './i18n.js';\n" + _c.rstrip() + "\n")
+    open(os.path.join(ROOT, "assets/app/ikonice.js"), "w", encoding="utf-8").write(_head % "map/icons.js" + _i)
 open_pages(ROOT, V("sajt.css")); route_page(globals())
 for L in ("sr", "en"):
     pages(L, dict(T[L]), lambda p: "../" * p.count("/"), globals())

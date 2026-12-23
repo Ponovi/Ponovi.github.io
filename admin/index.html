@@ -379,8 +379,8 @@ async function showRoute(id, name, raw) {
     if (!d.open) return;
     const map = m.makeMap(box), line = m.drawLine(map, r.track, COLOR[r.difficulty]);
     map.fitBounds(line.bounds(), { padding: [30, 30], maxZoom: 16 });
-    m.dot(map, r.track[0], '#5bc08a'); m.dot(map, r.track.at(-1), '#f4f4f5');
-    for (const p of r.pins) m.dot(map, p.coords, '#60a5fa', p.note || p.kind || 'Tačka', 8);
+    m.ends(map, r.track, COLOR[r.difficulty]);
+    for (const p of r.pins) m.place(map, p.coords, p, p.note || p.kind || 'Tačka');
     for (const p of r.pins.filter((q) => q.photo)) rpc('pin_album', { p_route: id, p_pin: p.id }).then((list) => {
       for (const src of list || []) pics.append(photo({ route: id, pin: p.id, img: src }, p.note || p.kind || 'Tačka')); }, () => {});
   } catch (e) { box.replaceChildren(el('p', 'none', e.message)); }
