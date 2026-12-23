@@ -223,7 +223,7 @@ def head(t, path, title, desc, up, extra="", alts=None):
 <link rel="alternate" hreflang="en" href="{alt["en"]}">
 <link rel="alternate" hreflang="x-default" href="{alt["en"]}">
 <meta name="theme-color" content="#09090b">
-<link rel="icon" type="image/png" href="{up}assets/favicon.png?v=2">
+<link rel="icon" type="image/png" href="{up}assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{up}assets/fonts/saira-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">

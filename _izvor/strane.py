@@ -242,7 +242,7 @@ def route_page(g):
 <meta property="og:description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
 <meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
 <meta name="theme-color" content="#09090b">
-<link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
 <link rel="stylesheet" href="../assets/sajt.css?v={g["V"]("sajt.css")}">
 {_assets(up, g)}<script>// jezik poslednje otvorene strane sajta; ko prvi put dođe preko linka dobija jezik pregledača
 var j;try{{j=localStorage.getItem('atv_jezik')}}catch(e){{}}if(j?j==='en':!/^(sr|hr|bs|me|cnr|sh)/i.test(navigator.language))document.documentElement.lang='en';
@@ -283,7 +283,7 @@ def open_pages(root, css):
 <meta property="og:description" content="{ps}">
 <meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
 <meta name="theme-color" content="#09090b">
-<link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
 <link rel="stylesheet" href="../assets/sajt.css?v={css}">
 </head>
 <body>
