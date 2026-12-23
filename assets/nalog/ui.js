@@ -1,8 +1,8 @@
 // Zajednički delovi strana „Moj nalog” i ruta. Sav tekst sa servera ide kroz textContent, nikad kroz innerHTML.
-import { t, LOCALE } from '../app/i18n.js';
+import { t, LANG, LOCALE } from '../app/i18n.js';
 import { avatarUri, resolveAvatarId } from '../app/utils/avatars.js';
 import { buildGpx, slugify } from '../app/services/gpx.js';
-import { signIn } from './api.js';
+import { resendCode, sendResetCode, setPassword, signIn, signUp, verifyCode } from './api.js';
 
 export function el(tag, props = {}, ...kids) {
   const e = document.createElement(tag);
@@ -41,20 +41,93 @@ export function confirmBox({ title, body, ok, danger }) {
   });
 }
 
+// Prijava, registracija i nova šifra. Registracija i nova šifra idu preko koda iz mejla, kao u aplikaciji.
+const STRONG = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/s; // isto pravilo ima server
 export function loginForm(title, lead, done) {
-  const msg = el('p', { class: 'n-msg', role: 'alert' });
-  const btn = el('button', { class: 'n-btn main' }, t('Prijavi se'));
-  const f = el('form', { class: 'n-login' }, el('h2', {}, title), el('p', { class: 'n-lead' }, lead),
-    el('label', {}, t('Mejl'), el('input', { name: 'email', type: 'email', autocomplete: 'username', required: true })),
-    el('label', {}, t('Šifra'), el('input', { name: 'pass', type: 'password', autocomplete: 'current-password', required: true })),
-    msg, btn, el('p', { class: 'n-note' }, t('Nemaš nalog ili si zaboravio šifru? Oboje rešavaš u aplikaciji, u delu Profil i nalog.')));
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    btn.disabled = true; btn.textContent = t('Prijavljujem...'); msg.textContent = '';
-    try { await signIn(f.elements.email.value.trim(), f.elements.pass.value); await done(); }
-    catch (err) { msg.textContent = err.message; btn.disabled = false; btn.textContent = t('Prijavi se'); }
-  });
-  return f;
+  const box = el('div', { class: 'n-login' });
+  let email = '', pass = ''; // prelaze iz koraka u korak, samo u memoriji
+
+  const field = (label, props, hint) => el('label', {}, t(label), el('input', { required: true, ...props }), hint && el('span', { class: 'n-note' }, t(hint)));
+  const mail = (props) => field('Mejl', { name: 'email', type: 'email', autocomplete: 'username', value: email, ...props });
+  function password(label, fresh) {
+    const f = field(label, { name: 'pass', type: 'password', autocomplete: fresh ? 'new-password' : 'current-password', maxlength: fresh && 72 }, fresh && 'Najmanje 8 znakova, sa malim i velikim slovom i brojem.');
+    const input = f.querySelector('input');
+    const eye = el('button', { type: 'button', class: 'n-link', 'aria-pressed': 'false', onclick: () => {
+      const on = input.type === 'password'; input.type = on ? 'text' : 'password'; eye.textContent = t(on ? 'Sakrij' : 'Prikaži'); eye.setAttribute('aria-pressed', String(on)); } }, t('Prikaži'));
+    return el('div', { class: 'n-pass' }, f, eye);
+  }
+  const code = () => field('Kod iz mejla', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '\\s*(\\d\\s*){6}', maxlength: 12, class: 'n-code' });
+  const link = (text, onclick) => el('button', { type: 'button', class: 'n-link', onclick }, t(text));
+
+  function step({ head, tabs, text, fields, ok, wait, run, links = [], info }) {
+    const msg = el('p', { class: 'n-msg', role: 'alert' }), btn = el('button', { class: 'n-btn main' }, t(ok));
+    const note = el('p', { class: 'n-ok', role: 'status' }, info);
+    const f = el('form', {}, el('h2', {}, head), tabs, text && el('p', { class: 'n-lead' }, text), note, ...fields, msg, btn, links.length > 0 && el('div', { class: 'n-row' }, ...links));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(f));
+      btn.disabled = true; btn.textContent = t(wait); msg.textContent = '';
+      try { await run(v); }
+      catch (err) { msg.textContent = err.message; }
+      btn.disabled = false; btn.textContent = t(ok);
+    });
+    const first = box.childElementCount > 0; // pri otvaranju strane fokus ostaje gde je bio
+    box.replaceChildren(f);
+    if (first) f.querySelector('input:not([readonly])').focus();
+  }
+  const tabs = (on) => el('div', { class: 'n-tabs' }, ...[['Prijava', login], ['Registracija', register]].map(([name, go]) =>
+    el('button', { type: 'button', 'aria-pressed': String(on === name), onclick: () => { email = box.querySelector('[name=email]').value.trim(); go(); } }, t(name))));
+  const strong = (p) => { if (!STRONG.test(p)) throw new Error(t('Šifra mora imati najmanje 8 znakova, malo i veliko slovo i broj.')); };
+
+  function login() {
+    step({ head: title, tabs: tabs('Prijava'), text: lead, fields: [mail(), password('Šifra')], ok: 'Prijavi se', wait: 'Prijavljujem...',
+      links: [link('Zaboravio sam šifru', () => { email = box.querySelector('[name=email]').value.trim(); forgot(); })],
+      run: async (v) => {
+        email = v.email.trim(); pass = v.pass;
+        try { await signIn(email, pass); }
+        catch (err) {
+          if (err.code !== 'email_not_confirmed') throw err;
+          await resendCode(email).catch(() => {}); // ako je kod tek poslat, server odbija novi, a stari važi
+          return enterCode('email');
+        }
+        await done();
+      } });
+  }
+  function register() {
+    const rules = el('label', { class: 'n-check' }, el('input', { type: 'checkbox', required: true }),
+      el('span', {}, t('Prihvatam') + ' ', el('a', { href: LANG === 'en' ? '/politika-privatnosti/en/#pravila' : '/politika-privatnosti/#pravila', target: '_blank', rel: 'noopener' }, t('pravila zajednice'))));
+    step({ head: t('Napravi nalog'), tabs: tabs('Registracija'), text: t('Besplatan je i isti nalog važi i u aplikaciji.'),
+      fields: [field('Nadimak', { name: 'nick', maxlength: 30, autocomplete: 'nickname', pattern: '.*\\S.*' }, 'Vide ga ostali vozači.'), mail(), password('Šifra', true), rules],
+      ok: 'Napravi nalog', wait: 'Pravim nalog...',
+      run: async (v) => { strong(v.pass); email = v.email.trim(); pass = v.pass; await signUp(email, pass, v.nick.trim()); enterCode('email'); } });
+  }
+  function forgot() {
+    step({ head: t('Nova šifra'), text: t('Upiši mejl naloga. Poslaćemo ti kod za novu šifru.'), fields: [mail()], ok: 'Pošalji kod', wait: 'Šaljem...',
+      links: [link('Nazad na prijavu', login)], run: async (v) => { email = v.email.trim(); await sendResetCode(email); enterCode('recovery'); } });
+  }
+  // type 'email' potvrđuje nov nalog, 'recovery' menja zaboravljenu šifru.
+  function enterCode(type) {
+    const reset = type === 'recovery'; let verified = false;
+    const again = link('Pošalji kod ponovo', () => busy(again, async () => { await (reset ? sendResetCode : resendCode)(email); toast(t('Poslali smo nov kod. Važi samo poslednji.')); }));
+    const back = link('Nazad na prijavu', login);
+    const codeField = code();
+    step({ head: t(reset ? 'Nova šifra' : 'Potvrdi nalog'), info: t(reset ? 'Ako postoji nalog za {email}, stigao je kod od 6 cifara. Proveri i spam.' : 'Poslali smo kod od 6 cifara na {email}. Proveri i spam.', { email }),
+      fields: [mail({ readonly: true }), codeField, reset && password('Nova šifra', true)], ok: reset ? 'Sačuvaj novu šifru' : 'Potvrdi nalog', wait: 'Proveravam...', links: [again, back],
+      run: async (v) => {
+        const next = reset ? v.pass : pass;
+        if (reset) strong(next);
+        if (!verified) {
+          await verifyCode(type, email, v.code.replace(/\D/g, ''));
+          verified = true; codeField.remove(); again.remove(); back.remove(); // kod je potrošen, ostaje samo šifra
+        }
+        // I nov nalog dobija upravo upisanu šifru: ako je neko ranije započeo registraciju tim mejlom, važila bi njegova.
+        try { await setPassword(next); } catch (err) { if (reset || err.code !== 'same_password') throw err; }
+        toast(t(reset ? 'Nova šifra je sačuvana. Prijavljen si.' : 'Nalog je potvrđen. Prijavljen si.'));
+        await done();
+      } });
+  }
+  login();
+  return box;
 }
 
 export function failBox(err, retry) {

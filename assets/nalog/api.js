@@ -22,14 +22,32 @@ async function send(path, { method = 'GET', body, headers = {}, token = KEY } = 
   return { r, data: await r.json().catch(() => null) };
 }
 
-export async function signIn(email, password) {
-  const { r, data } = await send('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
-  if (r.ok) { save(data); return; }
+// Greška nosi i kod servera (code), da forma zna kad treba da pređe na upis koda iz mejla.
+const AUTH_ERR = {
+  invalid_credentials: 'Mejl ili šifra nisu ispravni.', email_not_confirmed: 'Nalog još nije potvrđen. Upiši kod iz mejla.',
+  otp_expired: 'Kod nije ispravan ili je istekao. Zatraži novi.', same_password: 'Nova šifra mora biti drugačija od stare.',
+  weak_password: 'Šifra je preslaba ili je već procurila na internetu. Izaberi drugu.', user_already_exists: 'Nalog sa ovim mejlom već postoji. Prijavi se ili zatraži novu šifru.',
+  email_address_invalid: 'Upiši ispravnu mejl adresu.', validation_failed: 'Upiši ispravnu mejl adresu.',
+};
+async function auth(path, body, opt = {}) {
+  const { r, data } = await send('/auth/v1/' + path, { method: 'POST', body, ...opt });
+  if (r.ok) return data;
   const code = data?.error_code || '';
-  if (r.status === 429) throw new Error(t('Previše pokušaja. Sačekaj malo pa probaj ponovo.'));
-  if (code === 'email_not_confirmed') throw new Error(t('Nalog još nije potvrđen. Otvori aplikaciju i upiši kod iz mejla.'));
-  throw new Error(t(r.status === 400 ? 'Mejl ili šifra nisu ispravni.' : 'Nešto nije uspelo. Probaj ponovo.'));
+  throw Object.assign(new Error(t(r.status === 429 ? 'Previše pokušaja. Sačekaj malo pa probaj ponovo.' : AUTH_ERR[code] || 'Nešto nije uspelo. Probaj ponovo.')), { code });
 }
+
+export const signIn = async (email, password) => save(await auth('token?grant_type=password', { email, password }));
+// atv_model je prazan da baza ne upiše podrazumevano vozilo: vozač ga bira u aplikaciji.
+export async function signUp(email, password, nickname) {
+  const d = await auth('signup', { email, password, data: { nickname, atv_model: '' } });
+  // Za postojeći potvrđen mejl server vraća lažan uspeh bez identiteta i ne šalje kod.
+  if (d?.identities?.length === 0) throw Object.assign(new Error(t(AUTH_ERR.user_already_exists)), { code: 'user_already_exists' });
+}
+export const resendCode = (email) => auth('resend', { type: 'signup', email });
+export const sendResetCode = (email) => auth('recover', { email });
+// Tačan kod odmah prijavljuje i važi jednom.
+export const verifyCode = async (type, email, token) => save(await auth('verify', { type, email, token }));
+export const setPassword = async (password) => auth('user', { password }, { method: 'PUT', token: await token() });
 
 export async function signOut() {
   const s = session();
