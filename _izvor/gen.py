@@ -103,6 +103,8 @@ T = {
          ("sos","SOS sa lokacijom","SOS prozor sa koordinatama i dugmetom za slanje SMS-a"),
          ("servis","Servisna knjižica","Servisna knjižica sa kilometražom za filter, ulje i kaiš"),
          ("meni","Nazad na start i offline mapa","Meni sa opcijama: nazad na start, meri daljinu, offline mapa, servis")],
+  z_id="zajednica", z_kicker="Javnih tura", z_h2="Ture drugih vozača", z_href="rute/", z_link="Pogledaj ture",
+  z_lead="Pogledaj ih na mapi, sa slikama mesta i usponom, pa preuzmi GPX ili otvori turu u aplikaciji. Treba ti samo besplatan nalog.",
   c_kicker="Posle vožnje", c_h2="Pokaži gde si <em>bio</em>",
   c_lead="Od svake ture aplikacija napravi karticu sa stazom, kilometražom, usponom i brzinom. Pošalji je društvu ili na društvene mreže jednim dodirom.",
   c_note="Početak i kraj staze se ne prikazuju, da se ne vidi gde živiš ili parkiraš.",
@@ -175,6 +177,8 @@ T = {
          ("sos","SOS with your location","SOS sheet with coordinates and a button to send the text"),
          ("servis","Service log","Service log with kilometres for air filter, oil and belt"),
          ("meni","Back to start and offline maps","Options menu: back to start, measure, offline map, service")],
+  z_id="community", z_kicker="Public rides", z_h2="Rides from other riders", z_href="routes/", z_link="See the rides",
+  z_lead="View them on the map with photos of places and climb, then download the GPX or open the ride in the app. All you need is a free account.",
   c_kicker="After the ride", c_h2="Show where <em>you went</em>",
   c_lead="Every ride becomes a card with the trail, distance, climb and speed. Send it to your friends or post it with one tap.",
   c_note="The start and end of the trail are hidden, so nobody sees where you live or park.",
@@ -241,7 +245,7 @@ def head(t, path, title, desc, up, extra="", alts=None):
 def header(t, up, home, other, nav):
     links = "".join(f'<a href="{h}">{l}</a>' for h, l in nav)
     return f'''<body>
-<script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima")</script>
+<script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima");try{{localStorage.setItem("atv_jezik","{t["lang"]}")}}catch(e){{}}</script>
 <a class="skip" href="#glavno">{t["skip"]}</a>
 <header class="top">
   <div class="wrap">
@@ -406,6 +410,17 @@ def index(t):
   <div class="shots" tabindex="0" role="region" aria-label="{t["s_aria"]}">{shots}</div>
 </section>
 
+<section id="{t["z_id"]}" data-zajednica data-url="{SUPA_URL}" data-key="{SUPA_KEY}" hidden>
+  <div class="wrap news-teaser">
+    <div>
+      <div class="label">{t["z_kicker"]}: <span data-broj></span></div>
+      <h2>{t["z_h2"]}</h2>
+      <p class="lead">{t["z_lead"]}</p>
+    </div>
+    <a class="btn btn-ghost" href="{t["z_href"]}">{t["z_link"]} {ic("arrow")}</a>
+  </div>
+</section>
+
 <section class="band">
   <div class="topo" aria-hidden="true"></div>
   <div class="wrap split">
@@ -465,6 +480,7 @@ def index(t):
 {footer(t, t["foot"], t["other"], t["home"])}
 <script src="{up}assets/vrteska.js?v={V("vrteska.js")}" defer></script>
 <script src="{up}assets/scena.js?v={V("scena.js")}" defer></script>
+<script src="{up}assets/zajednica.js?v={V("zajednica.js")}" defer></script>
 <script src="{up}assets/efekti.js?v={V("efekti.js")}" defer></script>
 {f'<script src="{up}assets/prijava.js?v={V("prijava.js")}" defer></script>' if TESTER_FORM and not PLAY_LIVE else ""}
 </body>

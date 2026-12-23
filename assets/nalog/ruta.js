@@ -3,16 +3,10 @@ import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
-import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, num } from './ui.js';
+import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, nameOf, num, PINS } from './ui.js';
 import { dot, drawLine, makeMap } from './mapa.js';
-import { placePhoto } from './slike.js';
+import { photoPopup, placePhoto } from './slike.js';
 
-// Boje i nazivi kao PIN_TYPES u atv-mapa/src/constants.js.
-const PINS = {
-  blato: ['Blato / Voda', '#a16207'], kvar: ['Kvar / Pomoć', '#d9402c'], vidikovac: ['Vidikovac / Kamp', '#16a34a'], opasnost: ['Prepreka / Opasno', '#ea580c'],
-  gorivo: ['Gorivo / Pumpa', '#ca8a04'], prodavnica: ['Prodavnica / Piće', '#db2777'], servis: ['Vulkanizer / Servis', '#4f46e5'], izvor: ['Izvor / Pijaća voda', '#0284c7'],
-  rampa: ['Rampa / Privatno', '#9333ea'], vitlo: ['Vitlo / Hard uspon', '#e11d48'], hram: ['Hram / Crkva', '#0d9488'], parking: ['Parking / Istovar', '#64748b'],
-};
 const box = document.getElementById('ruta'), intro = document.getElementById('uvod');
 const id = new URLSearchParams(location.search).get('id') || '';
 
@@ -32,8 +26,6 @@ function elevation(track, ele) {
   for (const [path, cls] of [[`M${from} 160L${line}L${to} 160Z`, 'area'], [`M${line}`, 'line']]) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', path); p.setAttribute('class', cls); svg.append(p); }
   return el('section', {}, el('h2', {}, t('Profil visine')), svg, el('div', { class: 'n-ends' }, el('span', {}, t('najniže {n} m', { n: lo })), el('span', {}, t('najviše {n} m', { n: hi }))));
 }
-
-const nameOf = (p) => p.note || p.kind || t((PINS[p.type] || PINS.vidikovac)[0]);
 
 function points(id, track, pins) {
   if (!pins.length) return null;
@@ -71,7 +63,7 @@ function show(raw, { check, recommended } = {}) {
   dot(map, r.track[0], '#5bc08a'); dot(map, r.track.at(-1), '#f4f4f5');
   for (const p of r.pins) {
     const m = dot(map, p.coords, (PINS[p.type] || PINS.vidikovac)[1], nameOf(p), p.photo ? 11 : 8);
-    if (p.photo) m.setStyle({ color: '#fff' }).bindPopup(() => el('div', { class: 'n-pop' }, placePhoto(id, p, nameOf(p)), el('strong', {}, nameOf(p))), { minWidth: 240, maxWidth: 240 });
+    if (p.photo) photoPopup(m.setStyle({ color: '#fff' }), id, p, nameOf(p));
   }
 }
 function gone() {

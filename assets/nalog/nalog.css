@@ -127,3 +127,6 @@
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink)}
 .leaflet-container a.leaflet-popup-close-button{color:var(--ink)}
 .leaflet-container .leaflet-control-layers-list{padding:0}
+.n-photo{position:relative}.n-photo span{position:absolute;right:8px;bottom:8px;padding:2px 9px;border-radius:9px;background:rgba(9,9,11,.75);color:#fff;font-weight:700}
+.n-whole .n-row strong{flex:1;min-width:0;overflow-wrap:anywhere}
+button.lang{background:none;border-radius:10px;cursor:pointer}

@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="assets/sajt.css?v=5259c637">
 </head>
 <body>
-<script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima")</script>
+<script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima");try{localStorage.setItem("atv_jezik","sr")}catch(e){}</script>
 <a class="skip" href="#glavno">Preskoči na sadržaj</a>
 <header class="top">
   <div class="wrap">
@@ -105,6 +105,17 @@
     <h2>Iz <em>aplikacije</em></h2>
   </div>
   <div class="shots" tabindex="0" role="region" aria-label="Snimci ekrana, prevuci levo i desno"><figure><img src="assets/slike/sr-snimanje.webp" srcset="assets/slike/sr-snimanje-s.webp 400w, assets/slike/sr-snimanje.webp 780w" sizes="236px" alt="Mapa dok snimanje traje: brzina, pređeni put, vreme i visina na tabli" width="780" height="1688" loading="lazy"><figcaption>Snimanje vožnje</figcaption></figure><figure><img src="assets/slike/sr-pin.webp" srcset="assets/slike/sr-pin-s.webp 400w, assets/slike/sr-pin.webp 780w" sizes="236px" alt="Postavljanje pina Blato / voda sa brzim izborom opisa" width="780" height="1688" loading="lazy"><figcaption>Pin jednim dodirom</figcaption></figure><figure><img src="assets/slike/sr-rezime.webp" srcset="assets/slike/sr-rezime-s.webp 400w, assets/slike/sr-rezime.webp 780w" sizes="236px" alt="Rezime vožnje sa stazom, dužinom, vremenom i usponom" width="780" height="1688" loading="lazy"><figcaption>Rezime i slika za deljenje</figcaption></figure><figure><img src="assets/slike/sr-rute.webp" srcset="assets/slike/sr-rute-s.webp 400w, assets/slike/sr-rute.webp 780w" sizes="236px" alt="Lista ruta sa težinom, dužinom i profilom visine" width="780" height="1688" loading="lazy"><figcaption>Tvoje rute</figcaption></figure><figure><img src="assets/slike/sr-ruta-meni.webp" srcset="assets/slike/sr-ruta-meni-s.webp 400w, assets/slike/sr-ruta-meni.webp 780w" sizes="236px" alt="Meni rute: objavi u zajednici, napravi sobu, offline mapa, GPX" width="780" height="1688" loading="lazy"><figcaption>Zajednica, sobe i GPX</figcaption></figure><figure><img src="assets/slike/sr-sos.webp" srcset="assets/slike/sr-sos-s.webp 400w, assets/slike/sr-sos.webp 780w" sizes="236px" alt="SOS prozor sa koordinatama i dugmetom za slanje SMS-a" width="780" height="1688" loading="lazy"><figcaption>SOS sa lokacijom</figcaption></figure><figure><img src="assets/slike/sr-servis.webp" srcset="assets/slike/sr-servis-s.webp 400w, assets/slike/sr-servis.webp 780w" sizes="236px" alt="Servisna knjižica sa kilometražom za filter, ulje i kaiš" width="780" height="1688" loading="lazy"><figcaption>Servisna knjižica</figcaption></figure><figure><img src="assets/slike/sr-meni.webp" srcset="assets/slike/sr-meni-s.webp 400w, assets/slike/sr-meni.webp 780w" sizes="236px" alt="Meni sa opcijama: nazad na start, meri daljinu, offline mapa, servis" width="780" height="1688" loading="lazy"><figcaption>Nazad na start i offline mapa</figcaption></figure></div>
+</section>
+
+<section id="zajednica" data-zajednica data-url="https://wsqmrljxrkhwsvngzzvx.supabase.co" data-key="sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK" hidden>
+  <div class="wrap news-teaser">
+    <div>
+      <div class="label">Javnih tura: <span data-broj></span></div>
+      <h2>Ture drugih vozača</h2>
+      <p class="lead">Pogledaj ih na mapi, sa slikama mesta i usponom, pa preuzmi GPX ili otvori turu u aplikaciji. Treba ti samo besplatan nalog.</p>
+    </div>
+    <a class="btn btn-ghost" href="rute/">Pogledaj ture <svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </div>
 </section>
 
 <section class="band">
@@ -198,6 +209,7 @@
 </footer>
 <script src="assets/vrteska.js?v=0753ca1f" defer></script>
 <script src="assets/scena.js?v=24d79e4b" defer></script>
+<script src="assets/zajednica.js?v=1fd2dcf9" defer></script>
 <script src="assets/efekti.js?v=312b3616" defer></script>
 <script src="assets/prijava.js?v=81c48dde" defer></script>
 </body>
