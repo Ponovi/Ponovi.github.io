@@ -1,10 +1,11 @@
 // Strana „Rute zajednice”: sve javne ture na jednoj mapi i kao kartice sa slikom. Samo za prijavljene.
 import { t } from '../app/i18n.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
-import { currentUser, publicRoutes } from './api.js';
-import { ago, avatar, DIFF, el, failBox, loginForm, num } from './ui.js';
-import { drawLine, makeMap, RELIEF_URL } from './mapa.js';
+import { currentUser, officialPins, publicRoutes } from './api.js';
+import { ago, avatar, DIFF, el, failBox, loginForm, nameOf, num, PINS } from './ui.js';
+import { dot, drawLine, makeMap, RELIEF_URL } from './mapa.js';
 import { routePicture } from './reljef.js';
+import { photoPopup } from './slike.js';
 
 const box = document.getElementById('rute'), { up } = box.dataset;
 let filter = 'all';
@@ -36,6 +37,10 @@ function show(routes) {
   box.replaceChildren(mapBox, el('div', { class: 'n-row n-filter', role: 'group', 'aria-label': t('težina') }, ...btns), list,
     el('p', { class: 'n-note' }, t('Privatne ture se ovde ne vide. Sa početka i kraja svake javne ture skinuto je po 200 m.'), ' ', t('Reljef'), ': ', el('a', { href: RELIEF_URL }, 'Mapzen, SRTM, EU-DEM'), '.'));
   const map = makeMap(mapBox);
+  officialPins().then((pins) => { for (const p of pins) {
+    const m = dot(map, [p.lat, p.lon], (PINS[p.type] || PINS.vidikovac)[1], `★ ${nameOf(p)}`, p.photo ? 11 : 9);
+    photoPopup(m.setStyle({ color: '#f5a524' }), null, p, nameOf(p), t('★ Zvanična tačka'));
+  } }).catch(() => {}); // bez tačaka mapa i dalje radi
   let lines = [];
   const focus = (id) => lines.forEach((l) => l.fade(id !== null && l.id !== id));
   function draw() {

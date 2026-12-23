@@ -92,8 +92,10 @@ export const myRoute = async (id) => (await rest(`routes?${mine()}&id=eq.${q(id)
 export const publicRoute = async (id) => (await rest(`public_routes?id=eq.${q(id)}&select=public_payload`))[0]?.public_payload || null;
 // shortcut: cele putanje 60 ruta (preporučene, pa najnovije); kad ih bude više desetina, spisak treba da nosi skraćene putanje.
 export const publicRoutes = () => rest('public_routes?select=id,public_payload&order=public_payload->recommended.desc.nullslast,created_at.desc&limit=60');
-// Slika uz tačku (JPEG data URL). Baza proverava da li je tačka deo javne rute.
-export const pinPhoto = (route, pin) => rest('rpc/pin_photo', { method: 'POST', body: { p_route: route, p_pin: pin } });
+// Album uz tačku (JPEG data URL, najviše 3). Baza proverava da li je tačka deo javne rute.
+export const pinAlbum = (route, pin) => rest('rpc/pin_album', { method: 'POST', body: { p_route: route, p_pin: pin } });
+export const officialAlbum = (pin) => rest('rpc/global_pin_album', { method: 'POST', body: { p_pin: pin } });
+export const officialPins = () => rest('global_pins?select=id,type,kind,note,lat,lon,photo&limit=2000');
 export const insertRoute = (row) => rest('routes', { method: 'POST', body: { ...row, user_id: currentUser().id }, headers: { Prefer: 'return=minimal' } });
 export const updateRoute = async (id, row) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=visibility`, { method: 'PATCH', body: row, headers: { Prefer: 'return=representation' } }))[0];
 export const deleteRoute = (id) => rest(`routes?${mine()}&id=eq.${q(id)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });

@@ -13,13 +13,15 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/sajt.css?v=5259c637">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
-<link rel="stylesheet" href="../assets/nalog/nalog.css?v=2b980a52">
+<link rel="stylesheet" href="../assets/nalog/nalog.css?v=38b214ff">
 <script defer src="../assets/leaflet/leaflet.js"></script>
-<script>if(!/^(sr|hr|bs|me|cnr|sh)/i.test(navigator.language))document.documentElement.lang='en'</script>
+<script>// jezik poslednje otvorene strane sajta; ko prvi put dođe preko linka dobija jezik pregledača
+var j;try{j=localStorage.getItem('atv_jezik')}catch(e){}if(j?j==='en':!/^(sr|hr|bs|me|cnr|sh)/i.test(navigator.language))document.documentElement.lang='en';
+function jezik(l){try{localStorage.setItem('atv_jezik',l)}catch(e){}location.reload()}</script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
-<nav class="nav"><a class="acct samo-sr" href="../nalog/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Moj nalog</a><a class="acct samo-en" href="../en/account/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My account</a></nav></div></header>
+<nav class="nav"><a class="acct samo-sr" href="../nalog/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Moj nalog</a><a class="acct samo-en" href="../en/account/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My account</a><button type="button" class="lang samo-sr" lang="en" aria-label="English" onclick="jezik('en')">EN</button><button type="button" class="lang samo-en" lang="sr" aria-label="Srpski" onclick="jezik('sr')">SR</button></nav></div></header>
 <main class="n-page">
 <div id="uvod">
 <h1><span class="samo-sr">Ruta za tebe</span><span class="samo-en">A route for you</span></h1>
@@ -36,6 +38,6 @@ if (/Android/i.test(navigator.userAgent)) document.getElementById('otvori').href
   'intent://' + location.host + location.pathname + location.search.replace(/[^\w?=&-]/g, '') +
   '#Intent;scheme=https;package=com.atv.offroad;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/preuzmi/') + ';end';
 </script>
-<script type="module" src="../assets/nalog/ruta.js?v=09166145"></script>
+<script type="module" src="../assets/nalog/ruta.js?v=53f9d364"></script>
 </body>
 </html>

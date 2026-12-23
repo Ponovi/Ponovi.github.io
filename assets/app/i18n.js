@@ -58,7 +58,7 @@ const EN = {
   'Mapa za crtanje rute': 'Map for drawing a route',
   'Prijavi se da vidiš rute': 'Sign in to see the routes', 'Još nema objavljenih ruta.': 'No published routes yet.', 'Mapa javnih ruta': 'Map of public routes',
   'Sve': 'All', 'Rute zajednice': 'Community routes', 'Nema tura ove težine.': 'No routes of this difficulty.', 'Reljef': 'Relief',
-  'Preporučena': 'Recommended', 'Slike mesta': 'Photos of places', 'slika mesta: {n}': 'photos: {n}', 'Slika: {name}': 'Photo: {name}', 'Slika nije dostupna.': 'The photo is not available.', 'Zatvori': 'Close',
+  'Preporučena': 'Recommended', 'Slike mesta': 'Photos of places', 'slika mesta: {n}': 'photos: {n}', 'Slika: {name}': 'Photo: {name}', 'Prethodna slika': 'Previous photo', 'Sledeća slika': 'Next photo', '★ Zvanična tačka': '★ Official pin', 'Slika nije dostupna.': 'The photo is not available.', 'Zatvori': 'Close',
   'Privatne ture se ovde ne vide. Sa početka i kraja svake javne ture skinuto je po 200 m.': 'Private rides are never shown here. 200 m is cut from the start and the end of every public route.',
 };
 export const LANG = globalThis.document?.documentElement.lang === 'en' ? 'en' : 'sr';
