@@ -42,7 +42,7 @@ export function confirmBox({ title, body, ok, danger }) {
 }
 
 // Prijava, registracija i nova šifra. Registracija i nova šifra idu preko koda iz mejla, kao u aplikaciji.
-const STRONG = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/s; // isto pravilo ima server
+const STRONG = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/s; // isto pravilo ima server
 export function loginForm(title, lead, done) {
   const box = el('div', { class: 'n-login' });
   let email = '', pass = ''; // prelaze iz koraka u korak, samo u memoriji
@@ -50,7 +50,7 @@ export function loginForm(title, lead, done) {
   const field = (label, props, hint) => el('label', {}, t(label), el('input', { required: true, ...props }), hint && el('span', { class: 'n-note' }, t(hint)));
   const mail = (props) => field('Mejl', { name: 'email', type: 'email', autocomplete: 'username', value: email, ...props });
   function password(label, fresh) {
-    const f = field(label, { name: 'pass', type: 'password', autocomplete: fresh ? 'new-password' : 'current-password', maxlength: fresh && 72 }, fresh && 'Najmanje 8 znakova, sa malim i velikim slovom i brojem.');
+    const f = field(label, { name: 'pass', type: 'password', autocomplete: fresh ? 'new-password' : 'current-password', maxlength: fresh && 72 }, fresh && 'Najmanje 8 znakova, sa slovima i brojevima.');
     const input = f.querySelector('input');
     const eye = el('button', { type: 'button', class: 'n-link', 'aria-pressed': 'false', onclick: () => {
       const on = input.type === 'password'; input.type = on ? 'text' : 'password'; eye.textContent = t(on ? 'Sakrij' : 'Prikaži'); eye.setAttribute('aria-pressed', String(on)); } }, t('Prikaži'));
@@ -77,7 +77,7 @@ export function loginForm(title, lead, done) {
   }
   const tabs = (on) => el('div', { class: 'n-tabs' }, ...[['Prijava', login], ['Registracija', register]].map(([name, go]) =>
     el('button', { type: 'button', 'aria-pressed': String(on === name), onclick: () => { email = box.querySelector('[name=email]').value.trim(); go(); } }, t(name))));
-  const strong = (p) => { if (!STRONG.test(p)) throw new Error(t('Šifra mora imati najmanje 8 znakova, malo i veliko slovo i broj.')); };
+  const strong = (p) => { if (!STRONG.test(p)) throw new Error(t('Šifra mora imati najmanje 8 znakova, i slova i brojeve.')); };
 
   function login() {
     step({ head: title, tabs: tabs('Prijava'), text: lead, fields: [mail(), password('Šifra')], ok: 'Prijavi se', wait: 'Prijavljujem...',
