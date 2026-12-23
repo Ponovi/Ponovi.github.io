@@ -16,13 +16,16 @@ const Relief = L.GridLayer.extend({ createTile({ x, y, z }, done) {
 export function makeMap(box, opt = {}) {
   const map = L.map(box, { scrollWheelZoom: false, ...opt });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  const night = L.tileLayer(cyclo, { maxZoom: 17, className: 'n-dark', attribution: OSM + ' · CyclOSM' }).addTo(map);
+  const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/', end = '/MapServer/tile/{z}/{y}/{x}';
+  // Isti redosled i nazivi kao u aplikaciji; prva je uključena. Reljef postoji samo na sajtu, pa je poslednji.
   L.control.layers({
-    [t('Noćna')]: night,
-    [t('Staze')]: L.tileLayer(cyclo, { maxZoom: 17, attribution: OSM + ' · CyclOSM' }),
+    [t('Cyclo')]: L.tileLayer(cyclo, { maxZoom: 17, attribution: OSM + ' · CyclOSM' }).addTo(map),
+    [t('Noć')]: L.tileLayer(cyclo, { maxZoom: 17, className: 'n-dark', attribution: OSM + ' · CyclOSM' }),
     [t('Topo')]: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: OSM + ' · SRTM · © OpenTopoMap (CC-BY-SA)' }),
+    [t('Hibrid')]: L.layerGroup([
+      L.tileLayer(`${esri}World_Imagery${end}`, { maxZoom: 17, attribution: 'Esri, Maxar, Earthstar Geographics' }),
+      L.tileLayer(`${esri}Reference/World_Transportation${end}`, { maxZoom: 17 })]),
     [t('Reljef')]: new Relief({ maxZoom: 17, attribution: RELIEF }),
-    [t('Satelit')]: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17, attribution: 'Esri, Maxar, Earthstar Geographics' }),
   }).addTo(map);
   map.once('click focus', () => map.scrollWheelZoom.enable()); // točkić miša pomera stranu dok mapa nije izabrana
   return map;

@@ -34,7 +34,7 @@ const EN = {
   'Preuzmi GPX': 'Download GPX', 'Profil visine': 'Elevation', 'najniže {n} m': 'lowest {n} m', 'najviše {n} m': 'highest {n} m',
   'Visina od {a} do {b} metara': 'Elevation from {a} to {b} metres', 'Tačke na putu': 'Points on the way', 'Mapa rute {name}': 'Map of route {name}',
   'Ruta pokazuje kuda je neko prošao. Ne znači da je prolaz svuda dozvoljen.': 'A route shows where someone rode. It does not mean access is allowed everywhere.',
-  'Noćna': 'Night', 'Staze': 'Trails', 'Topo': 'Topo', 'Satelit': 'Satellite',
+  'Cyclo': 'Cyclo', 'Noć': 'Night', 'Topo': 'Topo', 'Hibrid': 'Hybrid',
   'Blato / Voda': 'Mud / Water', 'Kvar / Pomoć': 'Breakdown / Help', 'Vidikovac / Kamp': 'Viewpoint / Camp', 'Prepreka / Opasno': 'Obstacle / Danger',
   'Gorivo / Pumpa': 'Fuel', 'Prodavnica / Piće': 'Shop / Drinks', 'Vulkanizer / Servis': 'Tyres / Service', 'Izvor / Pijaća voda': 'Spring / Drinking water',
   'Rampa / Privatno': 'Gate / Private', 'Vitlo / Hard uspon': 'Winch / Hard climb', 'Hram / Crkva': 'Church', 'Parking / Istovar': 'Parking / Unloading',
@@ -58,6 +58,7 @@ const EN = {
   'Mapa za crtanje rute': 'Map for drawing a route',
   'Prijavi se da vidiš rute': 'Sign in to see the routes', 'Još nema objavljenih ruta.': 'No published routes yet.', 'Mapa javnih ruta': 'Map of public routes',
   'Sve': 'All', 'Rute zajednice': 'Community routes', 'Nema tura ove težine.': 'No routes of this difficulty.', 'Reljef': 'Relief',
+  'Preporučena': 'Recommended', 'Slike mesta': 'Photos of places', 'slika mesta: {n}': 'photos: {n}', 'Slika: {name}': 'Photo: {name}', 'Slika nije dostupna.': 'The photo is not available.', 'Zatvori': 'Close',
   'Privatne ture se ovde ne vide. Sa početka i kraja svake javne ture skinuto je po 200 m.': 'Private rides are never shown here. 200 m is cut from the start and the end of every public route.',
 };
 export const LANG = globalThis.document?.documentElement.lang === 'en' ? 'en' : 'sr';
