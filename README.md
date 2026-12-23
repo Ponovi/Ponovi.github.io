@@ -12,7 +12,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 | Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 | Uslovi korišćenja | `uslovi-koriscenja/`, `en/terms/` |
-| Moj nalog (rute, GPX, crtanje; noindex) | `nalog/`, `en/account/` |
+| Moj nalog (prijava, registracija, nova šifra, rute, GPX, crtanje; noindex) | `nalog/`, `en/account/` |
 | Rute zajednice: javne ture na mapi i kao slike, uz prijavu (noindex) | `rute/`, `en/routes/` |
 | Admin (skrivena, noindex) | `admin/` |
 
