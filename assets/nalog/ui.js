@@ -1,5 +1,6 @@
 // Zajednički delovi strana „Moj nalog” i ruta. Sav tekst sa servera ide kroz textContent, nikad kroz innerHTML.
 import { t, LANG, LOCALE } from '../app/i18n.js';
+import { PIN_TYPES, pinIcon } from '../app/pinovi.js';
 import { avatarUri, resolveAvatarId } from '../app/utils/avatars.js';
 import { buildGpx, slugify } from '../app/services/gpx.js';
 import { resendCode, sendResetCode, setPassword, signIn, signUp, verifyCode } from './api.js';
@@ -16,13 +17,14 @@ export function el(tag, props = {}, ...kids) {
   return e;
 }
 export const num = (n, d = 1) => Number(n || 0).toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
-// Boje i nazivi kao PIN_TYPES u atv-mapa/src/constants.js.
-export const PINS = {
-  blato: ['Blato / Voda', '#a16207'], kvar: ['Kvar / Pomoć', '#d9402c'], vidikovac: ['Vidikovac / Kamp', '#16a34a'], opasnost: ['Prepreka / Opasno', '#ea580c'],
-  gorivo: ['Gorivo / Pumpa', '#ca8a04'], prodavnica: ['Prodavnica / Piće', '#db2777'], servis: ['Vulkanizer / Servis', '#4f46e5'], izvor: ['Izvor / Pijaća voda', '#0284c7'],
-  rampa: ['Rampa / Privatno', '#9333ea'], vitlo: ['Vitlo / Hard uspon', '#e11d48'], hram: ['Hram / Crkva', '#0d9488'], parking: ['Parking / Istovar', '#64748b'],
-};
-export const nameOf = (p) => p.note || p.kind || t((PINS[p.type] || PINS.vidikovac)[0]);
+export const nameOf = (p) => p.note || p.kind || (PIN_TYPES[p.type] || PIN_TYPES.vidikovac).label;
+// Ikonica tačke za spisak, ista kao na mapi. Crtež je iz našeg koda, ne iz podataka vozača.
+export function pinMark(p) {
+  const { svg, color } = pinIcon(p.type, p.note, p.kind), i = el('i', { 'aria-hidden': 'true' });
+  i.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`;
+  i.style.borderColor = color;
+  return i;
+}
 export const DIFF = { easy: ['Lagano', '#5bc08a'], medium: ['Srednje', '#f5a524'], hard: ['Teško', '#ff6b5e'] };
 export function ago(at) {
   const day = (d) => new Date(d).setHours(0, 0, 0, 0), n = Math.round((day(Date.now()) - day(at)) / 864e5);

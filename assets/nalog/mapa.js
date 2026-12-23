@@ -1,5 +1,7 @@
 // Leaflet mapa sa istim slojevima kao u aplikaciji (MAP_LAYERS u atv-mapa/src/constants.js).
 import { t } from '../app/i18n.js';
+import { createDirectionArrowIcon, createPinBadgeIcon, GREEN_START_ICON, RED_END_ICON } from '../app/ikonice.js';
+import { directionArrows } from '../app/utils/geo.js';
 import { paintRelief } from './reljef.js';
 const L = globalThis.L;
 const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
@@ -36,6 +38,19 @@ export function drawLine(map, track, color = '#f5a524', onClick, label) {
   if (onClick) for (const l of [base, line]) l.on('click', onClick).bindTooltip(Object.assign(document.createElement('span'), { textContent: label }), { sticky: true });
   return { set: (p) => { base.setLatLngs(p); line.setLatLngs(p); }, bounds: () => line.getBounds(), remove: () => { base.remove(); line.remove(); },
     fade: (on) => { base.setStyle({ opacity: on ? 0.2 : 0.75 }); line.setStyle({ opacity: on ? 0.3 : 1 }); } };
+}
+// Tačka sa istom ikonicom kao u aplikaciji; official = zvanična (zvezdica).
+export function place(map, pos, p, name, official = false) {
+  const m = L.marker(pos, { icon: createPinBadgeIcon(p.type, official, p.note, p.kind, p.photo) }).addTo(map);
+  const s = document.createElement('span'); s.textContent = name;
+  m.bindTooltip(s); m.getElement().setAttribute('aria-label', name);
+  return m;
+}
+// Početak, kraj i strelice smera kao u aplikaciji.
+export function ends(map, track, color = '#f5a524') {
+  const add = (pos, icon, z) => L.marker(pos, { icon, interactive: false, keyboard: false, zIndexOffset: z }).addTo(map);
+  for (const a of directionArrows(track)) add(a.pos, createDirectionArrowIcon(a.angle, color), -500);
+  add(track[0], GREEN_START_ICON, 850); add(track.at(-1), RED_END_ICON, 850);
 }
 export function dot(map, pos, color, text, radius = 7) {
   const m = L.circleMarker(pos, { radius, color: '#09090b', weight: 2.5, fillColor: color, fillOpacity: 1, interactive: !!text }).addTo(map);

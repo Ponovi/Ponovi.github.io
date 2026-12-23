@@ -3,8 +3,8 @@ import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
-import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, nameOf, num, PINS } from './ui.js';
-import { dot, drawLine, makeMap } from './mapa.js';
+import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, nameOf, num, pinMark } from './ui.js';
+import { drawLine, ends, makeMap, place } from './mapa.js';
 import { photoPopup, placePhoto } from './slike.js';
 
 const box = document.getElementById('ruta'), intro = document.getElementById('uvod');
@@ -36,8 +36,7 @@ function points(id, track, pins) {
   return el('div', {}, photos.length > 0 && el('section', {}, el('h2', {}, t('Slike mesta')), el('ul', { class: 'n-photos' }, ...photos.map(({ p, km }) =>
     el('li', {}, placePhoto(id, p, nameOf(p)), el('strong', {}, nameOf(p)), el('span', { class: 'n-mute' }, `km ${num(km)}`))))),
   el('section', {}, el('h2', {}, t('Tačke na putu')), el('ul', { class: 'n-pins' }, ...list.map(({ p, km }) => {
-    const [, color] = PINS[p.type] || PINS.vidikovac, d = el('i'); d.style.background = color;
-    return el('li', {}, d, el('span', {}, nameOf(p)), el('span', { class: 'n-mute' }, `km ${num(km)}`));
+    return el('li', {}, pinMark(p), el('span', {}, nameOf(p)), el('span', { class: 'n-mute' }, `km ${num(km)}`));
   }))));
 }
 
@@ -60,10 +59,10 @@ function show(raw, { check, recommended } = {}) {
   intro.hidden = true;
   const map = makeMap(mapBox), line = drawLine(map, r.track);
   map.fitBounds(line.bounds(), { padding: [30, 30], maxZoom: 16 });
-  dot(map, r.track[0], '#5bc08a'); dot(map, r.track.at(-1), '#f4f4f5');
+  ends(map, r.track);
   for (const p of r.pins) {
-    const m = dot(map, p.coords, (PINS[p.type] || PINS.vidikovac)[1], nameOf(p), p.photo ? 11 : 8);
-    if (p.photo) photoPopup(m.setStyle({ color: '#fff' }), id, p, nameOf(p));
+    const m = place(map, p.coords, p, nameOf(p));
+    if (p.photo) photoPopup(m, id, p, nameOf(p));
   }
 }
 function gone() {
