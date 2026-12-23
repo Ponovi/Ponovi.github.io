@@ -77,7 +77,7 @@ async function load() {
   box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
   try {
     // Svoju rutu vlasnik vidi celu, i kad je privatna; tuđu samo iz Zajednice (skraćen javni zapis).
-    const own = await myRoute(id), pub = own?.visibility === 'private' ? null : await publicRoute(id);
+    const [own, open] = await Promise.all([myRoute(id), publicRoute(id)]), pub = own?.visibility === 'private' ? null : open;
     const raw = own?.payload ? { ...own.payload, author: pub?.author || own.payload.author, authorAvatar: pub?.authorAvatar || own.payload.authorAvatar } : pub;
     if (raw) show(raw, pub || {}); else gone();
   } catch (e) { if (e.expired) login(); else box.replaceChildren(failBox(e, load)); }

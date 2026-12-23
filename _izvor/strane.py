@@ -1,6 +1,6 @@
 # Strane „Preuzmi”, „Staze za kvad” i kratke strane za linkove rute i sobe (sr i en). Pokreće ga gen.py.
 # Strane za link (r/, soba/) otvara telefon bez aplikacije; sa aplikacijom link ide pravo u nju (App Links).
-import os
+import os, re
 
 APK = "atv-offroad.apk"
 
@@ -128,6 +128,16 @@ if (/Android/i.test(navigator.userAgent)) document.getElementById('otvori').href
 TOAST = '<div id="javi" class="n-toast" role="status"></div>'
 
 
+def preload(root, name, up):
+    """Svi moduli strane odmah: inače pregledač tek iz jednog fajla saznaje za sledeći, pa čeka u četiri kruga."""
+    seen = []
+    def walk(f):
+        for d in re.findall(r"^import [^;]*?from '(\.[^']+)'", open(os.path.join(root, f), encoding="utf-8").read(), re.M):
+            d = os.path.normpath(os.path.join(os.path.dirname(f), d))
+            if d not in seen: seen.append(d); walk(d)
+    walk(f"assets/nalog/{name}.js")
+    return '<link rel="preconnect" href="https://wsqmrljxrkhwsvngzzvx.supabase.co" crossorigin>\n' + "\n".join(f'<link rel="modulepreload" href="{up}{d}">' for d in seen)
+
 def _save(root, path, html):
     d = os.path.join(root, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
@@ -194,6 +204,7 @@ def account(L, t, g):
     _save(g["ROOT"], path, g["head"](t, path, p["title"], p["desc"], up, '<meta name="robots" content="noindex">\n' + _assets(up, g), alts) + "\n" + g["header"](t, up, home, other, []) + f'''
 <main id="glavno" class="n-page"><div id="nalog" data-up="{up}" data-rules="{up}{p["rules"]}"></div>{NOJS}</main>
 {TOAST}
+{preload(g["ROOT"], "nalog", up)}
 <script type="module" src="{up}assets/nalog/nalog.js?v={g["V"]("nalog/nalog.js")}"></script>
 {g["footer"](t, foot, other, home)}
 </body>
@@ -209,6 +220,7 @@ def community(L, t, g):
 <main id="glavno" class="n-page"><div id="rute-uvod"><h1>{p["h1"]}</h1><p class="n-lead">{p["lead"]}</p></div>
 <div id="rute" data-up="{up}"></div>{NOJS}</main>
 {TOAST}
+{preload(g["ROOT"], "rute", up)}
 <script type="module" src="{up}assets/nalog/rute.js?v={g["V"]("nalog/rute.js")}"></script>
 {g["footer"](t, foot, other, home)}
 </body>
@@ -250,6 +262,7 @@ function jezik(l){{try{{localStorage.setItem('atv_jezik',l)}}catch(e){{}}locatio
 </main>
 {TOAST}
 {INTENT}
+{preload(g["ROOT"], "ruta", "../")}
 <script type="module" src="../assets/nalog/ruta.js?v={g["V"]("nalog/ruta.js")}"></script>
 </body>
 </html>
