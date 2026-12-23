@@ -113,7 +113,7 @@ OPEN = {"soba/": ("Grupna vožnja", "Group ride", "Drugar te zove u sobu za grup
 
 # Moj nalog i ruta (/r/?id=<ruta>): sadržaj crta assets/nalog/*.js posle prijave; bez nje se o ruti ne vidi ništa.
 ACC = {"sr": dict(title="Moj nalog – ATV Offroad", desc="Tvoje rute iz aplikacije ATV Offroad: pregled na mapi, GPX, crtanje i objava.", rules="politika-privatnosti/#pravila"),
-       "en": dict(title="My account – ATV Offroad", desc="Your ATV Offroad routes: view on the map, GPX, drawing and publishing.", rules="politika-privatnosti/en/#pravila")}
+       "en": dict(title="My account – ATV Offroad", desc="Your ATV Offroad routes: view on the map, GPX, drawing and publishing.", rules="politika-privatnosti/en/#rules")}
 LIST = {"sr": dict(path="rute/", title="Rute zajednice – ATV Offroad", desc="Javne ture koje su vozači snimili i objavili u aplikaciji ATV Offroad.",
           h1="Rute zajednice", lead="Ture koje su vozači snimili i objavili. Pogledaj ih ovde, a vozi ih iz aplikacije."),
         "en": dict(path="en/routes/", title="Community routes – ATV Offroad", desc="Public rides that riders recorded and published in the ATV Offroad app.",

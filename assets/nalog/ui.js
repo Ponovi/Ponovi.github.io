@@ -107,7 +107,7 @@ export function loginForm(title, lead, done) {
   }
   function register() {
     const rules = el('label', { class: 'n-check' }, el('input', { type: 'checkbox', required: true }),
-      el('span', {}, t('Prihvatam') + ' ', el('a', { href: LANG === 'en' ? '/politika-privatnosti/en/#pravila' : '/politika-privatnosti/#pravila', target: '_blank', rel: 'noopener' }, t('pravila zajednice'))));
+      el('span', {}, t('Prihvatam') + ' ', el('a', { href: LANG === 'en' ? '/politika-privatnosti/en/#rules' : '/politika-privatnosti/#pravila', target: '_blank', rel: 'noopener' }, t('pravila zajednice'))));
     step({ head: t('Napravi nalog'), tabs: tabs('Registracija'), text: t('Besplatan je i isti nalog važi i u aplikaciji.'),
       fields: [field('Nadimak', { name: 'nick', maxlength: 30, autocomplete: 'nickname', pattern: '.*\\S.*' }, 'Vide ga ostali vozači.'), mail(), password('Šifra', true), rules],
       ok: 'Napravi nalog', wait: 'Pravim nalog...',
