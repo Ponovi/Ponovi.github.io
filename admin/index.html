@@ -8,7 +8,22 @@
 <meta name="theme-color" content="#09090b">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/sajt.css?v=654aec7b">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<script defer src="../assets/leaflet/leaflet.js"></script>
 <style>
+.dlg{width:min(860px,calc(100vw - 24px));border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:18px}
+.dlg::backdrop{background:rgba(0,0,0,.75)}
+.dlg h2{font-size:26px;margin:0 0 12px;overflow-wrap:anywhere}
+.dlg .map{height:min(62vh,520px);border-radius:14px;overflow:hidden;background:#17171b;isolation:isolate}
+.dlg .n-dark{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.75)}
+.dlg form input{width:100%;box-sizing:border-box;min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit}
+.dlg .acts{justify-content:flex-end;margin-top:14px}
+.dlg button{color:var(--ink);font:inherit}
+.dlg .pics{display:flex;gap:10px;overflow-x:auto;margin-top:12px}
+.dlg .pics figure{margin:0;flex:none;font-size:13px;color:var(--mute)}.dlg .pics img{display:block;height:130px;border-radius:10px;margin-bottom:4px}
+.dlg .leaflet-control-layers-list{padding:0}
+.pic{display:block;padding:0;border:0;background:none;cursor:pointer;margin-top:8px}
+.pic canvas{display:block;width:192px;height:120px;border-radius:10px;background:#1d1c18}
 .adm-top{position:sticky;top:0;z-index:5;background:rgba(9,9,11,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .adm-top .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
 .adm-top .pill{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:3px 10px}
@@ -256,7 +271,7 @@ const REASONS = { naziv: 'Naziv', opasna: 'Opasna', posed: 'Posed', spam: 'Spam'
 let token = sessionStorage.getItem('atv_admin_token');
 const LOG = { hide: 'Sklonio rutu', dismiss: 'Odbacio prijave', delete: 'Obrisao rutu', ban: 'Zabranio objavljivanje', unban: 'Ukinuo zabranu',
   mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', admin_add: 'Dodao admina', admin_del: 'Uklonio admina', announce: 'Obaveštenje', announce_clear: 'Povukao baner', route_pin_edit: 'Izmenio pin u ruti', route_pin_del: 'Obrisao pin u ruti', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku',
-  push: 'Poslao push', min_version: 'Najmanja verzija', profile_reset: 'Resetovao profil', tester_add: 'Dodao testera', tester_del: 'Uklonio testera' };
+  push: 'Poslao push', min_version: 'Najmanja verzija', profile_reset: 'Resetovao profil', tester_add: 'Dodao testera', tester_del: 'Uklonio testera', rename: 'Preimenovao rutu', recommend: 'Preporučio rutu', unrecommend: 'Skinuo preporuku' };
 const METRIC = { users: 'novih vozača', routes: 'novih ruta', testers: 'prijava testera', errors: 'grešaka' };
 let testers = [], filter = 'all', growth = [], metric = 'users';
 
@@ -303,12 +318,51 @@ function twice(b, ask, fn) {
   clearTimeout(b._armed); b._armed = null; b.textContent = b._label; b.classList.remove('warn'); fn();
 }
 function btn(text, cls, onClick) { const b = el('button', 'b sm ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', () => onClick(b)); return b; }
-async function act(b, ask, name, args, done) {
-  twice(b, ask, async () => {
-    b.disabled = true;
-    try { await rpc(name, args); await load(); if (done) msg('pMsgOk', done); }
-    catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; b.disabled = false; }
-  });
+async function run(b, name, args, done) {
+  b.disabled = true;
+  try { await rpc(name, args); await load(); if (done) msg('pMsgOk', done); }
+  catch (e) { $('pMsg').textContent = e.message; $('pMsg').hidden = false; b.disabled = false; }
+}
+function act(b, ask, name, args, done) { twice(b, ask, () => run(b, name, args, done)); }
+
+function dialog(title, ...kids) {
+  const d = el('dialog', 'dlg'), h = el('h2', null, title); d.append(h, ...kids); d.setAttribute('aria-label', title);
+  d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); return d;
+}
+function renameRoute(b, id, old) {
+  const f = el('form'), i = el('input'), a = el('div', 'acts'), ok = el('button', 'b p', 'Sačuvaj ime');
+  i.value = old || ''; i.maxLength = 120; i.required = true; i.setAttribute('aria-label', 'Novo ime rute');
+  a.append(btn('Odustani', '', () => d.close()), ok); f.append(i, el('div', 'sub', 'Ime se menja i u telefonu vlasnika, a vlasnik dobija obaveštenje.'), a);
+  const d = dialog('Preimenuj rutu', f); i.select();
+  f.addEventListener('submit', (e) => { e.preventDefault(); const n = i.value.trim(); if (!n) return; d.close();
+    if (n !== old) run(b, 'admin_rename_route', { p_id: id, p_name: n }, 'Ruta je preimenovana.'); });
+}
+// Mapa i slika koriste iste module kao javne strane; podaci iz rute prolaze istu proveru kao u aplikaciji.
+const nalog = (file) => import('../assets/' + file);
+async function cleanRoute(raw) { return raw && (await nalog('app/utils/sanitize.js')).sanitizeRoute(raw, { imported: false }); }
+const COLOR = { easy: '#5bc08a', medium: '#f5a524', hard: '#ff6b5e' };
+async function showRoute(id, name, raw) {
+  const box = el('div', 'map'), pics = el('div', 'pics'), a = el('div', 'acts');
+  const d = dialog(name || 'Bez naziva', box, pics, a); a.append(btn('Zatvori', '', () => d.close()));
+  try {
+    raw ||= (await api('/rest/v1/public_routes?select=public_payload&id=eq.' + encodeURIComponent(id), null))[0]?.public_payload;
+    const [r, m] = await Promise.all([cleanRoute(raw), nalog('nalog/mapa.js')]);
+    if (!r) throw new Error('Putanja nije dostupna.');
+    if (!d.open) return;
+    const map = m.makeMap(box), line = m.drawLine(map, r.track, COLOR[r.difficulty]);
+    map.fitBounds(line.bounds(), { padding: [30, 30], maxZoom: 16 });
+    m.dot(map, r.track[0], '#5bc08a'); m.dot(map, r.track.at(-1), '#f4f4f5');
+    for (const p of r.pins) m.dot(map, p.coords, '#60a5fa', p.note || p.kind || 'Tačka', 8);
+    for (const p of r.pins.filter((x) => x.photo)) rpc('pin_photo', { p_route: id, p_pin: p.id }).then((src) => {
+      if (!String(src).startsWith('data:image/jpeg;base64,')) return;
+      const f = el('figure'), img = el('img'); img.src = src; img.alt = ''; f.append(img, p.note || p.kind || 'Tačka'); pics.append(f); }, () => {});
+  } catch (e) { box.replaceChildren(el('p', 'none', e.message)); }
+}
+function routePic(id, name, raw) {
+  const b = el('button', 'pic'), c = el('canvas'); c.width = 384; c.height = 240; b.type = 'button'; b.append(c);
+  b.setAttribute('aria-label', 'Otvori mapu: ' + (name || 'ruta')); b.addEventListener('click', () => showRoute(id, name, raw));
+  Promise.all([cleanRoute(raw), nalog('nalog/reljef.js')]).then(([r, m]) => (r ? m.routePicture(c, r.track, COLOR[r.difficulty]) : b.remove())).catch(() => b.remove());
+  return b;
 }
 function link(href, text) { const a = el('a', null, text); a.href = href; return a; }
 const fmt = (d) => d ? new Date(d).toLocaleString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–';
@@ -360,11 +414,13 @@ function renderReports(list) {
   $('reports').replaceChildren(...list.map((r) => { const tr = el('tr');
     const name = cell(tr, r.name || 'Bez naziva'); if (r.autoHidden) name.append(' ', el('span', 'tag t-red', 'SKRIVENA'));
     if ((r.notes || []).length) name.appendChild(el('div', 'sub', r.notes.map((n) => '„' + n + '”').join('  ')));
+    if (r.route) name.append(routePic(String(r.routeId), r.name, r.route));
     cell(tr, (r.owner || 'Vozač') + (r.vehicle ? ' · ' + r.vehicle : ''));
     const rs = cell(tr, ''); Object.entries(r.reasons || {}).forEach(([k, n]) => rs.appendChild(el('span', 'tag t-new', (REASONS[k] || k) + ' ×' + n)));
     cell(tr, String(r.count ?? ''), 'nw');
     const d = cell(tr, ago(r.last), 'nw dim'); d.title = fmt(r.last);
     const a = el('div', 'acts'), id = String(r.routeId);
+    if (r.route) a.append(btn('Mapa', '', () => showRoute(id, r.name, r.route)));
     a.append(btn('Odbaci', '', (b) => act(b, 'Potvrdi', 'admin_dismiss_reports', { p_id: id }, 'Prijave odbačene.')),
       btn('Skloni', 'red', (b) => act(b, 'Potvrdi', 'admin_hide_route', { p_id: id }, 'Ruta sklonjena.')));
     if (r.ownerId) a.append(btn('Zabrani vozača', 'red', (b) => act(b, 'Potvrdi zabranu', 'admin_ban_user', { p_user: r.ownerId }, 'Vozaču je zabranjeno objavljivanje.')));
@@ -376,13 +432,16 @@ function renderPublic(list) {
   $('pCount').textContent = list.length; $('nP').textContent = list.length;
   if (!list.length) return emptyRow($('pubs'), 6, 'Još nema javnih ruta.');
   $('pubs').replaceChildren(...list.map((r) => { const tr = el('tr'), id = String(r.id);
-    cell(tr, r.name || 'Bez naziva'); cell(tr, r.author || 'Vozač');
+    const name = cell(tr, r.name || 'Bez naziva'); if (r.recommended) name.append(' ', el('span', 'tag t-new', 'PREPORUČENA'));
+    cell(tr, r.author || 'Vozač');
     cell(tr, r.km != null ? Number(r.km).toFixed(1).replace('.', ',') + ' km' : '–', 'nw dim');
     const c = cell(tr, r.check ? el('span', 'tag ' + (r.check.ok ? 't-ok' : 't-red'), r.check.ok ? 'PROHODNO' : 'NIJE PROHODNO') : '–', r.check ? '' : 'dim');
     if (r.check) c.appendChild(el('div', 'sub', ago(r.check.at)));
     const d = cell(tr, ago(r.created_at), 'nw dim'); d.title = fmt(r.created_at);
     const a = el('div', 'acts');
-    a.append(btn('Skloni', '', (b) => act(b, 'Potvrdi', 'admin_hide_route', { p_id: id }, 'Ruta sklonjena.')),
+    a.append(btn('Mapa', '', () => showRoute(id, r.name)), btn('Preimenuj', '', (b) => renameRoute(b, id, r.name)),
+      btn(r.recommended ? 'Skini preporuku' : 'Preporuči', '', (b) => run(b, 'admin_recommend_route', { p_id: id, p_on: !r.recommended }, r.recommended ? 'Preporuka je skinuta.' : 'Ruta je preporučena.')),
+      btn('Skloni', '', (b) => act(b, 'Potvrdi', 'admin_hide_route', { p_id: id }, 'Ruta sklonjena.')),
       btn('Obriši', 'red', (b) => act(b, 'Obriši zauvek', 'admin_delete_route', { p_id: id }, 'Ruta obrisana.')));
     cell(tr, a);
     return tr; }));
@@ -503,7 +562,7 @@ async function load() {
   try {
     const [dash, list, gr, eg, pubs, ban] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers'),
       rpc('admin_growth', { p_days: 30 }), rpc('admin_error_groups', { p_days: 14 }),
-      api('/rest/v1/public_routes?select=id,created_at,name:public_payload->>name,author:public_payload->>author,km:public_payload->distanceKm,check:public_payload->check&order=created_at.desc&limit=200', null),
+      api('/rest/v1/public_routes?select=id,created_at,name:public_payload->>name,author:public_payload->>author,km:public_payload->distanceKm,check:public_payload->check,recommended:public_payload->recommended&order=created_at.desc&limit=200', null),
       api('/rest/v1/announcements?select=text,expires_at&order=id.desc&limit=1', null)]);
     testers = list || []; growth = gr || [];
     const s = dash.stats || {}, a = dash.activity || {}, reports = dash.reports || [];

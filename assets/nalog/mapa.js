@@ -1,26 +1,41 @@
 // Leaflet mapa sa istim slojevima kao u aplikaciji (MAP_LAYERS u atv-mapa/src/constants.js).
 import { t } from '../app/i18n.js';
+import { paintRelief } from './reljef.js';
 const L = globalThis.L;
 const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const cyclo = 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png';
 
+export const RELIEF_URL = 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md';
+const RELIEF = `<a href="${RELIEF_URL}">Mapzen, SRTM, EU-DEM</a>`;
+const Relief = L.GridLayer.extend({ createTile({ x, y, z }, done) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  paintRelief(c, x / 2 ** z, y / 2 ** z, 1 / 2 ** z).then(() => done(null, c), (e) => done(e, c));
+  return c;
+} });
+
 export function makeMap(box, opt = {}) {
   const map = L.map(box, { scrollWheelZoom: false, ...opt });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  const night = L.tileLayer(cyclo, { maxZoom: 17, className: 'n-dark', attribution: OSM + ' · CyclOSM' }).addTo(map);
+  const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/', end = '/MapServer/tile/{z}/{y}/{x}';
+  // Isti redosled i nazivi kao u aplikaciji; prva je uključena. Reljef postoji samo na sajtu, pa je poslednji.
   L.control.layers({
-    [t('Noćna')]: night,
-    [t('Staze')]: L.tileLayer(cyclo, { maxZoom: 17, attribution: OSM + ' · CyclOSM' }),
+    [t('Cyclo')]: L.tileLayer(cyclo, { maxZoom: 17, attribution: OSM + ' · CyclOSM' }).addTo(map),
+    [t('Noć')]: L.tileLayer(cyclo, { maxZoom: 17, className: 'n-dark', attribution: OSM + ' · CyclOSM' }),
     [t('Topo')]: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: OSM + ' · SRTM · © OpenTopoMap (CC-BY-SA)' }),
-    [t('Satelit')]: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17, attribution: 'Esri, Maxar, Earthstar Geographics' }),
+    [t('Hibrid')]: L.layerGroup([
+      L.tileLayer(`${esri}World_Imagery${end}`, { maxZoom: 17, attribution: 'Esri, Maxar, Earthstar Geographics' }),
+      L.tileLayer(`${esri}Reference/World_Transportation${end}`, { maxZoom: 17 })]),
+    [t('Reljef')]: new Relief({ maxZoom: 17, attribution: RELIEF }),
   }).addTo(map);
   map.once('click focus', () => map.scrollWheelZoom.enable()); // točkić miša pomera stranu dok mapa nije izabrana
   return map;
 }
-export function drawLine(map, track) {
-  const base = L.polyline(track, { color: '#09090b', weight: 9, opacity: 0.75, interactive: false }).addTo(map);
-  const line = L.polyline(track, { color: '#f5a524', weight: 4.5, interactive: false }).addTo(map);
-  return { set: (p) => { base.setLatLngs(p); line.setLatLngs(p); }, bounds: () => line.getBounds() };
+export function drawLine(map, track, color = '#f5a524', onClick, label) {
+  const base = L.polyline(track, { color: '#09090b', weight: 9, opacity: 0.75, interactive: !!onClick }).addTo(map);
+  const line = L.polyline(track, { color, weight: 4.5, interactive: !!onClick }).addTo(map);
+  if (onClick) for (const l of [base, line]) l.on('click', onClick).bindTooltip(Object.assign(document.createElement('span'), { textContent: label }), { sticky: true });
+  return { set: (p) => { base.setLatLngs(p); line.setLatLngs(p); }, bounds: () => line.getBounds(), remove: () => { base.remove(); line.remove(); },
+    fade: (on) => { base.setStyle({ opacity: on ? 0.2 : 0.75 }); line.setStyle({ opacity: on ? 0.3 : 1 }); } };
 }
 export function dot(map, pos, color, text, radius = 7) {
   const m = L.circleMarker(pos, { radius, color: '#09090b', weight: 2.5, fillColor: color, fillOpacity: 1, interactive: !!text }).addTo(map);

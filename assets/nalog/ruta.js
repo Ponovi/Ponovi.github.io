@@ -1,10 +1,11 @@
 // Strana /r/?id=<ruta>: bez prijave nudi aplikaciju i prijavu, sa prijavom prikazuje rutu na mapi.
-import { t, LOCALE } from '../app/i18n.js';
+import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
-import { avatar, downloadGpx, el, failBox, loginForm, num } from './ui.js';
+import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, num } from './ui.js';
 import { dot, drawLine, makeMap } from './mapa.js';
+import { placePhoto } from './slike.js';
 
 // Boje i nazivi kao PIN_TYPES u atv-mapa/src/constants.js.
 const PINS = {
@@ -12,15 +13,10 @@ const PINS = {
   gorivo: ['Gorivo / Pumpa', '#ca8a04'], prodavnica: ['Prodavnica / Piće', '#db2777'], servis: ['Vulkanizer / Servis', '#4f46e5'], izvor: ['Izvor / Pijaća voda', '#0284c7'],
   rampa: ['Rampa / Privatno', '#9333ea'], vitlo: ['Vitlo / Hard uspon', '#e11d48'], hram: ['Hram / Crkva', '#0d9488'], parking: ['Parking / Istovar', '#64748b'],
 };
-const DIFF = { easy: ['Lagano', '#5bc08a'], medium: ['Srednje', '#f5a524'], hard: ['Teško', '#ff6b5e'] };
 const box = document.getElementById('ruta'), intro = document.getElementById('uvod');
 const id = new URLSearchParams(location.search).get('id') || '';
 
 const hours = (sec) => { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
-function ago(at) {
-  const day = (d) => new Date(d).setHours(0, 0, 0, 0), n = Math.round((day(Date.now()) - day(at)) / 864e5);
-  return n <= 0 ? t('danas') : n === 1 ? t('juče') : n < 30 ? t('pre {n} dana', { n }) : new Date(at).toLocaleDateString(LOCALE);
-}
 const stat = (value, label, color) => { const b = el('b', {}, value); if (color) b.style.color = color; return el('div', {}, b, el('span', {}, label)); };
 
 function elevation(track, ele) {
@@ -37,18 +33,23 @@ function elevation(track, ele) {
   return el('section', {}, el('h2', {}, t('Profil visine')), svg, el('div', { class: 'n-ends' }, el('span', {}, t('najniže {n} m', { n: lo })), el('span', {}, t('najviše {n} m', { n: hi }))));
 }
 
-function points(track, pins) {
+const nameOf = (p) => p.note || p.kind || t((PINS[p.type] || PINS.vidikovac)[0]);
+
+function points(id, track, pins) {
   if (!pins.length) return null;
   const at = [0]; for (let i = 1; i < track.length; i++) at.push(at[i - 1] + distanceM(track[i - 1], track[i]));
   const list = pins.map((p) => { const n = nearestOnTrack(p.coords, track), k = Math.max(0, n.index);
     return { p, km: (at[k] + (n.t || 0) * ((at[k + 1] ?? at[k]) - at[k])) / 1000 }; }).sort((a, b) => a.km - b.km);
-  return el('section', {}, el('h2', {}, t('Tačke na putu')), el('ul', { class: 'n-pins' }, ...list.map(({ p, km }) => {
-    const [label, color] = PINS[p.type] || PINS.vidikovac, d = el('i'); d.style.background = color;
-    return el('li', {}, d, el('span', {}, p.note || p.kind || t(label)), el('span', { class: 'n-mute' }, `km ${num(km)}`));
-  })));
+  const photos = list.filter(({ p }) => p.photo);
+  return el('div', {}, photos.length > 0 && el('section', {}, el('h2', {}, t('Slike mesta')), el('ul', { class: 'n-photos' }, ...photos.map(({ p, km }) =>
+    el('li', {}, placePhoto(id, p, nameOf(p)), el('strong', {}, nameOf(p)), el('span', { class: 'n-mute' }, `km ${num(km)}`))))),
+  el('section', {}, el('h2', {}, t('Tačke na putu')), el('ul', { class: 'n-pins' }, ...list.map(({ p, km }) => {
+    const [, color] = PINS[p.type] || PINS.vidikovac, d = el('i'); d.style.background = color;
+    return el('li', {}, d, el('span', {}, nameOf(p)), el('span', { class: 'n-mute' }, `km ${num(km)}`));
+  }))));
 }
 
-function show(raw, check) {
+function show(raw, { check, recommended } = {}) {
   const r = sanitizeRoute(raw, { imported: false });
   if (!r) return gone();
   document.title = `${r.name} – ATV Offroad`;
@@ -56,19 +57,22 @@ function show(raw, check) {
   const mapBox = el('div', { class: 'n-map', role: 'region', 'aria-label': t('Mapa rute {name}', { name: r.name }) });
   const open = document.getElementById('otvori');
   box.replaceChildren(el('div', { class: 'n-route' },
-    el('div', { class: 'n-side' }, el('h1', {}, r.name),
+    el('div', { class: 'n-side' }, recommended && el('p', { class: 'n-rec' }, t('Preporučena')), el('h1', {}, r.name),
       el('p', { class: 'n-who' }, avatar(r.authorAvatar, nick), [nick, r.vehicle].filter(Boolean).join(', ')),
       el('div', { class: 'n-stats' }, stat(`${num(r.distanceKm)} km`, t('dužina')), r.elevationGain > 0 && stat(`${num(r.elevationGain, 0)} m`, t('uspon')),
         sec > 60 && stat(hours(sec), t('vreme vožnje')), stat(t(diff), t('težina'), color)),
       check?.at && el('p', { class: check.ok ? 'n-ok' : 'n-bad' }, t(check.ok ? 'Prohodno. Ocenio vozač {ago}.' : 'Nije prohodno. Ocenio vozač {ago}.', { ago: ago(check.at) })),
       open, el('button', { type: 'button', class: 'n-btn', onclick: () => downloadGpx(r) }, t('Preuzmi GPX')),
       el('p', { class: 'n-note' }, t('Ruta pokazuje kuda je neko prošao. Ne znači da je prolaz svuda dozvoljen.'))),
-    el('div', { class: 'n-main' }, mapBox, elevation(r.track, r.ele), points(r.track, r.pins))));
+    el('div', { class: 'n-main' }, mapBox, elevation(r.track, r.ele), points(id, r.track, r.pins))));
   intro.hidden = true;
   const map = makeMap(mapBox), line = drawLine(map, r.track);
   map.fitBounds(line.bounds(), { padding: [30, 30], maxZoom: 16 });
   dot(map, r.track[0], '#5bc08a'); dot(map, r.track.at(-1), '#f4f4f5');
-  for (const p of r.pins) { const [label, c] = PINS[p.type] || PINS.vidikovac; dot(map, p.coords, c, p.note || p.kind || t(label), 8); }
+  for (const p of r.pins) {
+    const m = dot(map, p.coords, (PINS[p.type] || PINS.vidikovac)[1], nameOf(p), p.photo ? 11 : 8);
+    if (p.photo) m.setStyle({ color: '#fff' }).bindPopup(() => el('div', { class: 'n-pop' }, placePhoto(id, p, nameOf(p)), el('strong', {}, nameOf(p))), { minWidth: 240, maxWidth: 240 });
+  }
 }
 function gone() {
   box.replaceChildren(el('div', { class: 'n-empty' }, el('h2', {}, t('Ove rute više nema u Zajednici')), el('p', {}, t('Vlasnik ju je sklonio, ili link nije ceo.'))));
@@ -84,7 +88,7 @@ async function load() {
     // Svoju rutu vlasnik vidi celu, i kad je privatna; tuđu samo iz Zajednice (skraćen javni zapis).
     const own = await myRoute(id), pub = own?.visibility === 'private' ? null : await publicRoute(id);
     const raw = own?.payload ? { ...own.payload, author: pub?.author || own.payload.author, authorAvatar: pub?.authorAvatar || own.payload.authorAvatar } : pub;
-    if (raw) show(raw, pub?.check); else gone();
+    if (raw) show(raw, pub || {}); else gone();
   } catch (e) { if (e.expired) login(); else box.replaceChildren(failBox(e, load)); }
 }
 load();

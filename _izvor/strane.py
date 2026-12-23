@@ -114,6 +114,10 @@ OPEN = {"soba/": ("Grupna vožnja", "Group ride", "Drugar te zove u sobu za grup
 # Moj nalog i ruta (/r/?id=<ruta>): sadržaj crta assets/nalog/*.js posle prijave; bez nje se o ruti ne vidi ništa.
 ACC = {"sr": dict(title="Moj nalog – ATV Offroad", desc="Tvoje rute iz aplikacije ATV Offroad: pregled na mapi, GPX, crtanje i objava.", rules="politika-privatnosti/#pravila"),
        "en": dict(title="My account – ATV Offroad", desc="Your ATV Offroad routes: view on the map, GPX, drawing and publishing.", rules="politika-privatnosti/en/#pravila")}
+LIST = {"sr": dict(path="rute/", title="Rute zajednice – ATV Offroad", desc="Javne ture koje su vozači snimili i objavili u aplikaciji ATV Offroad.",
+          h1="Rute zajednice", lead="Ture koje su vozači snimili i objavili. Pogledaj ih ovde, a vozi ih iz aplikacije."),
+        "en": dict(path="en/routes/", title="Community routes – ATV Offroad", desc="Public rides that riders recorded and published in the ATV Offroad app.",
+          h1="Community routes", lead="Rides that riders recorded and published. Browse them here, ride them from the app.")}
 NOJS = '<noscript><p class="n-empty">Za ovu stranu uključi JavaScript. / This page needs JavaScript.</p></noscript>'
 INTENT = r'''<script>
 // Android otvara link pravo u aplikaciji; dugme to radi i kad je link otvoren u pregledaču.
@@ -191,6 +195,21 @@ def account(L, t, g):
 <main id="glavno" class="n-page"><div id="nalog" data-up="{up}" data-rules="{up}{p["rules"]}"></div>{NOJS}</main>
 {TOAST}
 <script type="module" src="{up}assets/nalog/nalog.js?v={g["V"]("nalog/nalog.js")}"></script>
+{g["footer"](t, foot, other, home)}
+</body>
+</html>
+''')
+
+
+def community(L, t, g):
+    p = LIST[L]; path = p["path"]; up = "../" * path.count("/"); t["_up"] = up
+    alts = (LIST["sr"]["path"], LIST["en"]["path"]); other = up + alts[1 if L == "sr" else 0]; home = up + t["base"]
+    foot = [(home + h if not h.startswith(("mailto:", "../")) else (up + h[3:] if h.startswith("../") else h), l) for h, l in t["foot"]]
+    _save(g["ROOT"], path, g["head"](t, path, p["title"], p["desc"], up, '<meta name="robots" content="noindex">\n' + _assets(up, g), alts) + "\n" + g["header"](t, up, home, other, []) + f'''
+<main id="glavno" class="n-page"><div id="rute-uvod"><h1>{p["h1"]}</h1><p class="n-lead">{p["lead"]}</p></div>
+<div id="rute" data-up="{up}"></div>{NOJS}</main>
+{TOAST}
+<script type="module" src="{up}assets/nalog/rute.js?v={g["V"]("nalog/rute.js")}"></script>
 {g["footer"](t, foot, other, home)}
 </body>
 </html>
