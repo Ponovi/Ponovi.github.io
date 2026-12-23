@@ -249,7 +249,7 @@ def header(t, up, home, other, nav):
 <a class="skip" href="#glavno">{t["skip"]}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo-mali.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
     <nav class="nav" aria-label="{t["nav_label"]}">{links}<a class="acct" href="{up}{ACCT[t["lang"]][0]}">{ic("user")}{ACCT[t["lang"]][1]}</a><a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></nav>
   </div>
 </header>'''
@@ -262,7 +262,7 @@ def footer(t, links, other, home):
         chips = f'<a class="chip" href="https://www.instagram.com/{INSTAGRAM}/" rel="me">{ic("insta")}@{INSTAGRAM}</a>' + chips
     return f'''<footer>
   <div class="wrap foot">
-    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo-mali.svg" alt="" width="34" height="34" loading="lazy">ATV <b>OFFROAD</b></a>
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34" loading="lazy">ATV <b>OFFROAD</b></a>
     <p class="foot-about">{t["foot_about"]}</p>
     <div class="chips">{chips}</div>
     <nav aria-label="{t["foot_label"]}">{a}<a href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a></nav>

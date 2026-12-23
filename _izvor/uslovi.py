@@ -67,7 +67,7 @@ def terms(L, ROOT, SITE, MAIL, css_v):
 <script>if([11,0,1].includes(new Date().getMonth()))document.documentElement.classList.add("zima")</script>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{s["home"]}"><img src="{up}assets/logo-mali.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+    <a class="brand" href="{s["home"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
     <nav class="nav" aria-label="{s["nav"]}"><a class="lang" href="{s["other"]}" hreflang="{s["ol"]}" lang="{s["ol"]}">{s["ol"].upper()}</a></nav>
   </div>
 </header>

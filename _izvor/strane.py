@@ -249,7 +249,7 @@ var j;try{{j=localStorage.getItem('atv_jezik')}}catch(e){{}}if(j?j==='en':!/^(sr
 function jezik(l){{try{{localStorage.setItem('atv_jezik',l)}}catch(e){{}}location.reload()}}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo-mali.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
 <nav class="nav"><a class="acct samo-sr" href="../nalog/">{g["ic"]("user")}Moj nalog</a><a class="acct samo-en" href="../en/account/">{g["ic"]("user")}My account</a><button type="button" class="lang samo-sr" lang="en" aria-label="English" onclick="jezik('en')">EN</button><button type="button" class="lang samo-en" lang="sr" aria-label="Srpski" onclick="jezik('sr')">SR</button></nav></div></header>
 <main class="n-page">
 <div id="uvod">
@@ -287,7 +287,7 @@ def open_pages(root, css):
 <link rel="stylesheet" href="../assets/sajt.css?v={css}">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo-mali.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a></div></header>
 <main class="doc nf">
 <div class="label">ATV Offroad</div>
 <h1>{hs}</h1>
