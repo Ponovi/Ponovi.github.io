@@ -10,7 +10,7 @@
 <meta property="og:description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
 <meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
 <meta name="theme-color" content="#09090b">
-<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
 <link rel="stylesheet" href="../assets/sajt.css?v=5259c637">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="../assets/nalog/nalog.css?v=f8cf6bab">
@@ -20,7 +20,7 @@ var j;try{j=localStorage.getItem('atv_jezik')}catch(e){}if(j?j==='en':!/^(sr|hr|
 function jezik(l){try{localStorage.setItem('atv_jezik',l)}catch(e){}location.reload()}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo-mali.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
 <nav class="nav"><a class="acct samo-sr" href="../nalog/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Moj nalog</a><a class="acct samo-en" href="../en/account/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My account</a><button type="button" class="lang samo-sr" lang="en" aria-label="English" onclick="jezik('en')">EN</button><button type="button" class="lang samo-en" lang="sr" aria-label="Srpski" onclick="jezik('sr')">SR</button></nav></div></header>
 <main class="n-page">
 <div id="uvod">

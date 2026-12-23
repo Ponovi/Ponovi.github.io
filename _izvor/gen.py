@@ -223,8 +223,8 @@ def head(t, path, title, desc, up, extra="", alts=None):
 <link rel="alternate" hreflang="en" href="{alt["en"]}">
 <link rel="alternate" hreflang="x-default" href="{alt["en"]}">
 <meta name="theme-color" content="#09090b">
-<link rel="icon" type="image/png" href="{up}assets/favicon.png">
-<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="{up}assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{up}assets/fonts/saira-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATV Offroad">
@@ -249,7 +249,7 @@ def header(t, up, home, other, nav):
 <a class="skip" href="#glavno">{t["skip"]}</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo-mali.svg" alt="" width="34" height="34"><span class="atv">ATV</span> <b>OFFROAD</b></a>
     <nav class="nav" aria-label="{t["nav_label"]}">{links}<a class="acct" href="{up}{ACCT[t["lang"]][0]}">{ic("user")}{ACCT[t["lang"]][1]}</a><a class="lang" href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["other_label"]}</a></nav>
   </div>
 </header>'''
@@ -262,7 +262,7 @@ def footer(t, links, other, home):
         chips = f'<a class="chip" href="https://www.instagram.com/{INSTAGRAM}/" rel="me">{ic("insta")}@{INSTAGRAM}</a>' + chips
     return f'''<footer>
   <div class="wrap foot">
-    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo.svg" alt="" width="34" height="34" loading="lazy">ATV <b>OFFROAD</b></a>
+    <a class="brand" href="{home}" aria-label="{t["home_label"]}"><img src="{up}assets/logo-mali.svg" alt="" width="34" height="34" loading="lazy">ATV <b>OFFROAD</b></a>
     <p class="foot-about">{t["foot_about"]}</p>
     <div class="chips">{chips}</div>
     <nav aria-label="{t["foot_label"]}">{a}<a href="{other}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}">{t["foot_other"]}</a></nav>
