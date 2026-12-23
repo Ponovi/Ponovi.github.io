@@ -1,9 +1,9 @@
 // Strana /r/?id=<ruta>: bez prijave nudi aplikaciju i prijavu, sa prijavom prikazuje rutu na mapi.
-import { t, LOCALE } from '../app/i18n.js';
+import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
-import { avatar, downloadGpx, el, failBox, loginForm, num } from './ui.js';
+import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, num } from './ui.js';
 import { dot, drawLine, makeMap } from './mapa.js';
 
 // Boje i nazivi kao PIN_TYPES u atv-mapa/src/constants.js.
@@ -12,15 +12,10 @@ const PINS = {
   gorivo: ['Gorivo / Pumpa', '#ca8a04'], prodavnica: ['Prodavnica / Piće', '#db2777'], servis: ['Vulkanizer / Servis', '#4f46e5'], izvor: ['Izvor / Pijaća voda', '#0284c7'],
   rampa: ['Rampa / Privatno', '#9333ea'], vitlo: ['Vitlo / Hard uspon', '#e11d48'], hram: ['Hram / Crkva', '#0d9488'], parking: ['Parking / Istovar', '#64748b'],
 };
-const DIFF = { easy: ['Lagano', '#5bc08a'], medium: ['Srednje', '#f5a524'], hard: ['Teško', '#ff6b5e'] };
 const box = document.getElementById('ruta'), intro = document.getElementById('uvod');
 const id = new URLSearchParams(location.search).get('id') || '';
 
 const hours = (sec) => { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
-function ago(at) {
-  const day = (d) => new Date(d).setHours(0, 0, 0, 0), n = Math.round((day(Date.now()) - day(at)) / 864e5);
-  return n <= 0 ? t('danas') : n === 1 ? t('juče') : n < 30 ? t('pre {n} dana', { n }) : new Date(at).toLocaleDateString(LOCALE);
-}
 const stat = (value, label, color) => { const b = el('b', {}, value); if (color) b.style.color = color; return el('div', {}, b, el('span', {}, label)); };
 
 function elevation(track, ele) {

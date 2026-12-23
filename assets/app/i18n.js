@@ -43,6 +43,9 @@ const EN = {
   'Klikni na mapu da dodaš tačke. Između njih ide prava linija, pa na krivinama dodaj više tačaka.': 'Click the map to add points. They are joined by straight lines, so add more points on bends.',
   'Vrati korak': 'Undo', 'Obriši sve': 'Clear all', 'Moja lokacija': 'My location', 'Lokacija nije dostupna.': 'Location is not available.', 'Naziv rute': 'Route name', 'Sačuvaj rutu': 'Save route', 'Upiši naziv rute.': 'Enter a route name.', 'Dodaj bar dve tačke.': 'Add at least two points.',
   'Mapa za crtanje rute': 'Map for drawing a route',
+  'Prijavi se da vidiš rute': 'Sign in to see the routes', 'Još nema objavljenih ruta.': 'No published routes yet.', 'Mapa javnih ruta': 'Map of public routes',
+  'Sve': 'All', 'Rute zajednice': 'Community routes', 'Nema tura ove težine.': 'No routes of this difficulty.', 'Reljef': 'Relief',
+  'Privatne ture se ovde ne vide. Sa početka i kraja svake javne ture skinuto je po 200 m.': 'Private rides are never shown here. 200 m is cut from the start and the end of every public route.',
 };
 export const LANG = globalThis.document?.documentElement.lang === 'en' ? 'en' : 'sr';
 export const LOCALE = LANG === 'en' ? 'en-GB' : 'sr-Latn-RS';

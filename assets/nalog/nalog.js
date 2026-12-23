@@ -1,5 +1,5 @@
 // Strana „Moj nalog”: moje rute iz oblaka, objava, GPX i crtanje rute.
-import { t, LOCALE } from '../app/i18n.js';
+import { t, LANG, LOCALE } from '../app/i18n.js';
 import { parseGpx, routeFromParsedGpx } from '../app/services/gpx.js';
 import { buildFullPayload, buildPublicPayload } from '../app/services/cloudPayload.js';
 import { distanceM, trackLengthM } from '../app/utils/geo.js';
@@ -67,7 +67,7 @@ function list(profile, routes) {
     el('div', { class: 'n-me' }, avatar(profile.avatar, nick), el('div', {}, el('h1', {}, nick),
       el('p', { class: 'n-mute' }, t('Voženih tura: {n}, ukupno {km} km', { n: own.length, km: num(own.reduce((a, r) => a + Number(r.distance_km || 0), 0), 0) }))),
     el('button', { type: 'button', class: 'n-btn', onclick: async () => { await signOut(); load(); } }, t('Odjavi se'))),
-    el('div', { class: 'n-head' }, el('h2', {}, t('Moje rute')), el('div', { class: 'n-row' }, file, gpx, el('button', { type: 'button', class: 'n-btn main', onclick: draw }, t('Nacrtaj rutu')))),
+    el('div', { class: 'n-head' }, el('h2', {}, t('Moje rute')), el('div', { class: 'n-row' }, el('a', { class: 'n-btn', href: `${up}${LANG === 'en' ? 'en/routes/' : 'rute/'}` }, t('Rute zajednice')), file, gpx, el('button', { type: 'button', class: 'n-btn main', onclick: draw }, t('Nacrtaj rutu')))),
     routes.length ? el('ul', { class: 'n-list' }, ...routes.map(row)) : el('p', { class: 'n-empty' }, t('Još nemaš ruta u oblaku. Snimi vožnju u aplikaciji, ubaci GPX ili nacrtaj rutu.')),
     el('p', { class: 'n-note' }, t('Ruta koju ovde nacrtaš ili ubaciš stiže u telefon kad sledeći put otvoriš aplikaciju.')));
 }

@@ -13,6 +13,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 | Uslovi korišćenja | `uslovi-koriscenja/`, `en/terms/` |
 | Moj nalog (rute, GPX, crtanje; noindex) | `nalog/`, `en/account/` |
+| Rute zajednice: javne ture na mapi i kao slike, uz prijavu (noindex) | `rute/`, `en/routes/` |
 | Admin (skrivena, noindex) | `admin/` |
 
 Čist HTML i CSS, bez builda. GitHub objavi svaku izmenu za minut.

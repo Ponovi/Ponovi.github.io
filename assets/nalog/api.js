@@ -72,6 +72,8 @@ export const myProfile = async () => (await rest(`profiles?id=eq.${q(currentUser
 export const myRoutes = () => rest(`routes?${mine()}&select=id,name,distance_km,visibility,created_at,createdAt:payload->>createdAt,imported:payload->imported&order=created_at.desc`);
 export const myRoute = async (id) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=payload,visibility`))[0] || null;
 export const publicRoute = async (id) => (await rest(`public_routes?id=eq.${q(id)}&select=public_payload`))[0]?.public_payload || null;
+// shortcut: cele putanje 60 najnovijih ruta; kad ih bude više desetina, spisak treba da nosi skraćene putanje.
+export const publicRoutes = () => rest('public_routes?select=id,public_payload&order=created_at.desc&limit=60');
 export const insertRoute = (row) => rest('routes', { method: 'POST', body: { ...row, user_id: currentUser().id }, headers: { Prefer: 'return=minimal' } });
 export const updateRoute = async (id, row) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=visibility`, { method: 'PATCH', body: row, headers: { Prefer: 'return=representation' } }))[0];
 export const deleteRoute = (id) => rest(`routes?${mine()}&id=eq.${q(id)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });

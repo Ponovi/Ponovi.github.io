@@ -16,6 +16,11 @@ export function el(tag, props = {}, ...kids) {
   return e;
 }
 export const num = (n, d = 1) => Number(n || 0).toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
+export const DIFF = { easy: ['Lagano', '#5bc08a'], medium: ['Srednje', '#f5a524'], hard: ['Teško', '#ff6b5e'] };
+export function ago(at) {
+  const day = (d) => new Date(d).setHours(0, 0, 0, 0), n = Math.round((day(Date.now()) - day(at)) / 864e5);
+  return n <= 0 ? t('danas') : n === 1 ? t('juče') : n < 30 ? t('pre {n} dana', { n }) : new Date(at).toLocaleDateString(LOCALE);
+}
 export const avatar = (id, nick) => el('img', { class: 'n-ava', src: avatarUri(resolveAvatarId(id, nick)), alt: '' });
 
 let toastTimer;
