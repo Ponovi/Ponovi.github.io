@@ -231,6 +231,7 @@
       <header><h2>Zabrane i moderatori</h2></header>
       <div class="cols">
         <div><h3>Zabranjeno objavljivanje</h3><div id="bans"></div></div>
+        <div><h3>Sklonjene rute</h3><div id="hidden"></div></div>
         <div><h3>Moderatori</h3><div id="mods"></div></div>
       </div>
       <header style="border-top:1px solid var(--line)"><h2>Dnevnik akcija<small id="lCount"></small></h2><span class="note">Poslednjih 30, iz aplikacije i sa ove strane.</span></header>
@@ -276,7 +277,7 @@ const URL_ = 'https://wsqmrljxrkhwsvngzzvx.supabase.co', KEY = 'sb_publishable_G
 const $ = (id) => document.getElementById(id);
 const REASONS = { naziv: 'Naziv', opasna: 'Opasna', posed: 'Posed', spam: 'Spam' };
 let token = sessionStorage.getItem('atv_admin_token');
-const LOG = { hide: 'Sklonio rutu', dismiss: 'Odbacio prijave', delete: 'Obrisao rutu', ban: 'Zabranio objavljivanje', unban: 'Ukinuo zabranu',
+const LOG = { hide: 'Sklonio rutu', dismiss: 'Odbacio prijave', delete: 'Obrisao rutu', ban: 'Zabranio objavljivanje', unban: 'Ukinuo zabranu', unhide: 'Dozvolio ponovnu objavu',
   mod_add: 'Dodao moderatora', mod_del: 'Uklonio moderatora', admin_add: 'Dodao admina', admin_del: 'Uklonio admina', announce: 'Obaveštenje', announce_clear: 'Povukao baner', route_pin_edit: 'Izmenio pin u ruti', route_pin_del: 'Obrisao pin u ruti', pin_add: 'Dodao tačku', pin_del: 'Obrisao tačku', pin_edit: 'Izmenio tačku',
   push: 'Poslao push', min_version: 'Najmanja verzija', profile_reset: 'Resetovao profil', tester_add: 'Dodao testera', tester_del: 'Uklonio testera', rename: 'Preimenovao rutu', recommend: 'Preporučio rutu', unrecommend: 'Skinuo preporuku', photo_del: 'Obrisao sliku' };
 const METRIC = { users: 'novih vozača', routes: 'novih ruta', testers: 'prijava testera', errors: 'grešaka' };
@@ -531,6 +532,9 @@ function renderPeople(dash) {
   const list = (box, items, none, row) => box.replaceChildren(...(items.length ? items.map(row) : [el('div', 'none', none)]));
   list($('bans'), bans, 'Niko nema zabranu.', (x) => { const d = el('div', 'li'), t = el('div', null, x.nickname);
     t.appendChild(el('div', 'dim', 'od ' + fmt(x.since))); d.append(t, btn('Ukini', '', (b) => act(b, 'Potvrdi', 'admin_unban_user', { p_user: x.userId }, 'Zabrana ukinuta.'))); return d; });
+  rpc('admin_hidden_routes').then((rows) => list($('hidden'), rows, 'Nema sklonjenih ruta.', (x) => { const d = el('div', 'li'), t = el('div', null, x.name);
+    t.appendChild(el('div', 'dim', x.owner + ', od ' + fmt(x.since))); d.append(t, btn('Dozvoli', '', (b) => act(b, 'Potvrdi', 'admin_unhide_route', { p_id: x.id }, 'Vlasnik može ponovo da objavi rutu.'))); return d; }),
+  (e) => $('hidden').replaceChildren(el('p', 'none', e.message)));
   list($('mods'), mods, 'Nema moderatora. Dodaj ih ispod, u odeljku Vozači.', (x) => { const d = el('div', 'li');
     d.append(el('div', null, x.nickname), btn('Ukloni', 'red', (b) => act(b, 'Potvrdi', 'admin_set_role', { p_user: x.userId, p_role: 'none' }, 'Moderator uklonjen.'))); return d; });
   $('lCount').textContent = log.length; $('nL').textContent = bans.length;

@@ -1,7 +1,7 @@
 // Šta se šalje na server. Bez Supabase importa, pa se može testirati.
 //
 // PRIVATNOST: isti zapis ne sme biti i "moj pun" i "javni". Vlasnik čuva PUN zapis (payload),
-// a zajednica dobija ZASEBAN skraćeni (public_payload): bez prvih/poslednjih 200 m (tu je tvoja
+// a zajednica dobija ZASEBAN skraćeni (public_payload): bez kruga od 200 m oko početka i kraja (tu je tvoja
 // kuća/garaža), bez vremenskih oznaka (otkrivaju kad si bio gde) i bez tačaka u toj zoni.
 import { trimPrivacyZone, trackLengthM, simplifyIdx, distanceM } from '../utils/geo.js';
 
@@ -33,7 +33,7 @@ export function buildPublicPayload(route) {
 
   const pins = (route.pins || []).filter(
     (p) => p?.coords && distanceM(p.coords, first) > PRIVACY_ZONE_M && distanceM(p.coords, last) > PRIVACY_ZONE_M
-  );
+  ).map((p) => ({ ...p, time: '' }));
 
   // Eksplicitna lista polja (whitelist): ništa "usputno" ne završi u javnom zapisu.
   return {
