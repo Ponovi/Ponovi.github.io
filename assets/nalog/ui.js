@@ -62,7 +62,7 @@ export function loginForm(title, lead, done) {
   let email = '', pass = ''; // prelaze iz koraka u korak, samo u memoriji
 
   const field = (label, props, hint) => el('label', {}, t(label), el('input', { required: true, ...props }), hint && el('span', { class: 'n-note' }, t(hint)));
-  const mail = (props) => field('Mejl', { name: 'email', type: 'email', autocomplete: 'username', value: email, ...props });
+  const mail = (props) => field('E-mail', { name: 'email', type: 'email', autocomplete: 'username', value: email, ...props });
   function password(label, fresh) {
     const f = field(label, { name: 'pass', type: 'password', autocomplete: fresh ? 'new-password' : 'current-password', maxlength: fresh && 72 }, fresh && 'Najmanje 8 znakova, sa slovima i brojevima.');
     const input = f.querySelector('input');
@@ -70,7 +70,7 @@ export function loginForm(title, lead, done) {
       const on = input.type === 'password'; input.type = on ? 'text' : 'password'; eye.textContent = t(on ? 'Sakrij' : 'Prikaži'); eye.setAttribute('aria-pressed', String(on)); } }, t('Prikaži'));
     return el('div', { class: 'n-pass' }, f, eye);
   }
-  const code = () => field('Kod iz mejla', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '\\s*(\\d\\s*){6}', maxlength: 12, class: 'n-code' });
+  const code = () => field('Kod iz e-maila', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '\\s*(\\d\\s*){6}', maxlength: 12, class: 'n-code' });
   const link = (text, onclick) => el('button', { type: 'button', class: 'n-link', onclick }, t(text));
 
   function step({ head, tabs, text, fields, ok, wait, run, links = [], info }) {
@@ -116,7 +116,7 @@ export function loginForm(title, lead, done) {
       run: async (v) => { strong(v.pass); email = v.email.trim(); pass = v.pass; await signUp(email, pass, v.nick.trim()); enterCode('email'); } });
   }
   function forgot() {
-    step({ head: t('Nova šifra'), text: t('Upiši mejl naloga. Poslaćemo ti kod za novu šifru.'), fields: [mail()], ok: 'Pošalji kod', wait: 'Šaljem...',
+    step({ head: t('Nova šifra'), text: t('Upiši e-mail naloga. Poslaćemo ti kod za novu šifru.'), fields: [mail()], ok: 'Pošalji kod', wait: 'Šaljem...',
       links: [link('Nazad na prijavu', login)], run: async (v) => { email = v.email.trim(); await sendResetCode(email); enterCode('recovery'); } });
   }
   // type 'email' potvrđuje nov nalog, 'recovery' menja zaboravljenu šifru.

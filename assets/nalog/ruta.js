@@ -69,7 +69,7 @@ function gone() {
   box.replaceChildren(el('div', { class: 'n-empty' }, el('h2', {}, t('Ove rute više nema u Zajednici')), el('p', {}, t('Vlasnik ju je sklonio, ili link nije ceo.'))));
 }
 function login() {
-  box.replaceChildren(loginForm(t('Prijavi se da vidiš rutu na mapi'), t('Rute vide samo prijavljeni vozači. Isti mejl i šifra kao u aplikaciji.'), load));
+  box.replaceChildren(loginForm(t('Prijavi se da vidiš rutu na mapi'), t('Rute vide samo prijavljeni vozači. Isti e-mail i šifra kao u aplikaciji.'), load));
 }
 async function load() {
   if (!/^[\w-]{1,64}$/.test(id)) return gone();

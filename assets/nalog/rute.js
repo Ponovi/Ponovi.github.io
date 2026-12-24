@@ -58,7 +58,7 @@ function clean({ id, public_payload: p }) {
   return r && { ...r, check: p.check, recommended: p.recommended === true };
 }
 function login() {
-  box.replaceChildren(loginForm(t('Prijavi se da vidiš rute'), t('Rute vide samo prijavljeni vozači. Isti mejl i šifra kao u aplikaciji.'), load));
+  box.replaceChildren(loginForm(t('Prijavi se da vidiš rute'), t('Rute vide samo prijavljeni vozači. Isti e-mail i šifra kao u aplikaciji.'), load));
 }
 async function load() {
   if (!currentUser()) return login();

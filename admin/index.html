@@ -147,7 +147,7 @@
     <div class="label">Samo za admina</div>
     <h1>Prijava</h1>
     <p class="s">Isti nalog kao u aplikaciji. Pristup imaju samo admin nalozi.</p>
-    <label for="em">Mejl</label>
+    <label for="em">E-mail</label>
     <input id="em" type="email" name="email" autocomplete="username" required>
     <label for="pw">Lozinka</label>
     <input id="pw" type="password" name="password" autocomplete="current-password" required>
@@ -192,7 +192,7 @@
     <section class="card" id="s-testeri">
       <header><h2>Prijave testera<small id="tCount"></small></h2><span class="note">Poziv vodi na stranu za preuzimanje aplikacije.</span><button type="button" class="b p" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CSV</button></header>
       <div class="tools">
-        <input class="srch" id="q" type="search" placeholder="Traži mejl, telefon, vozilo…" aria-label="Pretraga testera">
+        <input class="srch" id="q" type="search" placeholder="Traži e-mail, telefon, vozilo…" aria-label="Pretraga testera">
         <div class="seg" role="group" aria-label="Status">
           <button type="button" data-f="all" aria-pressed="true">Svi<i id="fAll">0</i></button>
           <button type="button" data-f="new" aria-pressed="false">Novi<i id="fNew">0</i></button>
@@ -200,11 +200,11 @@
         </div>
         <button type="button" class="b" id="copy">Kopiraj nove adrese</button>
         <button type="button" class="b" id="invited">Samo označi kao pozvane</button>
-        <button type="button" class="b" id="testMail" title="Pošalji poziv samo na svoj mejl, da vidiš kako izgleda">Probni mejl meni</button>
+        <button type="button" class="b" id="testMail" title="Pošalji poziv samo na svoj e-mail, da vidiš kako izgleda">Probni e-mail meni</button>
         <button type="button" class="b warn" id="sendInv">Pošalji poziv novima</button>
       </div>
       <p class="msg" id="tMsg" role="status" style="margin:0;padding:0 20px"></p>
-      <div class="tw"><table><thead><tr><th>Mejl</th><th>Telefon</th><th>Vozilo</th><th>Jezik</th><th>Prijavljen</th><th>Status</th></tr></thead><tbody id="testers"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>E-mail</th><th>Telefon</th><th>Vozilo</th><th>Jezik</th><th>Prijavljen</th><th>Status</th></tr></thead><tbody id="testers"></tbody></table></div>
     </section>
 
     <section class="card" id="s-rute">
@@ -649,7 +649,7 @@ $('copy').addEventListener('click', async () => {
 });
 $('invited').addEventListener('click', (ev) => {
   const ids = testers.filter((x) => x.status === 'new').map((x) => x.id);
-  if (ids.length) twice(ev.currentTarget, 'Potvrdi: ' + ids.length + ' bez mejla', async () => {
+  if (ids.length) twice(ev.currentTarget, 'Potvrdi: ' + ids.length + ' bez e-maila', async () => {
     try { await rpc('admin_testers_invited', { p_ids: ids }); await load(); msg('tMsg', 'Označeno ' + ids.length + ' kao pozvani.'); }
     catch (e) { msg('tMsg', e.message, true); }
   });
@@ -663,8 +663,8 @@ async function invite(body) {
   return data;
 }
 $('testMail').addEventListener('click', async (ev) => {
-  const b = ev.currentTarget; b.disabled = true; msg('tMsg', 'Šaljem probni mejl…');
-  try { await invite({ test: true }); msg('tMsg', 'Probni mejl je poslat na tvoju adresu.'); }
+  const b = ev.currentTarget; b.disabled = true; msg('tMsg', 'Šaljem probni e-mail…');
+  try { await invite({ test: true }); msg('tMsg', 'Probni e-mail je poslat na tvoju adresu.'); }
   catch (e) { msg('tMsg', e.message, true); } finally { b.disabled = false; }
 });
 $('sendInv').addEventListener('click', (ev) => {

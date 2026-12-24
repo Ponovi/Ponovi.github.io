@@ -8,7 +8,7 @@
         "en": ["Tidier profile", "Your profile is now a short list. Rider and machine, SOS number, account and settings each have their own page."] },
       { "sr": ["Izmene se pamte same", "U profilu više nema dugmeta za čuvanje. Upiši i vrati se nazad."],
         "en": ["Changes save themselves", "No more save button in the profile. Type and go back."] },
-      { "sr": ["Promena šifre u aplikaciji", "Kod stigne na mejl, upišeš ga i postaviš novu šifru."],
+      { "sr": ["Promena šifre u aplikaciji", "Kod stigne na e-mail, upišeš ga i postaviš novu šifru."],
         "en": ["Change your password in the app", "A code arrives by email. Enter it and set a new password."] },
       { "sr": ["Oznake uloga", "Admin je crven sa krunom, moderator plav sa štitom, a tester zelen."],
         "en": ["Role badges", "Admins are red with a crown, moderators blue with a shield and testers green."] },
