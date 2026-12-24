@@ -116,16 +116,13 @@ export function directionArrows(track, stepM = 350, maxArrows = 150) {
   return out;
 }
 
-// Zona privatnosti: pre deljenja rute odseci prvih/poslednjih `meters` metara
-// (da se ne otkrije gde ko živi/parkira). Paralelni nizovi ostaju usklađeni.
+// Zona privatnosti: pre deljenja rute izbaci sve tačke u krugu od `meters` metara oko početka i kraja
+// (da se ne otkrije gde ko živi/parkira), i kad vožnja usput ponovo prođe tuda. Paralelni nizovi ostaju usklađeni.
+// Isto pravilo ima i baza (private.hide_home).
 export function trimPrivacyZone({ track, ele = [], time = [] }, meters = 200) {
-  if (track.length < 4) return { track: track.slice(), ele: ele.slice(), time: time.slice() };
-  let from = 0, to = track.length - 1, acc = 0;
-  while (from < to - 1 && acc < meters) { acc += distanceM(track[from], track[from + 1]); from++; }
-  acc = 0;
-  while (to > from + 1 && acc < meters) { acc += distanceM(track[to], track[to - 1]); to--; }
-  if (to - from < 1) return { track: track.slice(), ele: ele.slice(), time: time.slice() };
-  const cut = (a) => a.slice(from, to + 1);
+  const first = track[0], last = track[track.length - 1];
+  const keep = track.map((p) => distanceM(p, first) > meters && distanceM(p, last) > meters);
+  const cut = (a) => a.filter((_, i) => keep[i]);
   return { track: cut(track), ele: cut(ele), time: cut(time) };
 }
 
