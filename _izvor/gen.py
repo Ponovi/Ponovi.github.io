@@ -19,7 +19,7 @@ PLAY_LIVE = False
 # Strana naloga (strane.py) i njen naziv u zaglavlju.
 ACCT = {"sr": ("nalog/", "Moj nalog"), "en": ("en/account/", "My account")}
 # Verzija fajla atv-offroad.apk u korenu sajta (strane preuzmi/ i en/download/).
-APP_VERSION = "1.4.4"
+APP_VERSION = "1.4.5"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
 IZJAVE = []
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
