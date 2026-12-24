@@ -24,10 +24,10 @@ async function send(path, { method = 'GET', body, headers = {}, token = KEY } = 
 
 // Greška nosi i kod servera (code), da forma zna kad treba da pređe na upis koda iz mejla.
 const AUTH_ERR = {
-  invalid_credentials: 'Mejl ili šifra nisu ispravni.', email_not_confirmed: 'Nalog još nije potvrđen. Upiši kod iz mejla.',
+  invalid_credentials: 'E-mail ili šifra nisu ispravni.', email_not_confirmed: 'Nalog još nije potvrđen. Upiši kod iz e-maila.',
   otp_expired: 'Kod nije ispravan ili je istekao. Zatraži novi.', same_password: 'Nova šifra mora biti drugačija od stare.',
-  weak_password: 'Šifra je preslaba ili je već procurila na internetu. Izaberi drugu.', user_already_exists: 'Nalog sa ovim mejlom već postoji. Prijavi se ili zatraži novu šifru.',
-  email_address_invalid: 'Upiši ispravnu mejl adresu.', validation_failed: 'Upiši ispravnu mejl adresu.',
+  weak_password: 'Šifra je preslaba ili je već procurila na internetu. Izaberi drugu.', user_already_exists: 'Nalog sa ovim e-mailom već postoji. Prijavi se ili zatraži novu šifru.',
+  email_address_invalid: 'Upiši ispravnu e-mail adresu.', validation_failed: 'Upiši ispravnu e-mail adresu.',
 };
 async function auth(path, body, opt = {}) {
   const { r, data } = await send('/auth/v1/' + path, { method: 'POST', body, ...opt });

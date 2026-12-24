@@ -108,7 +108,7 @@ function draw() {
 }
 
 function login() {
-  box.replaceChildren(loginForm(t('Prijavi se'), t('Isti mejl i šifra kao u aplikaciji.'), load));
+  box.replaceChildren(loginForm(t('Prijavi se'), t('Isti e-mail i šifra kao u aplikaciji.'), load));
 }
 async function load() {
   if (!currentUser()) return login();
