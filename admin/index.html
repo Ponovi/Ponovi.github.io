@@ -636,7 +636,8 @@ document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click',
   filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderTesters();
 }));
 $('csv').addEventListener('click', () => {
-  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  // Prijavu šalje bilo ko: apostrof sprečava Excel da tekst koji počinje sa = + - @ pokrene kao formulu. Običan broj telefona ostaje isti.
+  const q = (v) => '"' + String(v ?? '').replace(/^(?!\+[\d ()/-]*$)(?=[=+\-@\t\r])/, "'").replace(/"/g, '""') + '"';
   const rows = [['email', 'telefon', 'vozilo', 'jezik', 'datum', 'status'], ...testers.map((x) => [x.email, x.phone, x.vehicle, x.lang, x.createdAt, x.status])];
   const blob = new Blob(['\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'testeri-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
