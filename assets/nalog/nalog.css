@@ -15,6 +15,7 @@
 .n-btn:hover{border-color:#5b5b66;background:rgba(255,255,255,.04)}
 .n-btn.main{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:700}
 .n-btn.main:hover{background:#fbbf24}
+.n-btn.adm{border-color:var(--amber);color:var(--amber)}
 .n-btn.red{background:#dc2626;border-color:#dc2626;color:#fff}
 .n-btn:disabled{opacity:.5;cursor:default}
 .n-btn.vis{min-width:158px;color:#d4d4d8}
