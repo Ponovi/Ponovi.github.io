@@ -24,6 +24,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
   izmeni tekst tamo pa pokreni `python3 _izvor/gen.py`. Folder `_izvor` se ne objavljuje.
 - „Šta je novo” se puni iz `_izvor/changelog.json`, kopije fajla `atv-mapa/src/changelog.json` (isti tekst vidi aplikacija posle ažuriranja).
 - Admin strana `admin/`: ulaz je dugme „Admin panel” na strani „Moj nalog” (vidi ga samo admin), a prijava je zajednička (`assets/nalog/api.js`); baza proverava admin ulogu za svaku funkciju. Prijave testera (CSV), statistika i greške.
+- Potvrda u dva koraka za admina: uključuje se na admin strani (kartica „Poruke”), a kod se posle toga traži pri prijavi na sajtu i u aplikaciji. Pravilo u bazi je u `atv-mapa/docs/potvrda_u_dva_koraka.sql`. Izgubljen telefon: upiši sačuvani ključ u novu aplikaciju za kodove, ili obriši faktor SQL-om iz istog fajla.
 - Deo „Ture drugih vozača” na početnoj (`assets/zajednica.js`) sam se pojavi kad ima bar 10 javnih tura.
 - Uslovi korišćenja se prave iz `_izvor/uslovi.py` (isti generator ih pokreće).
 - Izjave testera: lista `IZJAVE` u `_izvor/gen.py`. Odeljak „Šta kažu vozači” se pojavi tek kad lista nije prazna. Samo prave izjave, uz pristanak vozača.

@@ -3,7 +3,7 @@ import { t, LANG, LOCALE } from '../app/i18n.js';
 import { PIN_TYPES, pinIcon } from '../app/pinovi.js';
 import { avatarUri, resolveAvatarId } from '../app/utils/avatars.js';
 import { buildGpx, slugify } from '../app/services/gpx.js';
-import { resendCode, sendResetCode, setPassword, signIn, signUp, verifyCode } from './api.js';
+import { confirmSecondStep, resendCode, sendResetCode, setPassword, signIn, signUp, verifyCode } from './api.js';
 
 export function el(tag, props = {}, ...kids) {
   const e = document.createElement(tag);
@@ -71,7 +71,7 @@ export function loginForm(title, lead, done) {
       const on = input.type === 'password'; input.type = on ? 'text' : 'password'; eye.textContent = t(on ? 'Sakrij' : 'Prikaži'); eye.setAttribute('aria-pressed', String(on)); } }, t('Prikaži'));
     return el('div', { class: 'n-pass' }, f, eye);
   }
-  const code = () => field('Kod iz e-maila', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '\\s*(\\d\\s*){6}', maxlength: 12, class: 'n-code' });
+  const code = (label = 'Kod iz e-maila') => field(label, { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '\\s*(\\d\\s*){6}', maxlength: 12, class: 'n-code' });
   const link = (text, onclick) => el('button', { type: 'button', class: 'n-link', onclick }, t(text));
 
   function step({ head, tabs, text, fields, ok, wait, run, links = [], info }) {
@@ -105,6 +105,7 @@ export function loginForm(title, lead, done) {
         email = v.email.trim(); pass = v.pass;
         try { await signIn(email, pass); }
         catch (err) {
+          if (err.code === 'mfa') { secondStep(done); return null; }
           if (err.code !== 'email_not_confirmed') throw err;
           await resendCode(email).catch(() => {}); // ako je kod tek poslat, server odbija novi, a stari važi
           enterCode('email'); return null; // prijava nije uspela, pa nema kvačice
@@ -124,6 +125,16 @@ export function loginForm(title, lead, done) {
     step({ head: t('Nova šifra'), text: t('Upiši e-mail naloga. Poslaćemo ti kod za novu šifru.'), fields: [mail()], ok: 'Pošalji kod', wait: 'Šaljem...',
       links: [link('Nazad na prijavu', login)], run: async (v) => { email = v.email.trim(); await sendResetCode(email); return () => enterCode('recovery'); } });
   }
+  // Nalog sa potvrdom u dva koraka: posle šifre (ili koda iz mejla) ide kod iz aplikacije za kodove.
+  function secondStep(next) {
+    step({ head: t('Potvrda u dva koraka'), text: t('Upiši kod od 6 cifara iz aplikacije za kodove na telefonu.'), fields: [code('Kod')], ok: 'Potvrdi', wait: 'Proveravam...',
+      links: [link('Nazad na prijavu', login)], run: async (v) => { await confirmSecondStep(v.code); return next; } });
+  }
+  function newPassword() {
+    const f = password('Nova šifra', true); f.querySelector('input').value = pass;
+    step({ head: t('Nova šifra'), fields: [f], ok: 'Sačuvaj novu šifru', wait: 'Proveravam...',
+      run: async (v) => { strong(v.pass); await setPassword(v.pass); toast(t('Nova šifra je sačuvana. Prijavljen si.')); return done; } });
+  }
   // type 'email' potvrđuje nov nalog, 'recovery' menja zaboravljenu šifru.
   function enterCode(type) {
     const reset = type === 'recovery'; let verified = false;
@@ -136,7 +147,11 @@ export function loginForm(title, lead, done) {
         const next = reset ? v.pass : pass;
         if (reset) strong(next);
         if (!verified) {
-          await verifyCode(type, email, v.code.replace(/\D/g, ''));
+          try { await verifyCode(type, email, v.code.replace(/\D/g, '')); }
+          catch (err) {
+            if (err.code !== 'mfa') throw err;
+            pass = next; secondStep(newPassword); return null;
+          }
           verified = true; codeField.remove(); again.remove(); back.remove(); // kod je potrošen, ostaje samo šifra
         }
         // I nov nalog dobija upravo upisanu šifru: ako je neko ranije započeo registraciju tim mejlom, važila bi njegova.
