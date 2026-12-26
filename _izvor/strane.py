@@ -35,8 +35,8 @@ _ZL = "https://www.zlatibor.org.rs/sr/sta-raditi/aktivni-odmor/Kvadovi-i-cetvoro
 _FN = "https://www.novosti.rs/srbija/vesti/1216343/kvadovima-nije-mesto-fruskoj-gori-odrzan-sastanak-predstavnika-nacionalnog-parka-ljubitelja-cetvorotockasa"
 _T = "https://www.politika.rs/sr/clanak/500174/Na-Tari-poceli-da-kaznjavaju-bahate-vozace-kvadova"
 TRAILS = {
- "sr": dict(path="staze-za-kvad/", title="Staze za kvad u Srbiji: gde smeš da voziš – ATV Offroad",
-  desc="Gde u Srbiji smeš da voziš kvad, koja ti dozvola treba, šta važi u šumi i nacionalnim parkovima i kako da nađeš proverenu stazu.",
+ "sr": dict(path="staze-za-kvad/", crumb="Staze za kvad", title="Staze za kvad u Srbiji: mapa i gde smeš da voziš – ATV Offroad",
+  desc="Kvad staze na Kopaoniku, Zlatiboru, Tari i Fruškoj gori: gde smeš da voziš, koja ti dozvola treba, šta važi u šumi i kako da nađeš proverenu rutu.",
   h1="Staze za kvad <em>u Srbiji</em>", lead="Gde smeš da voziš, šta ti treba i kako da nađeš stazu koju je neko već prošao.",
   key=["Registrovan kvad sme na javni put. Van puta voziš samo tamo gde je to dozvoljeno.",
        "U šumi voziš samo putevima koji su namenjeni vozilima.",
@@ -76,10 +76,10 @@ TRAILS = {
 <li>Vodu, prvu pomoć i punu bateriju u telefonu</li>
 <li>Bar još jednog vozača. Ako ideš sam, javi nekom kuda si krenuo i kad se vraćaš.</li>
 </ul>'''),
-   ("Čuvaj staze", '<p>Ostani na tragu, uspori pored ljudi i životinja, zatvori kapiju za sobom i ponesi svoje smeće. Staze se zatvaraju zbog onih koji to ne rade.</p><p>Kako da izabereš aplikaciju: <a href="../aplikacija-za-kvad/">Aplikacija za kvad</a>.</p>')],
+   ("Čuvaj staze", '<p>Ostani na tragu, uspori pored ljudi i životinja, zatvori kapiju za sobom i ponesi svoje smeće. Staze se zatvaraju zbog onih koji to ne rade.</p><p>Pročitaj i <a href="../gpx-ruta-za-kvad/">kako da otvoriš GPX rutu</a> i šta sve ume <a href="../aplikacija-za-kvad/">aplikacija za kvad</a>.</p>')],
   note="Tekst je informativan i nije pravni savet. Propisi se menjaju, pa pre puta proveri važeća pravila. Provereno 26. decembra 2026.",),
- "en": dict(path="en/atv-trails-serbia/", title="ATV trails in Serbia: where you can ride – ATV Offroad",
-  desc="Where you can legally ride a quad in Serbia, which licence you need, the rules in forests and national parks, and how to find a proven trail.",
+ "en": dict(path="en/atv-trails-serbia/", crumb="ATV trails in Serbia", title="ATV trails in Serbia: where you can ride – ATV Offroad",
+  desc="ATV trails on Kopaonik, Zlatibor, Tara and Fruška gora: where you can legally ride in Serbia, which licence you need and how to find a proven route.",
   h1="ATV trails <em>in Serbia</em>", lead="Where you can ride, what you need and how to find a trail someone has already ridden.",
   key=["A registered quad may use public roads. Off the road, ride only where it is allowed.",
        "In forests, stay on roads meant for vehicles.",
@@ -119,80 +119,110 @@ TRAILS = {
 <li>Water, first aid and a full phone battery</li>
 <li>At least one more rider. If you go alone, tell someone where you are going and when you will be back.</li>
 </ul>'''),
-   ("Look after the trails", '<p>Stay on the track, slow down near people and animals, close gates behind you and take your rubbish home. Trails get closed because of those who don’t.</p><p>How to choose an app: <a href="../atv-gps-app/">ATV GPS app</a>.</p>')],
+   ("Look after the trails", '<p>Stay on the track, slow down near people and animals, close gates behind you and take your rubbish home. Trails get closed because of those who don’t.</p><p>See also <a href="../gpx-atv-routes/">how to open a GPX route</a> and what the <a href="../atv-gps-app/">ATV GPS app</a> can do.</p>')],
   note="This page is for information and is not legal advice. Rules change, so check what applies before you travel. Checked on 26 December 2026.",),
 }
 
-# Poređenje: samo ono što piše u zvaničnom opisu svake aplikacije, provereno 26. 12. 2026. Kad se nešto promeni, prvo proveri izvor.
-_WL = "https://apps.apple.com/us/app/-/id432102730"
-_ST = "https://apps.apple.com/al/app/id6744456909"
-_OX = "https://play.google.com/store/apps/details?id=onxmaps.offroad&amp;hl=en_US"
-_WT = "https://www.wildtrack.life/en/trail-navigation-app"
+# Tekstovi za pretragu. Druge aplikacije se ne pominju (odluka vlasnika).
 APPS = {
- "sr": dict(path="aplikacija-za-kvad/", title="Aplikacija za kvad: mapa staza i GPS bez interneta – ATV Offroad",
-  desc="Kako da izabereš aplikaciju za kvad: offline mapa, snimanje staze, grupna vožnja i SOS. Poređenje ATV Offroad, Wikiloc, Stracks, WildTrack i onX.",
-  h1="Aplikacija <em>za kvad</em>", lead="ATV Offroad je besplatna Android aplikacija iz Srbije, sa mapom staza za kvad, side-by-side i enduro. Snima vožnju, radi bez interneta i pokazuje ekipu uživo.",
-  key=["Za vožnju po Srbiji traži offline mapu, jer u brdima često nema signala.",
-       "ATV Offroad je u testiranju i još nije na Google Play-u. Do izlaska je dobijaš kao tester.",
-       "Ako imaš iPhone, uzmi jednu od ostalih iz tabele."],
+ "sr": dict(path="aplikacija-za-kvad/", crumb="Aplikacija za kvad", title="Aplikacija za kvad sa mapom staza i GPS-om – ATV Offroad",
+  desc="Besplatna aplikacija za kvad na srpskom: offline mapa staza, snimanje vožnje, grupna vožnja uživo, SOS i servisna knjižica. Za Android, bez reklama.",
+  h1="Aplikacija <em>za kvad</em>", lead="ATV Offroad je besplatna Android aplikacija iz Srbije za vožnju kvadom, side-by-side-om i enduro motorom. Snima vožnju, pokazuje mapu bez interneta i ekipu uživo.",
+  key=["Na srpskom i engleskom, bez reklama i bez pretplate.",
+       "Snimanje, pinovi, SOS i nazad na start rade bez interneta.",
+       "Pre izlaska na Google Play dobijaš je kao tester."],
   body=[
-   ("Šta aplikacija za kvad treba da ima", '''<ul>
-<li><strong>Mapu koja radi bez interneta.</strong> Skineš je kod kuće za kraj u koji ideš.</li>
-<li><strong>Snimanje sa ugašenim ekranom.</strong> Telefon je u džepu, a trag se beleži.</li>
-<li><strong>Povratak istim putem.</strong> Kad zalutaš, vratiš se svojim tragom.</li>
-<li><strong>Oznake na terenu.</strong> Blato, rampa, gorivo, izvor i mesto za vitlo.</li>
-<li><strong>SOS sa koordinatama.</strong> SMS prolazi i kad interneta nema, ako ima mreže za poruke.</li>
-<li><strong>GPX.</strong> Da rutu preneseš iz druge aplikacije ili u nju.</li>
+   ("Šta radi dok voziš", '''<ul>
+<li><strong>Snima vožnju.</strong> Pređeni put, vreme, brzina, visina i nagib, i sa ugašenim ekranom.</li>
+<li><strong>Vodi te po ruti.</strong> Izabereš rutu i klikneš „Vozi”, a aplikacija te upozori kad skreneš sa nje.</li>
+<li><strong>Vraća te na start.</strong> Istim tragom kojim si došao.</li>
+<li><strong>Pamti mesta.</strong> Pin za blato, rampu, gorivo, izvor, vidikovac ili mesto za vitlo, jednim dodirom.</li>
 </ul>'''),
-   ("Poređenje aplikacija", f'''<table class="stack"><thead><tr><th>Aplikacija</th><th>Za koga je</th><th>Dobro je da znaš</th></tr></thead><tbody>
-<tr><td data-l="Aplikacija"><strong>ATV Offroad</strong></td><td data-l="Za koga je">Kvad, side-by-side i enduro, na srpskom i engleskom</td><td data-l="Dobro je da znaš">Besplatna, bez reklama, offline mapa, grupna vožnja, SOS i servisna knjižica. Samo Android, još u testiranju, pa je javnih ruta za sada malo.</td></tr>
-<tr><td data-l="Aplikacija"><a href="{_WL}">Wikiloc</a></td><td data-l="Za koga je">Sve aktivnosti u prirodi</td><td data-l="Dobro je da znaš">Ima i staze za kvad u Srbiji. Offline mape su besplatne, a navigacija po ruti traži Premium.</td></tr>
-<tr><td data-l="Aplikacija"><a href="{_ST}">Stracks</a></td><td data-l="Za koga je">Enduro, kvad i 4x4</td><td data-l="Dobro je da znaš">Sam pravi kružnu rutu po stazama. Osnovna verzija je besplatna, uz pretplatu za više.</td></tr>
-<tr><td data-l="Aplikacija"><a href="{_WT}">WildTrack</a></td><td data-l="Za koga je">Motocikl, enduro i 4x4</td><td data-l="Dobro je da znaš">GPX navigacija, offline mape i praćenje grupe. Osnovno je besplatno.</td></tr>
-<tr><td data-l="Aplikacija"><a href="{_OX}">onX Offroad</a></td><td data-l="Za koga je">Vozači u Americi</td><td data-l="Dobro je da znaš">U opisu se navode mape za SAD, pa za Srbiju nije pravi izbor.</td></tr>
-</tbody></table>
-<p>Podaci o drugim aplikacijama su iz njihovih zvaničnih opisa, provereni 26. decembra 2026. ATV Offroad je naša aplikacija, pa uzmi to u obzir.</p>'''),
-   ("Koju da uzmeš", '''<ul>
-<li><strong>Voziš kvad po Srbiji, sa ekipom i Android telefonom:</strong> ATV Offroad.</li>
-<li><strong>Hoćeš što više već objavljenih ruta:</strong> Wikiloc.</li>
-<li><strong>Hoćeš da ti aplikacija sama sastavi krug:</strong> Stracks.</li>
-</ul>
-<p>Možeš i da ih kombinuješ: rutu izvezi kao GPX i uvezi je u ATV Offroad.</p>'''),
-   ("Pre prve vožnje", '<p>Pogledaj <a href="../staze-za-kvad/">gde u Srbiji smeš da voziš kvad</a>. Ruta u bilo kojoj aplikaciji ne znači da je prolaz dozvoljen.</p>')],
+   ("Mapa staza bez interneta", "<p>U brdima često nema signala. Zato mapu za kraj u koji ideš preuzmeš kod kuće, a možeš da preuzmeš i samo deo duž rute. Rute drugih vozača gledaš u Zajednici, sa dužinom, usponom, težinom i poslednjom ocenom prohodnosti.</p>"),
+   ("Grupna vožnja", "<p>Napraviš sobu i pošalješ kod ekipi. Svi se vide na mapi uživo: ko vozi, ko stoji i ko je ostao bez signala. Za ovo treba internet.</p>"),
+   ("Ako nešto krene po zlu", "<p>SOS priprema SMS sa tvojim tačnim koordinatama. SMS može da prođe i kad interneta nema, ako telefon ima mrežu. Aplikacija upozorava i na zalazak sunca i na gorivo.</p>"),
+   ("Servisna knjižica", "<p>Aplikacija broji kilometre i podseti te kad dođe vreme za filter vazduha, ulje i kaiš varijatora.</p>"),
+   ("Kako da počneš", '''<ol>
+<li><strong><a href="../#tester">Prijavi se kao tester</a>.</strong> Treba ti Android telefon i Gmail adresa.</li>
+<li><strong>Preuzmi mapu za svoj kraj.</strong> Kod kuće, dok imaš internet.</li>
+<li><strong>Klikni na snimanje i kreni.</strong> Za snimanje ti ne treba nalog.</li>
+</ol>
+<p>Pre prve vožnje pročitaj <a href="../staze-za-kvad/">gde u Srbiji smeš da voziš kvad</a>. Imaš rutu od drugara? Evo <a href="../gpx-ruta-za-kvad/">kako da otvoriš GPX</a>.</p>''')],
   note="Tekst piše Jovan Janković, autor aplikacije ATV Offroad."),
- "en": dict(path="en/atv-gps-app/", title="ATV GPS app for Serbia: offline trail map – ATV Offroad",
-  desc="How to choose an ATV app: offline map, ride recording, group rides and SOS. ATV Offroad compared with Wikiloc, Stracks, WildTrack and onX.",
-  h1="ATV <em>GPS app</em>", lead="ATV Offroad is a free Android app from Serbia with a trail map for quads, side-by-sides and dirt bikes. It records your ride, works offline and shows your crew live.",
-  key=["For riding in Serbia, look for an offline map. There is often no signal in the hills.",
-       "ATV Offroad is in testing and not on Google Play yet. Until launch you get it as a tester.",
-       "If you have an iPhone, pick one of the other apps in the table."],
+ "en": dict(path="en/atv-gps-app/", crumb="ATV GPS app", title="ATV GPS app with an offline trail map – ATV Offroad",
+  desc="A free ATV GPS app from Serbia: offline trail map, ride recording, live group rides, SOS and a service log. For Android, no ads.",
+  h1="ATV <em>GPS app</em>", lead="ATV Offroad is a free Android app from Serbia for riding quads, side-by-sides and dirt bikes. It records your ride, shows the map offline and your crew live.",
+  key=["In English and Serbian, with no ads and no subscription.",
+       "Recording, pins, SOS and back to start work offline.",
+       "Before the Google Play launch you get it as a tester."],
   body=[
-   ("What an ATV app should have", '''<ul>
-<li><strong>A map that works offline.</strong> Download the area at home before you go.</li>
-<li><strong>Recording with the screen off.</strong> The phone stays in your pocket and the track is saved.</li>
-<li><strong>Back the way you came.</strong> If you get lost, follow your own track back.</li>
-<li><strong>Trail markers.</strong> Mud, gates, fuel, springs and winch points.</li>
-<li><strong>SOS with coordinates.</strong> A text can get through without internet, as long as there is network for messages.</li>
-<li><strong>GPX.</strong> To move routes between apps.</li>
+   ("What it does while you ride", '''<ul>
+<li><strong>Records the ride.</strong> Distance, time, speed, altitude and slope, even with the screen off.</li>
+<li><strong>Guides you along a route.</strong> Pick a route and tap “Ride”. The app warns you when you leave it.</li>
+<li><strong>Takes you back to start.</strong> Along the same track you came on.</li>
+<li><strong>Remembers places.</strong> A pin for mud, a gate, fuel, a spring, a viewpoint or a winch point, in one tap.</li>
 </ul>'''),
-   ("App comparison", f'''<table class="stack"><thead><tr><th>App</th><th>Who it is for</th><th>Good to know</th></tr></thead><tbody>
-<tr><td data-l="App"><strong>ATV Offroad</strong></td><td data-l="Who it is for">Quads, side-by-sides and dirt bikes, in Serbian and English</td><td data-l="Good to know">Free, no ads, offline map, group rides, SOS and a service log. Android only and still in testing, so there are few public routes for now.</td></tr>
-<tr><td data-l="App"><a href="{_WL}">Wikiloc</a></td><td data-l="Who it is for">All outdoor activities</td><td data-l="Good to know">Has quad trails in Serbia too. Offline maps are free, following a route needs Premium.</td></tr>
-<tr><td data-l="App"><a href="{_ST}">Stracks</a></td><td data-l="Who it is for">Enduro, quads and 4x4</td><td data-l="Good to know">Builds a loop on trails for you. The basic version is free, with a subscription for more.</td></tr>
-<tr><td data-l="App"><a href="{_WT}">WildTrack</a></td><td data-l="Who it is for">Motorcycles, enduro and 4x4</td><td data-l="Good to know">GPX navigation, offline maps and group tracking. The core is free.</td></tr>
-<tr><td data-l="App"><a href="{_OX}">onX Offroad</a></td><td data-l="Who it is for">Riders in the US</td><td data-l="Good to know">Its listing describes maps for the US, so it is not the right pick for Serbia.</td></tr>
-</tbody></table>
-<p>Details of other apps come from their official listings, checked on 26 December 2026. ATV Offroad is our own app, so keep that in mind.</p>'''),
-   ("Which one to pick", '''<ul>
-<li><strong>You ride a quad in Serbia with friends and an Android phone:</strong> ATV Offroad.</li>
-<li><strong>You want as many published routes as possible:</strong> Wikiloc.</li>
-<li><strong>You want the app to build a loop for you:</strong> Stracks.</li>
-</ul>
-<p>You can also combine them: export a route as GPX and import it into ATV Offroad.</p>'''),
-   ("Before your first ride", '<p>Check <a href="../atv-trails-serbia/">where you can ride a quad in Serbia</a>. A route in any app does not mean access is allowed.</p>')],
+   ("Trail map without internet", "<p>There is often no signal in the hills. Download the map of your area at home, or only the part along your route. Other riders’ routes are in the Community, with distance, climb, difficulty and the latest report on whether the trail is passable.</p>"),
+   ("Group rides", "<p>Create a room and send the code to your crew. Everyone is live on the map: who is riding, who stopped and who lost signal. This needs internet.</p>"),
+   ("When something goes wrong", "<p>SOS prepares a text with your exact coordinates. A text can get through without internet, as long as the phone has network. The app also warns you about sunset and fuel.</p>"),
+   ("Service log", "<p>The app counts kilometres and reminds you when the air filter, oil and CVT belt are due.</p>"),
+   ("How to start", '''<ol>
+<li><strong><a href="../#tester">Sign up as a tester</a>.</strong> You need an Android phone and a Gmail address.</li>
+<li><strong>Download the map of your area.</strong> At home, while you have internet.</li>
+<li><strong>Tap record and go.</strong> Recording needs no account.</li>
+</ol>
+<p>Before your first ride, read <a href="../atv-trails-serbia/">where you can ride a quad in Serbia</a>. Got a route from a friend? Here is <a href="../gpx-atv-routes/">how to open a GPX</a>.</p>''')],
   note="Written by Jovan Janković, the author of ATV Offroad."),
 }
-GUIDES = [(TRAILS, "2026-12-21"), (APPS, "2026-12-26")]  # (tekst, dan prve objave)
+GPX = {
+ "sr": dict(path="gpx-ruta-za-kvad/", crumb="GPX ruta za kvad", title="GPX ruta za kvad: kako da je otvoriš i voziš – ATV Offroad",
+  desc="Šta je GPX fajl, kako da ga otvoriš na telefonu i voziš po njemu bez interneta, i kako da svoju kvad rutu bezbedno pošalješ drugima.",
+  h1="GPX ruta <em>za kvad</em>", lead="GPX je fajl u kome je zapisana ruta: tačke puta, a često i visina i oznake. Dobiješ ga od drugara ili sa interneta, otvoriš u aplikaciji i voziš istim putem.",
+  key=["GPX je običan mali fajl i može da se pošalje bilo kojom porukom.",
+       "Ruta radi i bez interneta, ali mapu preuzmi unapred.",
+       "GPX otkriva gde si krenuo i stao, pa ga skrati pre slanja."],
+  body=[
+   ("Kako da otvoriš GPX na telefonu", '''<ol>
+<li><strong>Sačuvaj fajl.</strong> Završava se na <code>.gpx</code>.</li>
+<li><strong>Otvori RUTE u aplikaciji ATV Offroad</strong> i u delu „Moje rute” klikni na strelicu pored pretrage („Uvezi GPX”).</li>
+<li><strong>Izaberi fajl.</strong> Ruta se pojavi na mapi, među tvojim rutama.</li>
+<li><strong>Preuzmi mapu.</strong> U meniju rute je „Offline mapa duž rute”.</li>
+<li><strong>Klikni „Vozi”.</strong></li>
+</ol>'''),
+   ("Sa računara", '<p>Prijavi se na <a href="../nalog/">Moj nalog</a> i klikni „Ubaci GPX”. Rutu tu možeš i da nacrtaš na mapi. Pojaviće se i u telefonu kad si prijavljen na isti nalog.</p>'),
+   ("Kako da pošalješ svoju rutu", "<p>U meniju rute izaberi „Pošalji GPX”. Aplikacija ponudi da skrati po 200 m sa oba kraja, da se ne vidi gde živiš ili držiš kvad. Prihvati to kad rutu šalješ nekome koga ne poznaješ.</p>"),
+   ("Ako fajl neće da se otvori", '''<ul>
+<li><strong>Nije GPX.</strong> Proveri da li se ime završava na <code>.gpx</code>, a ne na <code>.kml</code> ili <code>.zip</code>.</li>
+<li><strong>Nema putanju.</strong> Neki fajlovi sadrže samo tačke, bez puta između njih.</li>
+<li><strong>Oštećen je.</strong> Traži da ti ga pošalju ponovo, kao fajl a ne kao tekst.</li>
+</ul>'''),
+   ("Pre nego što kreneš po tuđoj ruti", '<p>GPX pokazuje kuda je neko prošao, a ne da je prolaz dozvoljen. Put je možda zatvoren ili ga je odneo potok. Pogledaj kad je ruta snimljena i <a href="../staze-za-kvad/">gde smeš da voziš kvad</a>.</p>')],
+  note="Tekst piše Jovan Janković, autor aplikacije ATV Offroad."),
+ "en": dict(path="en/gpx-atv-routes/", crumb="GPX routes for ATVs", title="GPX routes for ATVs: how to open and ride them – ATV Offroad",
+  desc="What a GPX file is, how to open it on your phone and ride it offline, and how to share your own ATV route safely.",
+  h1="GPX routes <em>for ATVs</em>", lead="GPX is a file that stores a route: the points of the track, often with altitude and markers. You get it from a friend or online, open it in an app and ride the same way.",
+  key=["GPX is a small, ordinary file you can send in any message.",
+       "The route works offline, but download the map first.",
+       "A GPX shows where you started and stopped, so trim it before you share."],
+  body=[
+   ("How to open a GPX on your phone", '''<ol>
+<li><strong>Save the file.</strong> Its name ends in <code>.gpx</code>.</li>
+<li><strong>Open ROUTES in the ATV Offroad app</strong> and, under “My routes”, tap the arrow next to search (“Import GPX”).</li>
+<li><strong>Pick the file.</strong> The route appears on the map, among your routes.</li>
+<li><strong>Download the map.</strong> The route menu has “Offline map along the route”.</li>
+<li><strong>Tap “Ride”.</strong></li>
+</ol>'''),
+   ("From a computer", '<p>Sign in to <a href="../account/">My account</a> and click “Import GPX”. You can also draw a route on the map there. It appears on your phone when you are signed in to the same account.</p>'),
+   ("How to share your route", "<p>Choose “Send GPX” in the route menu. The app offers to trim 200 m from both ends, so nobody sees where you live or keep your quad. Accept it when you send a route to someone you don’t know.</p>"),
+   ("If the file won’t open", '''<ul>
+<li><strong>It is not a GPX.</strong> Check that the name ends in <code>.gpx</code>, not <code>.kml</code> or <code>.zip</code>.</li>
+<li><strong>It has no track.</strong> Some files hold only points, with no path between them.</li>
+<li><strong>It is damaged.</strong> Ask for it again, sent as a file and not as text.</li>
+</ul>'''),
+   ("Before you follow someone’s route", '<p>A GPX shows where someone rode, not that access is allowed. The road may be closed or washed out. Check when the route was recorded and <a href="../atv-trails-serbia/">where you can ride a quad</a>.</p>')],
+  note="Written by Jovan Janković, the author of ATV Offroad."),
+}
+GUIDES = [(TRAILS, "2026-12-21"), (APPS, "2026-12-26"), (GPX, "2026-12-26")]  # (tekst, dan prve objave)
 CHECKED = "2026-12-26"  # dan poslednje prave izmene sadržaja, ne objave
 
 # Link koji aplikacija deli: /soba/?k=<kod>. Strana ne prikazuje ništa o sobi.
@@ -285,10 +315,13 @@ def pages(L, t, up_of, g):
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"].split(" – ")[0], "description": p["desc"], "inLanguage": L,
               "datePublished": first, "dateModified": CHECKED, "mainEntityOfPage": g["SITE"] + p["path"], "image": f'{g["SITE"]}assets/og-{L}.jpg',
               "author": {"@type": "Person", "name": "Jovan Janković"}, "publisher": {"@type": "Organization", "name": "Replay Studio RS"}}
-        ld = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-        _save(root, p["path"], g["head"](dict(t, og_title=p["title"].split(" – ")[0], og_desc=p["desc"]), p["path"], p["title"], p["desc"], up, ld, alts) + "\n" + g["header"](t, up, home, other, [(home + h, l) for h, l in t["nav"]]) + f'''
+        trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "ATV Offroad", "item": g["SITE"] + t["base"]},
+              {"@type": "ListItem", "position": 2, "name": p["crumb"], "item": g["SITE"] + p["path"]}]}
+        ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld, trail))
+        _save(root, p["path"], g["head"](t, p["path"], p["title"], p["desc"], up, ld, alts) + "\n" + g["header"](t, up, home, other, [(home + h, l) for h, l in t["nav"]]) + f'''
 <main id="glavno" class="doc">
-<div class="label">ATV Offroad</div>
+<nav class="label" aria-label="{"Putanja" if L == "sr" else "Breadcrumb"}"><a href="{home}">ATV Offroad</a> › {p["crumb"]}</nav>
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
 <div class="box key sum">{key}</div>

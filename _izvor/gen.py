@@ -59,12 +59,12 @@ T = {
  "sr": dict(
   lang="sr", base="", up="", other="en/", other_lang="en", other_label="EN", home="./",
   title="ATV Offroad – mapa staza za kvad, side-by-side i enduro",
-  desc="Snimaj staze za kvad, vozi sa društvom uživo, ostavi pin i pošalji SOS. Radi i bez interneta. Besplatna Android aplikacija, bez reklama.",
+  desc="Mapa staza za kvad, side-by-side i enduro u Srbiji. Snimi vožnju, vozi sa ekipom uživo i pošalji SOS. Besplatno za Android, radi i bez interneta.",
   og_title="ATV Offroad – mapa staza za kvad", og_desc="Snimaj ture, deli staze, vozi u grupi. I bez interneta.",
   skip="Preskoči na sadržaj", home_label="ATV Offroad, početna", nav_label="Glavni meni",
   nav=[("#funkcije","Funkcije"),("#slike","Slike"),("#privatnost","Privatnost"),("staze-za-kvad/","Staze"),("novosti/","Šta je novo")],
   r_kicker="Sa terena", r_h2="Šta kažu <em>vozači</em>",
-  kicker="Android aplikacija za off-road", winter="Zimsko izdanje",
+  kicker="Mapa staza i aplikacija za kvad", winter="Zimsko izdanje",
   h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
   lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
   get="Preuzmi na", more="Pogledaj funkcije",
@@ -121,25 +121,25 @@ T = {
        ("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
        ("Da li radi bez interneta?","Da. Snimanje vožnje, pinovi, SOS poruka i nazad na start rade bez interneta. Mapu za kraj gde voziš skineš unapred, preko menija Offline mapa. Za grupnu vožnju i zajednicu treba signal."),
        ("Gde smem da vozim kvad?","Registrovan kvad sme na javne puteve, a u šumi samo na puteve namenjene vozilima. Nacionalni parkovi imaju stroža pravila. Više na strani <a href=\"staze-za-kvad/\">Staze za kvad u Srbiji</a>."),
-       ("Po čemu se razlikuje od drugih aplikacija?","Pravljena je za kvad, na srpskom i engleskom: grupna vožnja, SOS i servisna knjižica su u istoj aplikaciji, bez pretplate. Poređenje sa Wikiloc, Stracks i drugima je na strani <a href=\"aplikacija-za-kvad/\">Aplikacija za kvad</a>."),
+       ("Mogu li da otvorim GPX rutu?","Možeš. U RUTE izaberi „Uvezi GPX” i voziš po njoj. Uputstvo je na strani <a href=\"gpx-ruta-za-kvad/\">GPX ruta za kvad</a>."),
        ("Da li mi treba nalog?","Ne za snimanje i čuvanje ruta u telefonu. Nalog (besplatan) treba za grupne sobe, objavu ruta u zajednici i čuvanje ruta u oblaku."),
        ("Da li troši bateriju?","GPS troši bateriju kao i svaka navigacija. Aplikacija koristi lokaciju u pozadini samo dok snimaš turu, i tada se vidi obaveštenje „Snimanje ture je aktivno”."),
        ("Ima li verzija za iPhone?","Za sada samo Android."),
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
   end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
-  foot_label="Podnožje", foot=[("staze-za-kvad/","Staze za kvad"),("aplikacija-za-kvad/","Aplikacija za kvad"),("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
+  foot_label="Podnožje", foot=[("staze-za-kvad/","Staze za kvad"),("aplikacija-za-kvad/","Aplikacija za kvad"),("gpx-ruta-za-kvad/","GPX rute"),("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
  "en": dict(
   lang="en", base="en/", up="../", other="../", other_lang="sr", other_label="SR", home="./",
   title="ATV Offroad – trail map for ATVs, side-by-sides and dirt bikes",
-  desc="Record quad trails, ride with friends live, drop pins and send SOS. Works offline. Free Android app, no ads.",
+  desc="Trail map for ATVs, side-by-sides and dirt bikes in Serbia. Record rides, ride with friends live and send SOS. Free for Android, works offline.",
   og_title="ATV Offroad – trail map for quads", og_desc="Record rides, share trails, ride as a group. Even offline.",
   skip="Skip to content", home_label="ATV Offroad, home", nav_label="Main menu",
   nav=[("#features","Features"),("#screens","Screens"),("#privacy","Privacy"),("atv-trails-serbia/","Trails"),("whats-new/","What's new")],
   r_kicker="From the trail", r_h2="What riders <em>say</em>",
-  kicker="Android app for off-road riding", winter="Winter edition",
+  kicker="ATV trail map and GPS app", winter="Winter edition",
   h1="Record trails.<br><em>Ride with your crew.</em>",
   lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
   get="Get it on", more="See the features",
@@ -196,19 +196,21 @@ T = {
        ("Is the app free?","Yes. No ads and no subscription."),
        ("Does it work without internet?","Yes. Recording, pins, the SOS text and back to start all work offline. Download the map for your area ahead of time from the Offline map menu. Group rides and the community need a signal."),
        ("Where can I ride a quad in Serbia?","A registered quad may use public roads, and in forests only roads meant for vehicles. National parks have stricter rules. More on the page <a href=\"atv-trails-serbia/\">ATV trails in Serbia</a>."),
-       ("How is it different from other apps?","It is built for quads, in Serbian and English: group rides, SOS and a service log in one app, with no subscription. See how it compares with Wikiloc, Stracks and others on the page <a href=\"atv-gps-app/\">ATV GPS app</a>."),
+       ("Can I open a GPX route?","Yes. Choose “Import GPX” in ROUTES and ride it. The steps are on the page <a href=\"gpx-atv-routes/\">GPX routes for ATVs</a>."),
        ("Do I need an account?","Not to record and keep routes on your phone. A free account is needed for ride rooms, sharing routes with the community and cloud backup."),
        ("Does it drain the battery?","GPS uses battery like any navigation app. The app uses location in the background only while you record a ride, and a notification shows while it does."),
        ("Is there an iPhone version?","Android only for now."),
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
   end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
-  foot_label="Footer", foot=[("atv-trails-serbia/","ATV trails in Serbia"),("atv-gps-app/","ATV GPS app"),("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
+  foot_label="Footer", foot=[("atv-trails-serbia/","ATV trails in Serbia"),("atv-gps-app/","ATV GPS app"),("gpx-atv-routes/","GPX routes"),("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
 }
 
 def head(t, path, title, desc, up, extra="", alts=None):
+    # početna deli svoj slogan, ostale strane svoj naslov i opis
+    og_title, og_desc = (t["og_title"], t["og_desc"]) if path == t["base"] else (title.replace(" – ATV Offroad", ""), desc)
     alt = {"sr": SITE + path.replace("en/whats-new/", "novosti/").replace("en/", "", 1) if path.startswith("en/") else SITE + path,
            "en": SITE + ("en/whats-new/" if path in ("novosti/", "en/whats-new/") else "en/")}
     alt["sr"] = SITE + ("novosti/" if path in ("novosti/", "en/whats-new/") else "")
@@ -232,8 +234,8 @@ def head(t, path, title, desc, up, extra="", alts=None):
 <meta property="og:site_name" content="ATV Offroad">
 <meta property="og:locale" content="{"sr_RS" if t["lang"] == "sr" else "en_US"}">
 <meta property="og:locale:alternate" content="{"en_US" if t["lang"] == "sr" else "sr_RS"}">
-<meta property="og:title" content="{t["og_title"]}">
-<meta property="og:description" content="{t["og_desc"]}">
+<meta property="og:title" content="{og_title}">
+<meta property="og:description" content="{og_desc}">
 <meta property="og:image" content="{SITE}assets/og-{t["lang"]}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -313,7 +315,7 @@ def index(t):
     up = t["up"]; t["_up"] = up
     L = t["lang"]
     ld = {"@context":"https://schema.org","@type":"MobileApplication","name":"ATV Offroad","operatingSystem":"Android",
-          "applicationCategory":"TravelApplication","inLanguage":["sr","en"],"description":t["desc"],
+          "applicationCategory":"TravelApplication","inLanguage":["sr","en"],"description":t["desc"],"featureList":[h for _, h, *_ in t["f_big"] + t["f_small"]],"screenshot":[f"{SITE}assets/slike/{L}-{n}.webp" for n, *_ in t["shots"][:4]],
           "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Jovan Janković","address":{"@type":"PostalAddress","addressLocality":"Aranđelovac","addressCountry":"RS"}},"publisher":{"@type":"Organization","name":"Replay Studio RS"},
           "url":SITE+t["base"]}
     if PLAY_LIVE: ld["installUrl"] = PLAY

@@ -23,6 +23,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--amber-ink);padding:8px 14px;border-radius:8px;z-index:9}
 .skip:focus{left:8px}
 .label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.label a{color:var(--mute);text-decoration:none}.label a:hover{color:var(--ink)}
 h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0}
 h1{font-size:clamp(46px,8.5vw,92px)}
 h1 em,h2 em{font-style:normal;color:var(--amber)}
