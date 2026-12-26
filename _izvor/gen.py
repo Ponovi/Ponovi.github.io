@@ -22,6 +22,10 @@ ACCT = {"sr": ("nalog/", "Moj nalog"), "en": ("en/account/", "My account")}
 APP_VERSION = "1.4.5"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
 IZJAVE = []
+# Prijatelji sajta: (ime, logo u assets/prijatelji/, link ili "", opis sr, opis en). Samo ko je pristao da bude na sajtu.
+PRIJATELJI = [
+ ("ATV Offroad Crew", "atv-offroad-crew.svg", "", "Naš klub. Krenuli smo kao ekipa za vožnju, a sad smo klub.", "Our own club. We started as a group of riding friends, and now we are a club."),
+]
 # Instagram nalog, npr. "atvoffroad.app". Dok je None, link se ne prikazuje.
 INSTAGRAM = "atvoffroad.rs"
 # Forma za prijavu testera upisuje u bazu (RPC tester_signup). Dok je False, ostaju mejl i Instagram.
@@ -116,6 +120,8 @@ T = {
   privacy="politika-privatnosti/", privacy_l="Politika privatnosti", delete="brisanje-naloga/", delete_l="Brisanje naloga i podataka",
   n_kicker="Šta je novo", n_h2="Nova <em>verzija 1.4</em>",
   n_lead="Sređen profil, izmene koje se pamte same, promena šifre u aplikaciji i oznake uloga.", n_link="Sve novosti",
+  d_id="prijatelji", d_kicker="Klubovi, servisi, iznajmljivanje", d_h2="Prijatelji <em>sajta</em>",
+  d_you="Tvoj klub ovde?", d_you_p="Imaš klub, servis ili iznajmljuješ kvadove? Piši nam i dodaćemo tvoj logo i link, besplatno.", d_cta="Piši nam", d_subj="Prijatelji sajta",
   q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
   faq=[("Kada izlazi na Google Play?","Čim prođe test sa vozačima. Do tada je možeš dobiti pre svih, ako se prijaviš kao tester."),
        ("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
@@ -191,6 +197,8 @@ T = {
   privacy="../politika-privatnosti/en/", privacy_l="Privacy policy", delete="delete-account/", delete_l="Delete your account and data",
   n_kicker="What's new", n_h2="New: <em>version 1.4</em>",
   n_lead="A tidier profile, changes that save themselves, password change in the app and role badges.", n_link="All updates",
+  d_id="friends", d_kicker="Clubs, workshops, rentals", d_h2="Friends of the <em>site</em>",
+  d_you="Your club here?", d_you_p="Do you run a club, a workshop or a quad rental? Write to us and we will add your logo and link, free of charge.", d_cta="Write to us", d_subj="Friends of the site",
   q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",
   faq=[("When does it launch on Google Play?","As soon as testing with riders is done. Until then you can get it early by signing up as a tester."),
        ("Is the app free?","Yes. No ads and no subscription."),
@@ -374,6 +382,10 @@ def index(t):
   </div>
 </section>
 '''
+    def friend(n, logo, url, *opis):
+        name = f'<a href="{url}">{n}</a>' if url else n
+        return f'<article class="card friend spot"><img src="{up}assets/prijatelji/{logo}" alt="" width="112" height="112" loading="lazy"><div><h3>{name}</h3><p>{opis[L == "en"]}</p></div></article>'
+    friends = "".join(friend(*p) for p in PRIJATELJI)
     faq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t["faq"])
     news = t["news_path"].replace("en/", "") if L == "en" else t["news_path"]
     html = head(t, t["base"], t["title"], t["desc"], up, extra) + "\n" + header(t, up, t["home"], t["other"], t["nav"]) + f'''
@@ -467,6 +479,14 @@ def index(t):
     <div class="label">{t["q_kicker"]}</div>
     <h2>{t["q_h2"]}</h2>
     {faq}
+  </div>
+</section>
+
+<section id="{t["d_id"]}" class="alt">
+  <div class="wrap">
+    <div class="label">{t["d_kicker"]}</div>
+    <h2>{t["d_h2"]}</h2>
+    <div class="friends">{friends}<article class="card friend spot"><div><h3>{t["d_you"]}</h3><p>{t["d_you_p"]}</p><a class="btn btn-ghost" href="mailto:{MAIL}?subject={quote(t["d_subj"])}">{ic("mail")}{t["d_cta"]}</a></div></article></div>
   </div>
 </section>
 

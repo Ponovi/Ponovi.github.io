@@ -28,6 +28,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 - Deo „Ture drugih vozača” na početnoj (`assets/zajednica.js`) sam se pojavi kad ima bar 10 javnih tura.
 - Uslovi korišćenja se prave iz `_izvor/uslovi.py` (isti generator ih pokreće).
 - Izjave testera: lista `IZJAVE` u `_izvor/gen.py`. Odeljak „Šta kažu vozači” se pojavi tek kad lista nije prazna. Samo prave izjave, uz pristanak vozača.
+- Prijatelji sajta: lista `PRIJATELJI` u `_izvor/gen.py`, a logo ide u `assets/prijatelji/`. Samo ko je pristao da bude na sajtu.
 - Preuzimanje i strane za linkove se prave iz `_izvor/strane.py` (isti generator ih pokreće).
 - Nova verzija APK-a: zameni `atv-offroad.apk` u korenu, podigni `APP_VERSION` u `_izvor/gen.py`, prekopiraj `changelog.json` i pokreni generator.
 - `.well-known/assetlinks.json` sadrži otisak ključa kojim je APK potpisan. Bez njega linkovi rute otvaraju sajt umesto aplikacije.
