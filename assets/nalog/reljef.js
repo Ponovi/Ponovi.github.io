@@ -57,6 +57,15 @@ export async function paintRelief(canvas, x0, y0, w) {
   return { lo, hi };
 }
 
+// Slika se crta tek kad priđe ekranu, da se visine ne preuzimaju za sve odjednom.
+const seen = new IntersectionObserver((list) => {
+  for (const e of list) if (e.isIntersecting) { seen.unobserve(e.target); e.target.draw(); }
+}, { rootMargin: '300px' });
+export function lazyPicture(canvas, track, color) {
+  canvas.draw = () => routePicture(canvas, track, color);
+  seen.observe(canvas);
+}
+
 // Slika jedne ture: reljef, staza u boji težine, zelen početak i beo kraj.
 export async function routePicture(canvas, track, color) {
   const pts = track.map(world), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);

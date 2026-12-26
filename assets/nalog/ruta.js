@@ -3,14 +3,13 @@ import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
-import { ago, avatar, DIFF, downloadGpx, el, failBox, loginForm, nameOf, num, pinMark } from './ui.js';
+import { ago, avatar, DIFF, downloadGpx, el, failBox, hours, loginForm, nameOf, num, pinMark } from './ui.js';
 import { drawLine, ends, makeMap, place } from './mapa.js';
 import { photoPopup, placePhoto } from './slike.js';
 
 const box = document.getElementById('ruta'), intro = document.getElementById('uvod');
 const id = new URLSearchParams(location.search).get('id') || '';
 
-const hours = (sec) => { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
 const stat = (value, label, color) => { const b = el('b', {}, value); if (color) b.style.color = color; return el('div', {}, b, el('span', {}, label)); };
 
 function elevation(track, ele) {
