@@ -39,7 +39,7 @@ const EN = {
   'Gorivo / Pumpa': 'Fuel', 'Prodavnica / Piće': 'Shop / Drinks', 'Vulkanizer / Servis': 'Tyres / Service', 'Izvor / Pijaća voda': 'Spring / Drinking water',
   'Rampa / Privatno': 'Gate / Private', 'Vitlo / Hard uspon': 'Winch / Hard climb', 'Hram / Crkva': 'Church', 'Parking / Istovar': 'Parking / Unloading',
   'Isti e-mail i šifra kao u aplikaciji.': 'The same email and password as in the app.',
-  'Voženih tura: {n}, ukupno {km} km': 'Rides: {n}, {km} km in total', 'Moje rute': 'My routes', 'Ubaci GPX': 'Import GPX', 'Nacrtaj rutu': 'Draw a route',
+  'km voženo': 'km ridden', 'broj vožnji': 'rides', 'Mapa mojih ruta': 'Map of my routes', 'Vidi zajednica: {name}': 'Community can see it: {name}', 'Moje rute': 'My routes', 'Ubaci GPX': 'Import GPX', 'Nacrtaj rutu': 'Draw a route',
   'Ruta koju ovde nacrtaš ili ubaciš stiže u telefon kad sledeći put otvoriš aplikaciju.': 'A route you draw or import here reaches your phone the next time you open the app.',
   'Još nemaš ruta u oblaku. Snimi vožnju u aplikaciji, ubaci GPX ili nacrtaj rutu.': 'No routes in the cloud yet. Record a ride in the app, import a GPX or draw a route.',
   'Vidi zajednica': 'Community can see it', 'Vidim samo ja': 'Only I can see it', 'Uvezena, samo za tebe': 'Imported, only for you',

@@ -17,6 +17,7 @@ export function el(tag, props = {}, ...kids) {
   return e;
 }
 export const num = (n, d = 1) => Number(n || 0).toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
+export const hours = (sec) => { const m = Math.max(1, Math.round(sec / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
 export const nameOf = (p) => p.note || p.kind || (PIN_TYPES[p.type] || PIN_TYPES.vidikovac).label;
 // Ikonica tačke za spisak, ista kao na mapi. Crtež je iz našeg koda, ne iz podataka vozača.
 export function pinMark(p) {

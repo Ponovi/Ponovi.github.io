@@ -86,10 +86,13 @@ async function rest(path, opt = {}) {
 
 const q = encodeURIComponent;
 const mine = () => 'user_id=eq.' + q(currentUser()?.id || '');
-export const myProfile = async () => (await rest(`profiles?id=eq.${q(currentUser()?.id || '')}&select=nickname,avatar`))[0] || {};
+export const myProfile = async () => (await rest(`profiles?id=eq.${q(currentUser()?.id || '')}&select=nickname,avatar,atv_model`))[0] || {};
 // 'admin', 'mod' ili null. Samo za prikaz: svaku admin funkciju baza proverava ponovo.
 export const myRole = () => rest('rpc/my_role', { method: 'POST', body: {} });
-export const myRoutes = () => rest(`routes?${mine()}&select=id,name,distance_km,visibility,created_at,createdAt:payload->>createdAt,imported:payload->imported&order=created_at.desc`);
+export const myRoutes = () => rest(`routes?${mine()}&select=id,name,difficulty,distance_km,duration_sec,elevation_gain,visibility,created_at,movingSec:payload->movingSec,createdAt:payload->>createdAt,imported:payload->imported&order=created_at.desc`);
+// Putanje su velike, pa stižu posle spiska.
+// shortcut: najviše 60 putanja; vozač sa više ruta za starije vidi spisak bez sličice.
+export const myTracks = () => rest(`routes?${mine()}&select=id,track:payload->track&order=created_at.desc&limit=60`);
 export const myRoute = async (id) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=payload,visibility`))[0] || null;
 export const publicRoute = async (id) => (await rest(`public_routes?id=eq.${q(id)}&select=public_payload`))[0]?.public_payload || null;
 // shortcut: cele putanje 60 ruta (preporučene, pa najnovije); kad ih bude više desetina, spisak treba da nosi skraćene putanje.

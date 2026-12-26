@@ -4,22 +4,16 @@ import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, officialPins, publicRoutes } from './api.js';
 import { ago, avatar, DIFF, el, failBox, loginForm, nameOf, num } from './ui.js';
 import { drawLine, makeMap, place, RELIEF_URL } from './mapa.js';
-import { routePicture } from './reljef.js';
+import { lazyPicture } from './reljef.js';
 import { photoPopup } from './slike.js';
 
 const box = document.getElementById('rute'), { up } = box.dataset;
 let filter = 'all';
 
-// Slika se crta tek kad kartica priđe ekranu, da se visine ne preuzimaju za sve odjednom.
-const seen = new IntersectionObserver((list) => {
-  for (const e of list) if (e.isIntersecting) { seen.unobserve(e.target); e.target.draw(); }
-}, { rootMargin: '300px' });
-
 function card(r, onFocus) {
   const [diff, color] = DIFF[r.difficulty], nick = r.author || t('Vozač'), photos = r.pins.filter((p) => p.photo).length;
   const pic = el('canvas', { width: 720, height: 450, 'aria-hidden': 'true' });
-  pic.draw = () => routePicture(pic, r.track, color);
-  seen.observe(pic);
+  lazyPicture(pic, r.track, color);
   const d = el('span', {}, t(diff)); d.style.color = color;
   return el('li', { onmouseenter: () => onFocus(r.id), onmouseleave: () => onFocus(null), onfocusin: () => onFocus(r.id), onfocusout: () => onFocus(null) },
     el('a', { class: 'n-card', href: `${up}r/?id=${encodeURIComponent(r.id)}` }, pic,
