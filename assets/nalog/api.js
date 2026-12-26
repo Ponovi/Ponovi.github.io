@@ -84,6 +84,14 @@ async function rest(path, opt = {}) {
   return data;
 }
 
+// Gost (bez prijave) čita samo ono što baza daje svima: open_routes, open_pin_album i zvanične tačke.
+async function guest(path, opt) {
+  const { r, data } = await send('/rest/v1/' + path, opt);
+  if (!r.ok) { console.error('Server:', r.status, data); throw new Error(t('Nešto nije uspelo. Probaj ponovo.')); }
+  return data;
+}
+const rpc = (name, body) => [`rpc/${name}`, { method: 'POST', body }];
+
 const q = encodeURIComponent;
 const mine = () => 'user_id=eq.' + q(currentUser()?.id || '');
 export const myProfile = async () => (await rest(`profiles?id=eq.${q(currentUser()?.id || '')}&select=nickname,avatar,atv_model`))[0] || {};
@@ -94,13 +102,13 @@ export const myRoutes = () => rest(`routes?${mine()}&select=id,name,difficulty,d
 // shortcut: najviše 60 putanja; vozač sa više ruta za starije vidi spisak bez sličice.
 export const myTracks = () => rest(`routes?${mine()}&select=id,track:payload->track&order=created_at.desc&limit=60`);
 export const myRoute = async (id) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=payload,visibility`))[0] || null;
-export const publicRoute = async (id) => (await rest(`public_routes?id=eq.${q(id)}&select=public_payload`))[0]?.public_payload || null;
+export const publicRoute = async (id) => (await (currentUser() ? rest(`public_routes?id=eq.${q(id)}&select=public_payload`) : guest(...rpc('open_routes', { p_id: id }))))[0]?.public_payload || null;
 // shortcut: cele putanje 60 ruta (preporučene, pa najnovije); kad ih bude više desetina, spisak treba da nosi skraćene putanje.
-export const publicRoutes = () => rest('public_routes?select=id,public_payload&order=public_payload->recommended.desc.nullslast,created_at.desc&limit=60');
+export const publicRoutes = () => (currentUser() ? rest('public_routes?select=id,public_payload&order=public_payload->recommended.desc.nullslast,created_at.desc&limit=60') : guest(...rpc('open_routes', {})));
 // Album uz tačku (JPEG data URL, najviše 3). Baza proverava da li je tačka deo javne rute.
-export const pinAlbum = (route, pin) => rest('rpc/pin_album', { method: 'POST', body: { p_route: route, p_pin: pin } });
-export const officialAlbum = (pin) => rest('rpc/global_pin_album', { method: 'POST', body: { p_pin: pin } });
-export const officialPins = () => rest('global_pins?select=id,type,kind,note,lat,lon,photo&limit=2000');
+export const pinAlbum = (route, pin) => (currentUser() ? rest : guest)(...rpc(currentUser() ? 'pin_album' : 'open_pin_album', { p_route: route, p_pin: pin }));
+export const officialAlbum = (pin) => guest(...rpc('global_pin_album', { p_pin: pin }));
+export const officialPins = () => guest('global_pins?select=id,type,kind,note,lat,lon,photo&limit=2000');
 export const insertRoute = (row) => rest('routes', { method: 'POST', body: { ...row, user_id: currentUser().id }, headers: { Prefer: 'return=minimal' } });
 export const updateRoute = async (id, row) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=visibility`, { method: 'PATCH', body: row, headers: { Prefer: 'return=representation' } }))[0];
 export const deleteRoute = (id) => rest(`routes?${mine()}&id=eq.${q(id)}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });

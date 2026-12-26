@@ -24,7 +24,7 @@ async function saveNew(route) {
 
 async function setPublic(r, on) {
   if (on && !(await confirmBox({ title: t('Objaviti rutu?'), ok: t('Objavi'), body: [
-    t('Rutu „{name}” će videti svi prijavljeni vozači. Sa početka i kraja se skida po 200 m, da se ne vidi gde živiš. Objavom prihvataš', { name: r.name }) + ' ',
+    t('Rutu „{name}” će videti svako, i na sajtu bez prijave. Sa početka i kraja se skida po 200 m, da se ne vidi gde živiš. Objavom prihvataš', { name: r.name }) + ' ',
     el('a', { href: rules, target: '_blank', rel: 'noopener' }, t('pravila zajednice')), '.'] }))) return;
   const payload = (await myRoute(r.id))?.payload;
   if (!payload) throw new Error(t('Nešto nije uspelo. Probaj ponovo.'));

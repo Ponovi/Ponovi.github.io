@@ -63,7 +63,7 @@ TRAILS = {
 </tbody></table>
 <p>Vozač i putnik nose zakopčanu homologovanu kacigu, osim kad vozilo ima ugrađenu kabinu.</p>'''),
    ("Kako da nađeš stazu", '''<ol>
-<li><strong>Pogledaj Zajednicu u aplikaciji.</strong> Vozači objavljuju rute koje su stvarno prošli, sa dužinom, usponom i težinom. „Najbliže meni” ih ređa po udaljenosti.</li>
+<li><strong>Pogledaj Zajednicu u aplikaciji.</strong> Vozači objavljuju rute koje su stvarno prošli, sa dužinom, usponom i težinom. „Najbliže meni” ih ređa po udaljenosti. Ture otvorene za sve su i na sajtu, u <a href="../rute/">Rutama zajednice</a>.</li>
 <li><strong>Proveri da li je prohodna.</strong> Uz rutu stoji poslednja ocena vozača: prohodno ili nije, i kog dana.</li>
 <li><strong>Pogledaj pinove.</strong> Blato, rampa, izvor i opasna mesta su označeni na ruti.</li>
 <li><strong>Skini mapu pre polaska.</strong> U brdima često nema signala, a offline mapa radi i bez njega.</li>
@@ -106,7 +106,7 @@ TRAILS = {
 </tbody></table>
 <p>The rider and passenger wear a fastened, approved helmet, unless the vehicle has a built-in cabin.</p>'''),
    ("How to find a trail", '''<ol>
-<li><strong>Look in the app's Community.</strong> Riders publish routes they actually rode, with distance, climb and difficulty. “Nearest to me” sorts them by distance.</li>
+<li><strong>Look in the app's Community.</strong> Riders publish routes they actually rode, with distance, climb and difficulty. “Nearest to me” sorts them by distance. Rides open to everyone are also on the website, in <a href="../routes/">Community routes</a>.</li>
 <li><strong>Check that it is passable.</strong> Each route shows the latest rider report: passable or not, and on which day.</li>
 <li><strong>Look at the pins.</strong> Mud, gates, springs and dangerous spots are marked on the route.</li>
 <li><strong>Download the map first.</strong> There is often no signal in the hills, and the offline map works without it.</li>
@@ -228,13 +228,13 @@ CHECKED = "2026-12-26"  # dan poslednje prave izmene sadržaja, ne objave
 # Link koji aplikacija deli: /soba/?k=<kod>. Strana ne prikazuje ništa o sobi.
 OPEN = {"soba/": ("Grupna vožnja", "Group ride", "Drugar te zove u sobu za grupnu vožnju. Otvori je u aplikaciji ATV Offroad.", "A friend invited you to a group ride room. Open it in the ATV Offroad app.")}
 
-# Moj nalog i ruta (/r/?id=<ruta>): sadržaj crta assets/nalog/*.js posle prijave; bez nje se o ruti ne vidi ništa.
+# Moj nalog i ruta (/r/?id=<ruta>): sadržaj crta assets/nalog/*.js. Javnu rutu vidi svako, privatnu samo vlasnik posle prijave.
 ACC = {"sr": dict(title="Moj nalog – ATV Offroad", desc="Tvoje rute iz aplikacije ATV Offroad: pregled na mapi, GPX, crtanje i objava.", rules="politika-privatnosti/#pravila"),
        "en": dict(title="My account – ATV Offroad", desc="Your ATV Offroad routes: view on the map, GPX, drawing and publishing.", rules="politika-privatnosti/en/#rules")}
-LIST = {"sr": dict(path="rute/", title="Rute zajednice – ATV Offroad", desc="Javne ture koje su vozači snimili i objavili u aplikaciji ATV Offroad.",
-          h1="Rute zajednice", lead="Ture koje su vozači snimili i objavili. Pogledaj ih ovde, a vozi ih iz aplikacije."),
-        "en": dict(path="en/routes/", title="Community routes – ATV Offroad", desc="Public rides that riders recorded and published in the ATV Offroad app.",
-          h1="Community routes", lead="Rides that riders recorded and published. Browse them here, ride them from the app.")}
+LIST = {"sr": dict(path="rute/", title="Kvad rute na mapi – ture vozača | ATV Offroad", desc="Kvad rute koje su vozači snimili i objavili, na jednoj mapi: dužina, uspon, težina i slike mesta. Preuzmi GPX bez prijave.",
+          h1="Rute zajednice", lead="Kvad ture koje su vozači snimili i objavili. Pogledaj dužinu, uspon, težinu i slike mesta, preuzmi GPX ili otvori turu u aplikaciji. Nalog ti ne treba."),
+        "en": dict(path="en/routes/", title="ATV routes on the map – rider tracks | ATV Offroad", desc="ATV routes recorded and published by riders, on one map: length, climb, difficulty and photos of places. Download the GPX without signing in.",
+          h1="Community routes", lead="ATV rides that riders recorded and published. See length, climb, difficulty and photos of places, download the GPX or open the ride in the app. No account needed.")}
 NOJS = '<noscript><p class="n-empty">Za ovu stranu uključi JavaScript. / This page needs JavaScript.</p></noscript>'
 INTENT = r'''<script>
 // Android otvara link pravo u aplikaciji; dugme to radi i kad je link otvoren u pregledaču.
@@ -361,7 +361,7 @@ def community(L, t, g):
     p = LIST[L]; path = p["path"]; up = "../" * path.count("/"); t["_up"] = up
     alts = (LIST["sr"]["path"], LIST["en"]["path"]); other = up + alts[1 if L == "sr" else 0]; home = up + t["base"]
     foot = [(home + h if not h.startswith(("mailto:", "../")) else (up + h[3:] if h.startswith("../") else h), l) for h, l in t["foot"]]
-    _save(g["ROOT"], path, g["head"](t, path, p["title"], p["desc"], up, '<meta name="robots" content="noindex">\n' + _assets(up, g), alts) + "\n" + g["header"](t, up, home, other, []) + f'''
+    _save(g["ROOT"], path, g["head"](t, path, p["title"], p["desc"], up, _assets(up, g), alts) + "\n" + g["header"](t, up, home, other, []) + f'''
 <main id="glavno" class="n-page"><div id="rute-uvod"><h1>{p["h1"]}</h1><p class="n-lead">{p["lead"]}</p></div>
 <div id="rute" data-up="{up}"></div>{NOJS}</main>
 {TOAST}
@@ -399,7 +399,7 @@ function jezik(l){{try{{localStorage.setItem('atv_jezik',l)}}catch(e){{}}locatio
 <main class="n-page">
 <div id="uvod">
 <h1><span class="samo-sr">Ruta za tebe</span><span class="samo-en">A route for you</span></h1>
-<p class="lead"><span class="samo-sr">Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad, ili se prijavi i pogledaj je ovde.</span><span class="samo-en">A friend sent you a route. Open it in the ATV Offroad app, or sign in and view it here.</span></p>
+<p class="lead"><span class="samo-sr">Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad, ili je pogledaj ovde ako je javna.</span><span class="samo-en">A friend sent you a route. Open it in the ATV Offroad app, or view it here if it is public.</span></p>
 <div class="cta"><a class="btn btn-play" id="otvori" href="../preuzmi/"><span class="samo-sr">Otvori u aplikaciji</span><span class="samo-en">Open in the app</span></a>
 <a class="btn btn-ghost samo-sr" href="../preuzmi/">Nemam aplikaciju</a><a class="btn btn-ghost samo-en" href="../en/download/">Get the app</a></div>
 </div>
