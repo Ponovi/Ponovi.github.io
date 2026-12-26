@@ -3,7 +3,7 @@ import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
-import { ago, avatar, DIFF, downloadGpx, el, failBox, hours, loginForm, nameOf, num, pinMark } from './ui.js';
+import { ago, avatar, DIFF, downloadGpx, el, failBox, hours, kostur, loginForm, nameOf, num, pinMark } from './ui.js';
 import { drawLine, ends, makeMap, place } from './mapa.js';
 import { photoPopup, placePhoto } from './slike.js';
 
@@ -72,7 +72,7 @@ function login() {
 }
 async function load() {
   if (!/^[\w-]{1,64}$/.test(id)) return gone();
-  box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
+  box.replaceChildren(kostur('ruta'));
   try {
     // Svoju rutu vlasnik vidi celu, i kad je privatna; tuđu samo iz Zajednice (skraćen javni zapis).
     const [own, open] = await Promise.all([currentUser() && myRoute(id), publicRoute(id)]), pub = own?.visibility === 'private' ? null : open;

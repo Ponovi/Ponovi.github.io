@@ -11,7 +11,8 @@
 .n-page>div>.n-note{margin-top:20px}
 .n-empty{padding:40px 0;color:#d4d4d8;display:grid;gap:14px;justify-items:start}
 .n-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.n-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid #3a3a42;background:transparent;color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s}
+.n-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid #3a3a42;background:transparent;color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s,transform .2s}
+.n-btn:active:not(:disabled){transform:scale(.96);transition-duration:.08s}
 .n-btn:hover{border-color:#5b5b66;background:rgba(255,255,255,.04)}
 .n-btn.main{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:700}
 .n-btn.main:hover{background:#fbbf24}
@@ -149,4 +150,12 @@
 .leaflet-container .leaflet-control-layers-list{padding:0}
 .n-photo{position:relative}.n-photo span{position:absolute;right:8px;bottom:8px;padding:2px 9px;border-radius:9px;background:rgba(9,9,11,.75);color:#fff;font-weight:700}
 .n-whole .n-row strong{flex:1;min-width:0;overflow-wrap:anywhere}
+/* sivi obrisi dok stižu podaci (kostur u ui.js) */
+.k{display:block;border-radius:10px;background:#212127}
+.k-page{animation:disanje 1.4s ease-in-out infinite alternate}
+.k-page canvas,.k-page .n-map{background:#212127}
+#ruta .k-page{margin-top:28px}
+.k-page .n-card{pointer-events:none}
+@keyframes disanje{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.n-btn:active:not(:disabled){transform:none}.k-page{animation:none}}
 button.lang{background:none;border-radius:10px;cursor:pointer}
