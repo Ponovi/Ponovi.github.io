@@ -1,6 +1,6 @@
 # Strane „Preuzmi”, „Staze za kvad” i kratke strane za linkove rute i sobe (sr i en). Pokreće ga gen.py.
 # Strane za link (r/, soba/) otvara telefon bez aplikacije; sa aplikacijom link ide pravo u nju (App Links).
-import os, re
+import hashlib, json, os, re
 
 APK = "atv-offroad.apk"
 
@@ -128,15 +128,35 @@ if (/Android/i.test(navigator.userAgent)) document.getElementById('otvori').href
 TOAST = '<div id="javi" class="n-toast" role="status"></div>'
 
 
-def preload(root, name, up):
-    """Svi moduli strane odmah: inače pregledač tek iz jednog fajla saznaje za sledeći, pa čeka u četiri kruga."""
+def modules(root, f):
+    """Svi moduli koje fajl f uvozi, i oni posredni, sa verzijom u adresi. Bez verzije pregledač posle objave
+    meša nov fajl sa starim iz keša (važi 10 minuta), uvoz pukne i strana ostane prazna."""
     seen = []
     def walk(f):
         for d in re.findall(r"^import [^;]*?from '(\.[^']+)'", open(os.path.join(root, f), encoding="utf-8").read(), re.M):
             d = os.path.normpath(os.path.join(os.path.dirname(f), d))
             if d not in seen: seen.append(d); walk(d)
-    walk(f"assets/nalog/{name}.js")
-    return '<link rel="preconnect" href="https://wsqmrljxrkhwsvngzzvx.supabase.co" crossorigin>\n' + "\n".join(f'<link rel="modulepreload" href="{up}{d}">' for d in seen)
+    walk(f)
+    return {d: d + "?v=" + hashlib.sha1(open(os.path.join(root, d), "rb").read()).hexdigest()[:8] for d in seen}
+
+
+def importmap(mods, up):
+    # Mora da stoji pre svih modulepreload i module oznaka.
+    return '<script type="importmap">' + json.dumps({"imports": {up + d: up + v for d, v in mods.items()}}) + "</script>"
+
+
+def preload(root, name, up):
+    """Svi moduli strane odmah: inače pregledač tek iz jednog fajla saznaje za sledeći, pa čeka u četiri kruga."""
+    mods = modules(root, f"assets/nalog/{name}.js")
+    return importmap(mods, up) + '\n<link rel="preconnect" href="https://wsqmrljxrkhwsvngzzvx.supabase.co" crossorigin>\n' + "\n".join(f'<link rel="modulepreload" href="{up}{v}">' for v in mods.values())
+
+
+def admin(root):
+    """admin/index.html se piše ručno; generator u njemu osvežava samo spisak verzija."""
+    fp = os.path.join(root, "admin/index.html"); h = open(fp, encoding="utf-8").read()
+    h, n = re.subn(r'<script type="importmap">.*?</script>', lambda _: importmap(modules(root, "admin/index.html"), "../"), h)
+    assert n == 1, "admin/index.html nema importmap"
+    open(fp, "w", encoding="utf-8").write(h)
 
 def _save(root, path, html):
     d = os.path.join(root, path); os.makedirs(d, exist_ok=True)

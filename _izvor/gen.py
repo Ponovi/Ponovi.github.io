@@ -629,7 +629,7 @@ for f in ("brisanje-naloga/index.html", "en/delete-account/index.html", "politik
 
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from uslovi import terms
-from strane import pages, open_pages, account, community, route_page
+from strane import pages, open_pages, account, admin, community, route_page
 # GPX, privatnost javne rute i avatari su isti kod kao u aplikaciji: kopira se kad je atv-mapa pored ovog repoa.
 import shutil
 _APP = os.path.join(os.path.dirname(ROOT), "atv-mapa", "src")
@@ -648,7 +648,7 @@ if os.path.isdir(_APP):
     _head = "// Pravi _izvor/gen.py iz atv-mapa/src/%s: ne menjaj ovde.\n"
     open(os.path.join(ROOT, "assets/app/pinovi.js"), "w", encoding="utf-8").write(_head % "constants.js" + "import { t } from './i18n.js';\n" + _c.rstrip() + "\n")
     open(os.path.join(ROOT, "assets/app/ikonice.js"), "w", encoding="utf-8").write(_head % "map/icons.js" + _i)
-open_pages(ROOT, V("sajt.css")); route_page(globals())
+open_pages(ROOT, V("sajt.css")); route_page(globals()); admin(ROOT)
 for L in ("sr", "en"):
     pages(L, dict(T[L]), lambda p: "../" * p.count("/"), globals())
     account(L, dict(T[L]), globals()); community(L, dict(T[L]), globals())
