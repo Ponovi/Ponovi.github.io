@@ -4,7 +4,7 @@ import { parseGpx, routeFromParsedGpx } from '../app/services/gpx.js';
 import { buildFullPayload, buildPublicPayload } from '../app/services/cloudPayload.js';
 import { distanceM, trackLengthM } from '../app/utils/geo.js';
 import { newId } from '../app/utils/id.js';
-import { currentUser, deleteRoute, insertRoute, myProfile, myRoute, myRoutes, signOut, updateRoute } from './api.js';
+import { currentUser, deleteRoute, insertRoute, myProfile, myRole, myRoute, myRoutes, signOut, updateRoute } from './api.js';
 import { avatar, busy, confirmBox, downloadGpx, el, failBox, loginForm, num, toast } from './ui.js';
 import { dot, drawLine, makeMap } from './mapa.js';
 
@@ -59,13 +59,14 @@ async function importGpx(input) {
   toast(t('Ruta „{name}” je sačuvana.', { name: route.name })); await load();
 }
 
-function list(profile, routes) {
+function list(profile, routes, role) {
   const own = routes.filter((r) => r.imported !== true), nick = profile.nickname || t('Vozač');
   const file = el('input', { type: 'file', accept: '.gpx,application/gpx+xml', hidden: true, onchange: () => busy(gpx, () => importGpx(file)) });
   const gpx = el('button', { type: 'button', class: 'n-btn', onclick: () => file.click() }, t('Ubaci GPX'));
   box.replaceChildren(
     el('div', { class: 'n-me' }, avatar(profile.avatar, nick), el('div', {}, el('h1', {}, nick),
       el('p', { class: 'n-mute' }, t('Voženih tura: {n}, ukupno {km} km', { n: own.length, km: num(own.reduce((a, r) => a + Number(r.distance_km || 0), 0), 0) }))),
+    role === 'admin' && el('a', { class: 'n-btn adm', href: `${up}admin/` }, 'Admin panel'),
     el('button', { type: 'button', class: 'n-btn', onclick: async () => { await signOut(); load(); } }, t('Odjavi se'))),
     el('div', { class: 'n-head' }, el('h2', {}, t('Moje rute')), el('div', { class: 'n-row' }, el('a', { class: 'n-btn', href: `${up}${LANG === 'en' ? 'en/routes/' : 'rute/'}` }, t('Rute zajednice')), file, gpx, el('button', { type: 'button', class: 'n-btn main', onclick: draw }, t('Nacrtaj rutu')))),
     routes.length ? el('ul', { class: 'n-list' }, ...routes.map(row)) : el('p', { class: 'n-empty' }, t('Još nemaš ruta u oblaku. Snimi vožnju u aplikaciji, ubaci GPX ili nacrtaj rutu.')),
@@ -113,7 +114,7 @@ function login() {
 async function load() {
   if (!currentUser()) return login();
   if (!box.querySelector('.n-list')) box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
-  try { const [p, r] = await Promise.all([myProfile(), myRoutes()]); list(p, r); }
+  try { const [p, r, role] = await Promise.all([myProfile(), myRoutes(), myRole().catch(() => null)]); list(p, r, role); }
   catch (e) { if (e.expired) login(); else box.replaceChildren(failBox(e, load)); }
 }
 load();

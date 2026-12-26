@@ -58,7 +58,7 @@ export async function signOut() {
 const expired = () => Object.assign(new Error(t('Prijava je istekla. Prijavi se ponovo.')), { expired: true });
 // Jedan jezičak osvežava prijavu, ostali čekaju i uzimaju njegovu (kod za osvežavanje važi jednom).
 const alone = (fn) => (navigator.locks ? navigator.locks.request('atv_nalog', fn) : fn());
-async function token(old) {
+export async function token(old) {
   const fresh = (s) => s && s.access !== old && s.exp - Date.now() > 60000;
   if (!session()) throw expired();
   if (!fresh(session())) await alone(async () => {
@@ -87,6 +87,8 @@ async function rest(path, opt = {}) {
 const q = encodeURIComponent;
 const mine = () => 'user_id=eq.' + q(currentUser()?.id || '');
 export const myProfile = async () => (await rest(`profiles?id=eq.${q(currentUser()?.id || '')}&select=nickname,avatar`))[0] || {};
+// 'admin', 'mod' ili null. Samo za prikaz: svaku admin funkciju baza proverava ponovo.
+export const myRole = () => rest('rpc/my_role', { method: 'POST', body: {} });
 export const myRoutes = () => rest(`routes?${mine()}&select=id,name,distance_km,visibility,created_at,createdAt:payload->>createdAt,imported:payload->imported&order=created_at.desc`);
 export const myRoute = async (id) => (await rest(`routes?${mine()}&id=eq.${q(id)}&select=payload,visibility`))[0] || null;
 export const publicRoute = async (id) => (await rest(`public_routes?id=eq.${q(id)}&select=public_payload`))[0]?.public_payload || null;

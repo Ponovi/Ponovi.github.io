@@ -15,20 +15,22 @@ const Relief = L.GridLayer.extend({ createTile({ x, y, z }, done) {
   return c;
 } });
 
-export function makeMap(box, opt = {}) {
+// base je naziv sloja koji je uključen na početku.
+export function makeMap(box, { base = 'Cyclo', ...opt } = {}) {
   const map = L.map(box, { scrollWheelZoom: false, ...opt });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/', end = '/MapServer/tile/{z}/{y}/{x}';
-  // Isti redosled i nazivi kao u aplikaciji; prva je uključena. Reljef postoji samo na sajtu, pa je poslednji.
-  L.control.layers({
-    [t('Cyclo')]: L.tileLayer(cyclo, { maxZoom: 17, attribution: OSM + ' · CyclOSM' }).addTo(map),
+  // Isti redosled i nazivi kao u aplikaciji; prva je uključena ako base ne kaže drugačije. Reljef postoji samo na sajtu, pa je poslednji.
+  const layers = {
+    [t('Cyclo')]: L.tileLayer(cyclo, { maxZoom: 17, attribution: OSM + ' · CyclOSM' }),
     [t('Noć')]: L.tileLayer(cyclo, { maxZoom: 17, className: 'n-dark', attribution: OSM + ' · CyclOSM' }),
     [t('Topo')]: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: OSM + ' · SRTM · © OpenTopoMap (CC-BY-SA)' }),
     [t('Hibrid')]: L.layerGroup([
       L.tileLayer(`${esri}World_Imagery${end}`, { maxZoom: 17, attribution: 'Esri, Maxar, Earthstar Geographics' }),
       L.tileLayer(`${esri}Reference/World_Transportation${end}`, { maxZoom: 17 })]),
     [t('Reljef')]: new Relief({ maxZoom: 17, attribution: RELIEF }),
-  }).addTo(map);
+  };
+  layers[t(base)].addTo(map); L.control.layers(layers).addTo(map);
   map.once('click focus', () => map.scrollWheelZoom.enable()); // točkić miša pomera stranu dok mapa nije izabrana
   return map;
 }
@@ -36,7 +38,8 @@ export function drawLine(map, track, color = '#f5a524', onClick, label) {
   const base = L.polyline(track, { color: '#09090b', weight: 9, opacity: 0.75, interactive: !!onClick }).addTo(map);
   const line = L.polyline(track, { color, weight: 4.5, interactive: !!onClick }).addTo(map);
   if (onClick) for (const l of [base, line]) l.on('click', onClick).bindTooltip(Object.assign(document.createElement('span'), { textContent: label }), { sticky: true });
-  return { set: (p) => { base.setLatLngs(p); line.setLatLngs(p); }, bounds: () => line.getBounds(), remove: () => { base.remove(); line.remove(); },
+  return { set: (p) => { base.setLatLngs(p); line.setLatLngs(p); }, bounds: () => line.getBounds(),
+    label: (text, at) => line.unbindTooltip().bindTooltip(Object.assign(document.createElement('span'), { textContent: text }), { permanent: true, direction: 'top', className: 'rname' }).openTooltip(at), remove: () => { base.remove(); line.remove(); },
     fade: (on) => { base.setStyle({ opacity: on ? 0.2 : 0.75 }); line.setStyle({ opacity: on ? 0.3 : 1 }); } };
 }
 // Tačka sa istom ikonicom kao u aplikaciji; official = zvanična (zvezdica).
