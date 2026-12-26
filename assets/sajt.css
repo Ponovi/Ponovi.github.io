@@ -46,7 +46,7 @@ p{margin:0 0 12px}
 .nav .lang{font-family:var(--mono);font-size:13px;color:var(--ink);border:1px solid var(--line);margin-left:6px;padding:9px 12px}
 .nav .acct{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;margin-left:6px}
 .nav .acct .i{width:18px;height:18px}
-@media(max-width:760px){.nav a:not(.lang,.acct){display:none}}
+@media(max-width:900px){.nav a:not(.lang,.acct){display:none}}
 @media(max-width:400px){.nav .acct{font-size:14px;padding:10px 6px}.top .wrap{gap:8px}}
 
 /* ikonice i dugmad */
