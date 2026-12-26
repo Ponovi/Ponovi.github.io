@@ -27,6 +27,7 @@ const AUTH_ERR = {
   invalid_credentials: 'E-mail ili šifra nisu ispravni.', email_not_confirmed: 'Nalog još nije potvrđen. Upiši kod iz e-maila.',
   otp_expired: 'Kod nije ispravan ili je istekao. Zatraži novi.', same_password: 'Nova šifra mora biti drugačija od stare.',
   weak_password: 'Šifra je preslaba ili je već procurila na internetu. Izaberi drugu.', user_already_exists: 'Nalog sa ovim e-mailom već postoji. Prijavi se ili zatraži novu šifru.',
+  mfa_verification_failed: 'Kod nije ispravan. Sačekaj sledeći u aplikaciji za kodove.', mfa_challenge_expired: 'Kod nije ispravan. Sačekaj sledeći u aplikaciji za kodove.',
   email_address_invalid: 'Upiši ispravnu e-mail adresu.', validation_failed: 'Upiši ispravnu e-mail adresu.',
 };
 async function auth(path, body, opt = {}) {
@@ -36,7 +37,34 @@ async function auth(path, body, opt = {}) {
   throw Object.assign(new Error(t(r.status === 429 ? 'Previše pokušaja. Sačekaj malo pa probaj ponovo.' : AUTH_ERR[code] || 'Nešto nije uspelo. Probaj ponovo.')), { code });
 }
 
-export const signIn = async (email, password) => save(await auth('token?grant_type=password', { email, password }));
+// Potvrda u dva koraka: posle šifre se prijava NE čuva dok ne stigne i kod iz aplikacije za kodove (greška 'mfa').
+let half = null;
+const verified = (user) => (user?.factors || []).find((f) => f.status === 'verified');
+function enter(d) {
+  const f = verified(d.user);
+  if (!f) return save(d);
+  half = { access: d.access_token, factor: f.id };
+  throw Object.assign(new Error(t('Upiši kod iz aplikacije za kodove.')), { code: 'mfa' });
+}
+async function checkCode(factor, code, access) {
+  const { id } = await auth(`factors/${factor}/challenge`, {}, { token: access });
+  save(await auth(`factors/${factor}/verify`, { challenge_id: id, code: code.replace(/\D/g, '') }, { token: access }));
+}
+export async function confirmSecondStep(code) { await checkCode(half.factor, code, half.access); half = null; }
+
+// Uključivanje i isključivanje potvrde (samo admin strana). Server traži kod i za isključivanje i za novu šifru.
+const factors = async () => (await auth('user', undefined, { method: 'GET', token: await token() })).factors || [];
+export const hasSecondStep = async () => !!verified({ factors: await factors() });
+export async function startSecondStep() {
+  for (const f of await factors()) if (f.status !== 'verified') await removeFactor(f.id); // ostatak prekinutog podešavanja
+  const d = await auth('factors', { factor_type: 'totp', friendly_name: 'admin', issuer: 'ATV Offroad' }, { token: await token() });
+  return { id: d.id, svg: d.totp.qr_code, key: d.totp.secret };
+}
+export const finishSecondStep = async (id, code) => checkCode(id, code, await token());
+const removeFactor = async (id) => auth('factors/' + id, undefined, { method: 'DELETE', token: await token() });
+export async function stopSecondStep() { for (const f of await factors()) await removeFactor(f.id); }
+
+export const signIn = async (email, password) => enter(await auth('token?grant_type=password', { email, password }));
 // atv_model je prazan da baza ne upiše podrazumevano vozilo: vozač ga bira u aplikaciji.
 export async function signUp(email, password, nickname) {
   const d = await auth('signup', { email, password, data: { nickname, atv_model: '' } });
@@ -46,7 +74,7 @@ export async function signUp(email, password, nickname) {
 export const resendCode = (email) => auth('resend', { type: 'signup', email });
 export const sendResetCode = (email) => auth('recover', { email });
 // Tačan kod odmah prijavljuje i važi jednom.
-export const verifyCode = async (type, email, token) => save(await auth('verify', { type, email, token }));
+export const verifyCode = async (type, email, token) => enter(await auth('verify', { type, email, token }));
 export const setPassword = async (password) => auth('user', { password }, { method: 'PUT', token: await token() });
 
 export async function signOut() {
