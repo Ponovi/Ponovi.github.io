@@ -76,7 +76,7 @@ T = {
            ("Instaliraj i vozi","Aplikacija još nije na Google Play-u, pa telefon jednom traži dozvolu za instalaciju. Na strani za preuzimanje piše kako.")],
   t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail: \nTelefon (model): \nŠta vozim: \n",
   f_email="Tvoj Gmail", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
-  f_send="Prijavi me", f_sending="Šaljem…", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši e-mailom.",
+  f_send="Prijavi me", f_sending="Šaljem…", f_sent="Poslato", f_mail_bad="Upiši celu adresu, npr. ime@gmail.com", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši e-mailom.",
   f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije e-mailom ili porukom:",
   t_cta="Prijavi se e-mailom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti za rani pristup:", share_ok="Link je kopiran.", t_note="Prvi krug testiranja ima ograničen broj mesta. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
   insta_l="Instagram",
@@ -151,7 +151,7 @@ T = {
            ("Install and ride","The app is not on Google Play yet, so your phone asks once for permission to install it. The download page shows how.")],
   t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail: \nPhone (model): \nWhat I ride: \n",
   f_email="Your Gmail", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
-  f_send="Sign me up", f_sending="Sending…", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
+  f_send="Sign me up", f_sending="Sending…", f_sent="Sent", f_mail_bad="Enter the full address, e.g. name@gmail.com", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
   f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
   t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up for early access too:", share_ok="Link copied.", t_note="The first testing round has a limited number of places. If you know someone who rides, send them this page.",
   insta_l="Instagram",
@@ -340,11 +340,11 @@ def index(t):
     steps = "".join(f'<li class="spot"><b>{i}</b><div><strong>{a}</strong><span>{b}</span></div></li>' for i, (a, b) in enumerate(t["t_steps"], 1))
     mailto = f'mailto:{MAIL}?subject={quote(t["t_mail_subject"])}&amp;body={quote(t["t_mail_body"])}'
     ig_btn = f'<a class="btn btn-ghost" href="https://ig.me/m/{INSTAGRAM}">{ic("insta")}{t["t_ig"]}</a>' if INSTAGRAM else ""
-    form = f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}">
-      <label class="f-email"><span>{t["f_email"]}</span><input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ime@gmail.com"></label>
+    form = f'''<form class="prijava" data-url="{SUPA_URL}" data-key="{SUPA_KEY}" data-lang="{L}" data-ok="{t["f_ok"]}" data-err="{t["f_err"]}" data-sending="{t["f_sending"]}" data-sent="{t["f_sent"]}">
+      <label class="f-email"><span>{t["f_email"]}</span><input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" pattern=".+@.+\\..+" title="{t["f_mail_bad"]}" placeholder="ime@gmail.com"></label>
       <label><span>{t["f_phone"]} <i>{t["f_opt"]}</i></span><input name="phone" maxlength="60" placeholder="Samsung A54"></label>
       <label><span>{t["f_vehicle"]} <i>{t["f_opt"]}</i></span><input name="vehicle" maxlength="60" placeholder="CFMOTO CForce 625"></label>
-      <button class="btn btn-play" type="submit">{ic("check")}<span>{t["f_send"]}</span></button>
+      <button class="btn btn-play" type="submit">{ic("mail")}<span>{t["f_send"]}</span></button>
       <p class="f-msg" role="status" aria-live="polite"></p>
       <p class="muted f-note">{t["f_privacy"]}</p>
     </form>

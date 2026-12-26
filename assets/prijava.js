@@ -4,10 +4,12 @@
   if (f) {
     const msg = f.querySelector('.f-msg'), btn = f.querySelector('button'), txt = btn.querySelector('span');
     const label = txt.textContent;
+    const state = (cls, text) => { btn.classList.remove('radi', 'gotovo'); if (cls) btn.classList.add(cls); txt.textContent = text; btn.disabled = !!cls; };
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(f);
-      btn.disabled = true; txt.textContent = f.dataset.sending; msg.textContent = ''; msg.className = 'f-msg';
+      btn.style.minWidth = btn.offsetWidth + 'px'; // kraći natpis ne sme da pomeri polja
+      state('radi', f.dataset.sending); msg.textContent = ''; msg.className = 'f-msg';
       try {
         const r = await fetch(f.dataset.url + '/rest/v1/rpc/tester_signup', {
           method: 'POST',
@@ -17,10 +19,10 @@
         if (!r.ok) throw new Error(r.status);
         msg.textContent = f.dataset.ok; msg.classList.add('ok');
         f.reset();
+        state('gotovo', f.dataset.sent); setTimeout(state, 2500, '', label);
       } catch {
         msg.textContent = f.dataset.err; msg.classList.add('err');
-      } finally {
-        btn.disabled = false; txt.textContent = label;
+        state('', label);
       }
     });
   }

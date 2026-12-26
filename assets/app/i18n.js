@@ -10,7 +10,7 @@ const EN = {
   'Nalog sa ovim e-mailom već postoji. Prijavi se ili zatraži novu šifru.': 'An account with this email already exists. Sign in or request a new password.',
   'Upiši ispravnu e-mail adresu.': 'Enter a valid email address.',
   'Zaboravio sam šifru': 'Forgot password', 'Nova šifra': 'New password', 'Upiši e-mail naloga. Poslaćemo ti kod za novu šifru.': 'Enter your account email. We will send you a code for a new password.',
-  'Pošalji kod': 'Send code', 'Šaljem...': 'Sending...', 'Nazad na prijavu': 'Back to sign in', 'Pošalji kod ponovo': 'Send a new code', 'Poslali smo nov kod. Važi samo poslednji.': 'New code sent. Only the latest one works.',
+  'Pošalji kod': 'Send code', 'Šaljem...': 'Sending...', 'Gotovo': 'Done', 'Upiši celu adresu, npr. ime@gmail.com': 'Enter the full address, e.g. name@gmail.com', 'Nazad na prijavu': 'Back to sign in', 'Pošalji kod ponovo': 'Send a new code', 'Poslali smo nov kod. Važi samo poslednji.': 'New code sent. Only the latest one works.',
   'Potvrdi nalog': 'Confirm account', 'Kod iz e-maila': 'Code from the email', 'Proveravam...': 'Checking...', 'Sačuvaj novu šifru': 'Save new password',
   'Poslali smo kod od 6 cifara na {email}. Proveri i spam.': 'We sent a 6-digit code to {email}. Check your spam folder too.',
   'Ako postoji nalog za {email}, stigao je kod od 6 cifara. Proveri i spam.': 'If there is an account for {email}, a 6-digit code is on its way. Check your spam folder too.',

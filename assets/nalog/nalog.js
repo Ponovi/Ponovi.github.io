@@ -5,7 +5,7 @@ import { buildFullPayload, buildPublicPayload } from '../app/services/cloudPaylo
 import { distanceM, trackLengthM } from '../app/utils/geo.js';
 import { newId } from '../app/utils/id.js';
 import { currentUser, deleteRoute, insertRoute, myProfile, myRole, myRoute, myRoutes, myTracks, signOut, updateRoute } from './api.js';
-import { avatar, busy, confirmBox, DIFF, downloadGpx, el, failBox, hours, loginForm, num, toast } from './ui.js';
+import { avatar, busy, confirmBox, DIFF, downloadGpx, el, failBox, hours, kostur, loginForm, num, toast } from './ui.js';
 import { dot, drawLine, makeMap } from './mapa.js';
 import { lazyPicture } from './reljef.js';
 
@@ -150,7 +150,7 @@ function login() {
 }
 async function load() {
   if (!currentUser()) return login();
-  if (!box.querySelector('.n-list')) box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
+  if (!box.querySelector('.n-me')) box.replaceChildren(kostur('nalog'));
   try { const [p, r, role] = await Promise.all([myProfile(), myRoutes(), myRole().catch(() => null)]); list(p, r, role); }
   catch (e) { if (e.expired) login(); else box.replaceChildren(failBox(e, load)); }
 }

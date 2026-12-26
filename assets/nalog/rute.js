@@ -2,7 +2,7 @@
 import { t } from '../app/i18n.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { officialPins, publicRoutes } from './api.js';
-import { ago, avatar, DIFF, el, failBox, nameOf, num } from './ui.js';
+import { ago, avatar, DIFF, el, failBox, kostur, nameOf, num } from './ui.js';
 import { drawLine, makeMap, place, RELIEF_URL } from './mapa.js';
 import { lazyPicture } from './reljef.js';
 import { photoPopup } from './slike.js';
@@ -52,7 +52,7 @@ function clean({ id, public_payload: p }) {
   return r && { ...r, check: p.check, recommended: p.recommended === true };
 }
 async function load() {
-  box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
+  box.replaceChildren(kostur('rute'));
   try { show((await publicRoutes()).map(clean).filter(Boolean)); }
   // Istekla prijava je već obrisana, pa drugi pokušaj ide kao gost.
   catch (e) { if (e.expired) load(); else box.replaceChildren(failBox(e, load)); }

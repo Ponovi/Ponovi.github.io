@@ -10,6 +10,7 @@
   --ink:#f4f4f5; --mute:#a1a1aa; --amber:#f59e0b; --amber-ink:#1a1206; --red:#ef4444; --green:#22c55e;
   --head:"Saira Condensed","Inter",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,monospace;
+  --kvacica:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -52,7 +53,7 @@ p{margin:0 0 12px}
 
 /* ikonice i dugmad */
 .i{width:20px;height:20px;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:16px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:16px;font-family:inherit;font-weight:700;text-decoration:none;font-size:16px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
 .btn .i{width:22px;height:22px}
 .btn-play{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:var(--amber-ink);box-shadow:0 10px 30px -8px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,255,255,.45)}
 .btn-play:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(245,158,11,.7),inset 0 1px 0 rgba(255,255,255,.45)}
@@ -61,6 +62,22 @@ p{margin:0 0 12px}
 .btn-ghost{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:#52525b;background:rgba(255,255,255,.05)}
 .btn-ghost .i{width:18px;height:18px}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+/* dugme za slanje: .radi se vrti dok server ne odgovori, .gotovo pokaže kvačicu (prijava.js, nalog/ui.js) */
+.radi>.i,.gotovo>.i{display:none}
+.radi::before,.gotovo::before{content:"";flex:none;width:20px;height:20px}
+.radi::before{border:2.5px solid;border-right-color:transparent;border-radius:50%;animation:vrti .7s linear infinite}
+.gotovo::before{background:currentColor;-webkit-mask:var(--kvacica) center/contain no-repeat;mask:var(--kvacica) center/contain no-repeat;animation:iskoci .25s ease-out}
+.btn.gotovo,.n-btn.main.gotovo{background:#1f7a4a;border-color:#1f7a4a;color:#fff;opacity:1;box-shadow:none}
+@keyframes vrti{to{transform:rotate(1turn)}}
+@keyframes iskoci{from{opacity:0;transform:scale(.4)}}
+/* e-mail polje: zelena kvačica čim je adresa cela, crven okvir tek kad se polje napusti */
+label:has(>input[type=email]){position:relative}
+label>input[type=email]{padding-right:48px!important}
+label:has(>input[type=email])::after{content:"";position:absolute;right:16px;bottom:16px;width:20px;height:20px;background:#4ade80;-webkit-mask:var(--kvacica) center/contain no-repeat;mask:var(--kvacica) center/contain no-repeat;opacity:0;transform:scale(.4);transition:opacity .15s,transform .2s ease-out;pointer-events:none}
+label:has(>input[type=email]:valid)::after{opacity:1;transform:none}
+label>input[type=email]:user-invalid{border-color:#f87171}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}.radi::before,.gotovo::before{animation:none}}
 
 /* topografija */
 .topo{position:absolute;inset:0;background:url(topo-hero.svg) center/cover no-repeat;opacity:.22;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 80%)}
