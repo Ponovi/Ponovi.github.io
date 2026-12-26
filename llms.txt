@@ -16,6 +16,7 @@
 - [Aplikacija za kvad](https://atvoffroad.rs/aplikacija-za-kvad/): šta aplikacija radi i kako da počneš
 - [Staze za kvad u Srbiji](https://atvoffroad.rs/staze-za-kvad/): gde smeš da voziš, dozvola, Kopaonik, Zlatibor, Tara i Fruška gora
 - [GPX ruta za kvad](https://atvoffroad.rs/gpx-ruta-za-kvad/): kako da otvoriš i pošalješ rutu
+- [Rute zajednice](https://atvoffroad.rs/rute/): javne kvad ture vozača na mapi, bez prijave, sa GPX preuzimanjem
 - [Šta je novo](https://atvoffroad.rs/novosti/): izmene po verzijama
 - [Politika privatnosti](https://atvoffroad.rs/politika-privatnosti/)
 
@@ -25,5 +26,6 @@
 - [ATV GPS app](https://atvoffroad.rs/en/atv-gps-app/): what the app does and how to start
 - [ATV trails in Serbia](https://atvoffroad.rs/en/atv-trails-serbia/): where you can ride, licence, Kopaonik, Zlatibor, Tara and Fruška gora
 - [GPX routes for ATVs](https://atvoffroad.rs/en/gpx-atv-routes/): how to open and share a route
+- [Community routes](https://atvoffroad.rs/en/routes/): public rider ATV routes on a map, no sign-in, with GPX download
 - [What's new](https://atvoffroad.rs/en/whats-new/): changes by version
 - [Press kit](https://atvoffroad.rs/en/press-kit/): logo, screenshots and description

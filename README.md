@@ -10,12 +10,12 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 | Staze za kvad (tekst za pretragu) | `staze-za-kvad/`, `en/atv-trails-serbia/` |
 | Aplikacija za kvad i GPX ruta (tekstovi za pretragu) | `aplikacija-za-kvad/`, `gpx-ruta-za-kvad/`, `en/atv-gps-app/`, `en/gpx-atv-routes/` |
 | Kratak opis sajta za AI, piše se ručno | `llms.txt` |
-| Linkovi iz aplikacije (noindex); `r/` posle prijave prikazuje rutu na mapi | `r/`, `soba/` |
+| Linkovi iz aplikacije (noindex); `r/` prikazuje javnu rutu svima, a privatnu samo vlasniku | `r/`, `soba/` |
 | Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |
 | Uslovi korišćenja | `uslovi-koriscenja/`, `en/terms/` |
 | Moj nalog (prijava, registracija, nova šifra, rute, GPX, crtanje; noindex) | `nalog/`, `en/account/` |
-| Rute zajednice: javne ture na mapi i kao slike, uz prijavu (noindex) | `rute/`, `en/routes/` |
+| Rute zajednice: javne ture na mapi i kao slike, bez prijave (baza: `open_routes`; tabela `private.routes_members_only` drži rute koje gost ne vidi) | `rute/`, `en/routes/` |
 | Admin (skrivena, noindex) | `admin/` |
 
 Čist HTML i CSS, bez builda. GitHub objavi svaku izmenu za minut.

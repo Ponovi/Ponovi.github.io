@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Community routes – ATV Offroad</title>
-<meta name="description" content="Public rides that riders recorded and published in the ATV Offroad app.">
+<title>ATV routes on the map – rider tracks | ATV Offroad</title>
+<meta name="description" content="ATV routes recorded and published by riders, on one map: length, climb, difficulty and photos of places. Download the GPX without signing in.">
 <link rel="canonical" href="https://atvoffroad.rs/en/routes/">
 <link rel="alternate" hreflang="sr" href="https://atvoffroad.rs/rute/">
 <link rel="alternate" hreflang="en" href="https://atvoffroad.rs/en/routes/">
@@ -17,8 +17,8 @@
 <meta property="og:site_name" content="ATV Offroad">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sr_RS">
-<meta property="og:title" content="Community routes">
-<meta property="og:description" content="Public rides that riders recorded and published in the ATV Offroad app.">
+<meta property="og:title" content="ATV routes on the map – rider tracks | ATV Offroad">
+<meta property="og:description" content="ATV routes recorded and published by riders, on one map: length, climb, difficulty and photos of places. Download the GPX without signing in.">
 <meta property="og:image" content="https://atvoffroad.rs/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,6 @@
 <meta property="og:url" content="https://atvoffroad.rs/en/routes/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://atvoffroad.rs/assets/og-en.jpg">
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="../../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="../../assets/nalog/nalog.css?v=c45250d0">
 <script defer src="../../assets/leaflet/leaflet.js"></script>
@@ -41,16 +40,16 @@
     <nav class="nav" aria-label="Main menu"><a class="acct" href="../../en/account/"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My account</a><a class="lang" href="../../rute/" hreflang="sr" lang="sr">SR</a></nav>
   </div>
 </header>
-<main id="glavno" class="n-page"><div id="rute-uvod"><h1>Community routes</h1><p class="n-lead">Rides that riders recorded and published. Browse them here, ride them from the app.</p></div>
+<main id="glavno" class="n-page"><div id="rute-uvod"><h1>Community routes</h1><p class="n-lead">ATV rides that riders recorded and published. See length, climb, difficulty and photos of places, download the GPX or open the ride in the app. No account needed.</p></div>
 <div id="rute" data-up="../../"></div><noscript><p class="n-empty">Za ovu stranu uključi JavaScript. / This page needs JavaScript.</p></noscript></main>
 <div id="javi" class="n-toast" role="status"></div>
-<script type="importmap">{"imports": {"../../assets/app/i18n.js": "../../assets/app/i18n.js?v=d3a9e62c", "../../assets/app/utils/sanitize.js": "../../assets/app/utils/sanitize.js?v=9e9f3cb9", "../../assets/app/utils/geo.js": "../../assets/app/utils/geo.js?v=3f01f4dd", "../../assets/app/utils/avatars.js": "../../assets/app/utils/avatars.js?v=f317e104", "../../assets/nalog/api.js": "../../assets/nalog/api.js?v=d9ef2f5a", "../../assets/nalog/ui.js": "../../assets/nalog/ui.js?v=bc107591", "../../assets/app/pinovi.js": "../../assets/app/pinovi.js?v=7f23047d", "../../assets/app/services/gpx.js": "../../assets/app/services/gpx.js?v=eedbc87e", "../../assets/app/utils/elevation.js": "../../assets/app/utils/elevation.js?v=33da2b3d", "../../assets/app/utils/id.js": "../../assets/app/utils/id.js?v=1b311ba9", "../../assets/nalog/mapa.js": "../../assets/nalog/mapa.js?v=3c09401e", "../../assets/app/ikonice.js": "../../assets/app/ikonice.js?v=aaee71d8", "../../assets/nalog/reljef.js": "../../assets/nalog/reljef.js?v=3ea53aab", "../../assets/nalog/slike.js": "../../assets/nalog/slike.js?v=2158da9b"}}</script>
+<script type="importmap">{"imports": {"../../assets/app/i18n.js": "../../assets/app/i18n.js?v=7bf1d347", "../../assets/app/utils/sanitize.js": "../../assets/app/utils/sanitize.js?v=9e9f3cb9", "../../assets/app/utils/geo.js": "../../assets/app/utils/geo.js?v=3f01f4dd", "../../assets/app/utils/avatars.js": "../../assets/app/utils/avatars.js?v=f317e104", "../../assets/nalog/api.js": "../../assets/nalog/api.js?v=08836d91", "../../assets/nalog/ui.js": "../../assets/nalog/ui.js?v=bc107591", "../../assets/app/pinovi.js": "../../assets/app/pinovi.js?v=7f23047d", "../../assets/app/services/gpx.js": "../../assets/app/services/gpx.js?v=eedbc87e", "../../assets/app/utils/elevation.js": "../../assets/app/utils/elevation.js?v=33da2b3d", "../../assets/app/utils/id.js": "../../assets/app/utils/id.js?v=1b311ba9", "../../assets/nalog/mapa.js": "../../assets/nalog/mapa.js?v=3c09401e", "../../assets/app/ikonice.js": "../../assets/app/ikonice.js?v=aaee71d8", "../../assets/nalog/reljef.js": "../../assets/nalog/reljef.js?v=3ea53aab", "../../assets/nalog/slike.js": "../../assets/nalog/slike.js?v=2158da9b"}}</script>
 <link rel="preconnect" href="https://wsqmrljxrkhwsvngzzvx.supabase.co" crossorigin>
-<link rel="modulepreload" href="../../assets/app/i18n.js?v=d3a9e62c">
+<link rel="modulepreload" href="../../assets/app/i18n.js?v=7bf1d347">
 <link rel="modulepreload" href="../../assets/app/utils/sanitize.js?v=9e9f3cb9">
 <link rel="modulepreload" href="../../assets/app/utils/geo.js?v=3f01f4dd">
 <link rel="modulepreload" href="../../assets/app/utils/avatars.js?v=f317e104">
-<link rel="modulepreload" href="../../assets/nalog/api.js?v=d9ef2f5a">
+<link rel="modulepreload" href="../../assets/nalog/api.js?v=08836d91">
 <link rel="modulepreload" href="../../assets/nalog/ui.js?v=bc107591">
 <link rel="modulepreload" href="../../assets/app/pinovi.js?v=7f23047d">
 <link rel="modulepreload" href="../../assets/app/services/gpx.js?v=eedbc87e">
@@ -60,7 +59,7 @@
 <link rel="modulepreload" href="../../assets/app/ikonice.js?v=aaee71d8">
 <link rel="modulepreload" href="../../assets/nalog/reljef.js?v=3ea53aab">
 <link rel="modulepreload" href="../../assets/nalog/slike.js?v=2158da9b">
-<script type="module" src="../../assets/nalog/rute.js?v=c9e10b06"></script>
+<script type="module" src="../../assets/nalog/rute.js?v=512e2515"></script>
 <footer>
   <div class="wrap foot">
     <a class="brand" href="../../en/" aria-label="ATV Offroad, home"><img src="../../assets/logo.svg" alt="" width="34" height="34" loading="lazy">ATV <b>OFFROAD</b></a>

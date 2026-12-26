@@ -1,8 +1,8 @@
-// Strana „Rute zajednice”: sve javne ture na jednoj mapi i kao kartice sa slikom. Samo za prijavljene.
+// Strana „Rute zajednice”: sve javne ture na jednoj mapi i kao kartice sa slikom. Vidi ih svako, i bez prijave.
 import { t } from '../app/i18n.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
-import { currentUser, officialPins, publicRoutes } from './api.js';
-import { ago, avatar, DIFF, el, failBox, loginForm, nameOf, num } from './ui.js';
+import { officialPins, publicRoutes } from './api.js';
+import { ago, avatar, DIFF, el, failBox, nameOf, num } from './ui.js';
 import { drawLine, makeMap, place, RELIEF_URL } from './mapa.js';
 import { lazyPicture } from './reljef.js';
 import { photoPopup } from './slike.js';
@@ -51,13 +51,10 @@ function clean({ id, public_payload: p }) {
   const r = p && sanitizeRoute({ ...p, id }, { imported: false });
   return r && { ...r, check: p.check, recommended: p.recommended === true };
 }
-function login() {
-  box.replaceChildren(loginForm(t('Prijavi se da vidiš rute'), t('Rute vide samo prijavljeni vozači. Isti e-mail i šifra kao u aplikaciji.'), load));
-}
 async function load() {
-  if (!currentUser()) return login();
   box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
   try { show((await publicRoutes()).map(clean).filter(Boolean)); }
-  catch (e) { if (e.expired) login(); else box.replaceChildren(failBox(e, load)); }
+  // Istekla prijava je već obrisana, pa drugi pokušaj ide kao gost.
+  catch (e) { if (e.expired) load(); else box.replaceChildren(failBox(e, load)); }
 }
 load();

@@ -1,4 +1,4 @@
-// Strana /r/?id=<ruta>: bez prijave nudi aplikaciju i prijavu, sa prijavom prikazuje rutu na mapi.
+// Strana /r/?id=<ruta>: javnu rutu vidi svako. Ko nije prijavljen, a ruta nije otvorena za sve, dobija prijavu.
 import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
@@ -68,17 +68,17 @@ function gone() {
   box.replaceChildren(el('div', { class: 'n-empty' }, el('h2', {}, t('Ove rute više nema u Zajednici')), el('p', {}, t('Vlasnik ju je sklonio, ili link nije ceo.'))));
 }
 function login() {
-  box.replaceChildren(loginForm(t('Prijavi se da vidiš rutu na mapi'), t('Rute vide samo prijavljeni vozači. Isti e-mail i šifra kao u aplikaciji.'), load));
+  box.replaceChildren(loginForm(t('Prijavi se da vidiš rutu na mapi'), t('Ova ruta nije otvorena za sve, ili je više nema. Isti e-mail i šifra kao u aplikaciji.'), load));
 }
 async function load() {
   if (!/^[\w-]{1,64}$/.test(id)) return gone();
-  if (!currentUser()) return login();
   box.replaceChildren(el('p', { class: 'n-empty', role: 'status' }, t('Učitavam...')));
   try {
     // Svoju rutu vlasnik vidi celu, i kad je privatna; tuđu samo iz Zajednice (skraćen javni zapis).
-    const [own, open] = await Promise.all([myRoute(id), publicRoute(id)]), pub = own?.visibility === 'private' ? null : open;
+    const [own, open] = await Promise.all([currentUser() && myRoute(id), publicRoute(id)]), pub = own?.visibility === 'private' ? null : open;
     const raw = own?.payload ? { ...own.payload, author: pub?.author || own.payload.author, authorAvatar: pub?.authorAvatar || own.payload.authorAvatar } : pub;
-    if (raw) show(raw, pub || {}); else gone();
-  } catch (e) { if (e.expired) login(); else box.replaceChildren(failBox(e, load)); }
+    if (raw) show(raw, pub || {}); else if (currentUser()) gone(); else login();
+  } catch (e) { if (e.expired) load(); // istekla prijava je već obrisana, pa drugi pokušaj ide kao gost
+    else box.replaceChildren(failBox(e, load)); }
 }
 load();
