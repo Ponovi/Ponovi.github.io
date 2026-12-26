@@ -8,6 +8,8 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 | Šta je novo | `novosti/`, `en/whats-new/` |
 | Preuzimanje APK-a | `preuzmi/`, `en/download/` |
 | Staze za kvad (tekst za pretragu) | `staze-za-kvad/`, `en/atv-trails-serbia/` |
+| Aplikacija za kvad i GPX ruta (tekstovi za pretragu) | `aplikacija-za-kvad/`, `gpx-ruta-za-kvad/`, `en/atv-gps-app/`, `en/gpx-atv-routes/` |
+| Kratak opis sajta za AI, piše se ručno | `llms.txt` |
 | Linkovi iz aplikacije (noindex); `r/` posle prijave prikazuje rutu na mapi | `r/`, `soba/` |
 | Politika privatnosti | `politika-privatnosti/`, `politika-privatnosti/en/` |
 | Brisanje naloga (link za Google Play) | `brisanje-naloga/`, `en/delete-account/` |

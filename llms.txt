@@ -1,0 +1,29 @@
+# ATV Offroad
+
+> ATV Offroad je besplatna Android aplikacija iz Srbije za vožnju kvadom, side-by-side-om i enduro motorom: offline mapa staza, snimanje vožnje, grupna vožnja uživo, SOS i servisna knjižica. ATV Offroad is a free Android trail map and GPS app for ATVs, side-by-sides and dirt bikes, made in Serbia.
+
+- Cena / Price: besplatno, bez reklama i pretplate / free, no ads, no subscription
+- Platforma / Platform: Android. Nema verzije za iPhone / no iPhone version
+- Status: u testiranju, još nije na Google Play-u; pristup preko prijave za testere / in testing, not on Google Play yet; access by tester sign-up
+- Jezici / Languages: srpski, engleski / Serbian, English
+- Bez interneta / Offline: snimanje, pinovi, SOS SMS, nazad na start i preuzeta mapa / recording, pins, SOS text, back to start and downloaded maps
+- Autor / Author: Jovan Janković, Replay Studio RS, Aranđelovac, Srbija
+- Kontakt / Contact: kontakt@atvoffroad.rs, https://www.instagram.com/atvoffroad.rs/
+
+## Srpski
+
+- [Početna](https://atvoffroad.rs/): funkcije, slike, prijava za testere i česta pitanja
+- [Aplikacija za kvad](https://atvoffroad.rs/aplikacija-za-kvad/): šta aplikacija radi i kako da počneš
+- [Staze za kvad u Srbiji](https://atvoffroad.rs/staze-za-kvad/): gde smeš da voziš, dozvola, Kopaonik, Zlatibor, Tara i Fruška gora
+- [GPX ruta za kvad](https://atvoffroad.rs/gpx-ruta-za-kvad/): kako da otvoriš i pošalješ rutu
+- [Šta je novo](https://atvoffroad.rs/novosti/): izmene po verzijama
+- [Politika privatnosti](https://atvoffroad.rs/politika-privatnosti/)
+
+## English
+
+- [Home](https://atvoffroad.rs/en/): features, screenshots, tester sign-up and FAQ
+- [ATV GPS app](https://atvoffroad.rs/en/atv-gps-app/): what the app does and how to start
+- [ATV trails in Serbia](https://atvoffroad.rs/en/atv-trails-serbia/): where you can ride, licence, Kopaonik, Zlatibor, Tara and Fruška gora
+- [GPX routes for ATVs](https://atvoffroad.rs/en/gpx-atv-routes/): how to open and share a route
+- [What's new](https://atvoffroad.rs/en/whats-new/): changes by version
+- [Press kit](https://atvoffroad.rs/en/press-kit/): logo, screenshots and description
