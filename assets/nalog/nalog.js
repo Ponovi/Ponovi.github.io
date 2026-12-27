@@ -1,7 +1,7 @@
 // Strana „Moj nalog”: moje rute iz oblaka, objava, GPX i crtanje rute.
 import { t, LANG, LOCALE } from '../app/i18n.js';
 import { parseGpx, routeFromParsedGpx } from '../app/services/gpx.js';
-import { buildFullPayload, buildPublicPayload } from '../app/services/cloudPayload.js';
+import { buildFullPayload, buildPublicPayload, isOwnGpx } from '../app/services/cloudPayload.js';
 import { distanceM, trackLengthM } from '../app/utils/geo.js';
 import { newId } from '../app/utils/id.js';
 import { currentUser, deleteRoute, insertRoute, myProfile, myRole, myRoute, myRoutes, myTracks, signOut, updateRoute } from './api.js';
@@ -15,7 +15,7 @@ const tracks = new Map(); // putanje po id-u, da ih promena vidljivosti ne preuz
 let dirty = false; // nacrtane tačke koje nisu sačuvane
 addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
 
-// Uvezena i nacrtana ruta je uvek privatna: u Zajednicu idu samo rute koje je vozač stvarno vozio.
+// Nova ruta je privatna. Uvezen GPX vozač posle može da objavi uz potvrdu, a nacrtana ruta ostaje privatna.
 async function saveNew(route) {
   const full = { ...buildFullPayload({ ...route, updatedAt: new Date().toISOString() }), imported: true, visibility: 'private' };
   await insertRoute({ id: String(route.id), name: String(route.name).slice(0, 120), difficulty: route.difficulty, distance_km: full.distanceKm || 0,
@@ -23,16 +23,19 @@ async function saveNew(route) {
 }
 
 async function setPublic(r, on) {
-  if (on && !(await confirmBox({ title: t('Objaviti rutu?'), ok: t('Objavi'), body: [
+  const gpx = isOwnGpx(r);
+  if (on && !(await confirmBox({ title: t('Objaviti rutu?'), ok: t(gpx ? 'Potvrđujem i objavljujem' : 'Objavi'), body: [
+    gpx && el('strong', { class: 'n-own' }, t('Ovo je moja vožnja i staza je prohodna. U Zajednici će imati oznaku „Uvezena”.')),
     t('Rutu „{name}” će videti svako, i na sajtu bez prijave. Sa početka i kraja se skida po 200 m, da se ne vidi gde živiš. Objavom prihvataš', { name: r.name }) + ' ',
     el('a', { href: rules, target: '_blank', rel: 'noopener' }, t('pravila zajednice')), '.'] }))) return;
   const payload = (await myRoute(r.id))?.payload;
   if (!payload) throw new Error(t('Nešto nije uspelo. Probaj ponovo.'));
-  const pub = on ? buildPublicPayload({ ...payload, id: r.id }) : null;
+  const own = gpx ? { source: 'gpx' } : {}; // stariji uvozi nemaju oznaku
+  const pub = on ? buildPublicPayload({ ...payload, ...own, id: r.id }) : null;
   if (on && !pub) throw new Error(t('Ruta je prekratka za objavu, jer se sa oba kraja skida po 200 m.'));
   const visibility = on ? 'public' : 'private';
   // updatedAt: telefon pri sledećoj sinhronizaciji preuzima noviju verziju.
-  const saved = await updateRoute(r.id, { visibility, public_payload: pub, payload: { ...payload, visibility, updatedAt: new Date().toISOString() } });
+  const saved = await updateRoute(r.id, { visibility, public_payload: pub, payload: { ...payload, ...own, visibility, updatedAt: new Date().toISOString() } });
   if (!saved) throw new Error(t('Nešto nije uspelo. Probaj ponovo.'));
   if (on && saved.visibility !== 'public') throw new Error(t('Objava nije prošla: ruta je prijavljena ili ti je objavljivanje zabranjeno.'));
   toast(t(on ? 'Ruta je objavljena u Zajednici.' : 'Rutu sada vidiš samo ti.'));
@@ -44,7 +47,7 @@ const rideSec = (r) => Number(r.movingSec || r.duration_sec || 0);
 
 function row(r) {
   const date = new Date(r.createdAt || r.created_at), pub = r.visibility === 'public', [diff, color] = DIFF[r.difficulty] || DIFF.medium;
-  const vis = r.imported === true ? el('span', { class: 'n-only' }, t('Uvezena, samo za tebe'))
+  const vis = r.imported === true && !isOwnGpx(r) ? el('span', { class: 'n-only' }, t('Nacrtana, samo za tebe'))
     : el('button', { type: 'button', class: 'n-vis', role: 'switch', 'aria-checked': String(pub), 'aria-label': t('Vidi zajednica: {name}', { name: r.name }), onclick: (e) => busy(e.currentTarget, () => setPublic(r, !pub)) }, el('i', { 'aria-hidden': 'true' }), t(pub ? 'Vidi zajednica' : 'Vidim samo ja'));
   const d = el('span', {}, t(diff)); d.style.color = color;
   return el('li', { 'data-id': r.id }, el('a', { class: 'n-pic', href: routeUrl(r), tabindex: '-1', 'aria-hidden': 'true' }, el('canvas', { width: 480, height: 300 })),
