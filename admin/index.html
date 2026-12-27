@@ -97,7 +97,7 @@
 .wait{display:flex;flex-direction:column}
 .wait h2{flex:none;padding:16px 20px 8px}
 .todo{display:grid;gap:4px;padding:16px 20px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);transition:background-color .15s}
-.todo:first-child{border-top:0}.todo[hidden]{display:none}.todo:hover{background:rgba(255,255,255,.04)}
+.todo:first-child{border-top:0}.todo:hover{background:rgba(255,255,255,.04)}
 .todo b{font-size:15.5px;font-weight:600}.todo.bad b{color:#f87171}
 .todo .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .todo .go{font-weight:600;color:var(--amber)}
@@ -191,15 +191,6 @@ td .acts{justify-content:flex-end;flex-wrap:nowrap}
     <p class="msg" id="loginMsg" role="status"></p>
     <a class="back" href="../nalog/">Moj nalog</a>
   </form>
-<form class="login" id="code" hidden>
-    <h1>Kod</h1>
-    <p class="s">Upiši kod od 6 cifara iz aplikacije za kodove na telefonu.</p>
-    <label for="cIn">Kod</label>
-    <input id="cIn" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*(\d\s*){6}" maxlength="12" required>
-    <button class="b p" type="submit">Potvrdi</button>
-    <p class="msg" id="codeMsg" role="status"></p>
-    <button type="button" class="b" id="codeBack">Nazad na prijavu</button>
-  </form>
 
 <div class="shell" id="panel" hidden>
   <aside class="side">
@@ -217,7 +208,7 @@ td .acts{justify-content:flex-end;flex-wrap:nowrap}
     <div class="two">
       <section class="terrain" aria-label="Mapa javnih ruta"><div id="rmap"></div><p class="none" id="rNone" hidden>Još nema javnih ruta.</p>
         <div class="key"><span>Javna ruta</span><span class="bad">Prijavljena ili nije prohodna</span></div></section>
-      <section class="box wait"><h2>Čeka te</h2><div id="todo"></div><a class="todo" id="todoStep" href="#poruke" hidden><b>Potvrda u dva koraka nije uključena</b><div class="sub">Dok je nema, za ulaz u admin panel dovoljna je sama šifra.</div><span class="go">Uključi</span></a></section>
+      <section class="box wait"><h2>Čeka te</h2><div id="todo"></div></section>
     </div>
     <section class="kpis" id="kpis" aria-label="Brojevi"></section>
     <div class="two">
@@ -321,34 +312,16 @@ td .acts{justify-content:flex-end;flex-wrap:nowrap}
         <p class="msg" id="vMsg" role="status" style="margin:0"></p>
       </form>
     </section>
-    <section class="box" id="s-koraci">
-      <header><h2>Potvrda u dva koraka</h2><span class="note">Uz šifru se traži i kod iz aplikacije za kodove (npr. Google Authenticator). Važi na sajtu i u aplikaciji.</span></header>
-      <div class="frm">
-        <div class="row2" style="margin-top:0"><span id="kState">Učitavam…</span><button class="b" type="button" id="kBtn" hidden></button></div>
-        <form id="kForm" hidden>
-          <ol style="padding-left:20px;line-height:1.6">
-            <li>U aplikaciji za kodove dodaj nalog i skeniraj sliku. Ako si na istom telefonu, upiši ključ ispod nje.</li>
-            <li>Prepiši ključ na papir i skloni ga. Ako izgubiš telefon, na novom ga upišeš umesto skeniranja.</li>
-            <li>Upiši kod od 6 cifara koji aplikacija pokaže.</li>
-          </ol>
-          <img id="kQr" alt="QR kod za aplikaciju za kodove" width="200" height="200" style="background:#fff;padding:8px;border-radius:10px">
-          <p>Ključ: <code id="kKey" style="word-break:break-all;user-select:all"></code></p>
-          <div class="row2"><input id="kIn" inputmode="numeric" autocomplete="one-time-code" pattern="\s*(\d\s*){6}" maxlength="12" placeholder="Kod" aria-label="Kod" required>
-            <button class="b p" type="submit">Uključi</button></div>
-        </form>
-        <p class="msg" id="kMsg" role="status"></p>
-      </div>
-    </section>
     </div>
 
   </main>
 </div>
-<script type="importmap">{"imports": {"../assets/nalog/ui.js": "../assets/nalog/ui.js?v=ac0eba16", "../assets/app/i18n.js": "../assets/app/i18n.js?v=d1ed3ac4", "../assets/app/pinovi.js": "../assets/app/pinovi.js?v=7f23047d", "../assets/app/utils/avatars.js": "../assets/app/utils/avatars.js?v=f317e104", "../assets/app/services/gpx.js": "../assets/app/services/gpx.js?v=eedbc87e", "../assets/app/utils/geo.js": "../assets/app/utils/geo.js?v=3f01f4dd", "../assets/app/utils/elevation.js": "../assets/app/utils/elevation.js?v=33da2b3d", "../assets/app/utils/id.js": "../assets/app/utils/id.js?v=1b311ba9", "../assets/nalog/api.js": "../assets/nalog/api.js?v=985dc6d8"}}</script>
+<script type="importmap">{"imports": {"../assets/nalog/ui.js": "../assets/nalog/ui.js?v=76435c8f", "../assets/app/i18n.js": "../assets/app/i18n.js?v=3566209c", "../assets/app/pinovi.js": "../assets/app/pinovi.js?v=7f23047d", "../assets/app/utils/avatars.js": "../assets/app/utils/avatars.js?v=f317e104", "../assets/app/services/gpx.js": "../assets/app/services/gpx.js?v=eedbc87e", "../assets/app/utils/geo.js": "../assets/app/utils/geo.js?v=3f01f4dd", "../assets/app/utils/elevation.js": "../assets/app/utils/elevation.js?v=33da2b3d", "../assets/app/utils/id.js": "../assets/app/utils/id.js?v=1b311ba9", "../assets/nalog/api.js": "../assets/nalog/api.js?v=08836d91"}}</script>
 <script type="module">
 // Admin strana: ista prijava kao na strani „Moj nalog” (assets/nalog/api.js). Svaku funkciju baza ponovo proverava (is_admin),
 // pa bez admin naloga strana ne dobija ništa. Ključ ispod je javni (publishable), isti kao na početnoj.
 import { avatar } from '../assets/nalog/ui.js';
-import { confirmSecondStep, currentUser, finishSecondStep, hasSecondStep, myRole, publicRoutes, signIn, signOut, startSecondStep, stopSecondStep, token } from '../assets/nalog/api.js';
+import { currentUser, myRole, publicRoutes, signIn, signOut, token } from '../assets/nalog/api.js';
 
 const URL_ = 'https://wsqmrljxrkhwsvngzzvx.supabase.co', KEY = 'sb_publishable_Gpam7WuWKFyoCT9YifU9zQ_yMgaStXK';
 const $ = (id) => document.getElementById(id);
@@ -488,7 +461,7 @@ function emptyRow(tbody, cols, text) { const tr = el('tr'); const td = cell(tr, 
 function skeleton(tbody, cols) { tbody.replaceChildren(...[1, 2, 3].map(() => { const tr = el('tr'); for (let i = 0; i < cols; i++) cell(tr, el('div', 'sk')); return tr; })); }
 
 function showLogin(text) {
-  $('panel').hidden = $('code').hidden = true; $('login').hidden = false; msg('loginMsg', text, true);
+  $('panel').hidden = true; $('login').hidden = false; msg('loginMsg', text, true);
   
 }
 // Prijava važi za ceo sajt, pa nalog bez admin uloge ostaje prijavljen, samo ne vidi panel.
@@ -729,7 +702,7 @@ async function load() {
 function showPanel() {
   $('login').hidden = true; $('panel').hidden = false; findUsers();
   $('who').textContent = currentUser().email;
-  showTab(); load(); secondStep();
+  showTab(); load();
 }
 
 $('photosBtn').addEventListener('click', (e) => showPhotos(e.currentTarget));
@@ -738,52 +711,8 @@ $('login').addEventListener('submit', async (e) => {
   const d = new FormData(e.target), btn = e.target.querySelector('button');
   msg('loginMsg', 'Prijavljujem…'); btn.disabled = true;
   try { await signIn(d.get('email').trim(), d.get('password')); e.target.reset(); msg('loginMsg'); await enter();
-  } catch (err) {
-    if (err.code !== 'mfa') msg('loginMsg', err.message, true);
-    else { e.target.reset(); msg('loginMsg'); msg('codeMsg'); $('login').hidden = true; $('code').hidden = false; $('cIn').focus(); }
-  }
+  } catch (err) { msg('loginMsg', err.message, true); }
   finally { btn.disabled = false; }
-});
-$('code').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = e.target.querySelector('button');
-  msg('codeMsg', 'Proveravam…'); btn.disabled = true;
-  try { await confirmSecondStep($('cIn').value); $('code').hidden = true; await enter(); }
-  catch (err) { msg('codeMsg', err.message, true); }
-  finally { btn.disabled = false; $('cIn').value = ''; }
-});
-$('codeBack').addEventListener('click', () => showLogin());
-
-// Potvrda u dva koraka: uključuje se skeniranjem slike, isključuje jednim dugmetom (npr. pre promene telefona).
-let kOn = false, kId = null;
-async function secondStep() {
-  try { kOn = await hasSecondStep(); } catch (e) { $('kState').textContent = e.message; return; }
-  $('kState').textContent = kOn ? 'Uključena je.' : 'Isključena je.';
-  $('kBtn').textContent = kOn ? 'Isključi' : 'Uključi'; $('kBtn').hidden = false; $('kForm').hidden = true;
-  $('todoStep').hidden = kOn;
-}
-$('kBtn').addEventListener('click', async (e) => {
-  const b = e.currentTarget;
-  if (kOn) return twice(b, 'Potvrdi isključivanje', async () => {
-    try { await stopSecondStep(); msg('kMsg', 'Isključena je. Za prijavu je opet dovoljna šifra.'); await secondStep(); } catch (err) { msg('kMsg', err.message, true); }
-  });
-  b.disabled = true; msg('kMsg');
-  try {
-    const s = await startSecondStep(); kId = s.id;
-    $('kQr').src = 'data:image/svg+xml;utf8,' + encodeURIComponent(s.svg); $('kKey').textContent = s.key;
-    $('kForm').hidden = false; b.hidden = true; $('kIn').focus();
-  } catch (err) { msg('kMsg', err.message, true); }
-  finally { b.disabled = false; }
-});
-$('kForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const b = e.target.querySelector('button'); b.disabled = true;
-  try {
-    await finishSecondStep(kId, $('kIn').value);
-    $('kQr').removeAttribute('src'); $('kKey').textContent = '';
-    msg('kMsg', 'Uključena je. Aplikacija na telefonu će uskoro tražiti novu prijavu, sa kodom.'); await secondStep();
-  } catch (err) { msg('kMsg', err.message, true); }
-  finally { b.disabled = false; $('kIn').value = ''; }
 });
 $('logout').addEventListener('click', async () => { await signOut(); showLogin(); });
 $('reload').addEventListener('click', load);

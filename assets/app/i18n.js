@@ -9,8 +9,6 @@ const EN = {
   'Šifra je preslaba ili je već procurila na internetu. Izaberi drugu.': 'This password is too weak or has appeared in a data leak. Choose another one.',
   'Nalog sa ovim e-mailom već postoji. Prijavi se ili zatraži novu šifru.': 'An account with this email already exists. Sign in or request a new password.',
   'Upiši ispravnu e-mail adresu.': 'Enter a valid email address.',
-  'Potvrda u dva koraka': 'Two-step verification', 'Upiši kod od 6 cifara iz aplikacije za kodove na telefonu.': 'Enter the 6-digit code from the authenticator app on your phone.', 'Kod': 'Code', 'Potvrdi': 'Confirm',
-  'Upiši kod iz aplikacije za kodove.': 'Enter the code from your authenticator app.', 'Kod nije ispravan. Sačekaj sledeći u aplikaciji za kodove.': 'The code is not correct. Wait for the next one in your authenticator app.',
   'Zaboravio sam šifru': 'Forgot password', 'Nova šifra': 'New password', 'Upiši e-mail naloga. Poslaćemo ti kod za novu šifru.': 'Enter your account email. We will send you a code for a new password.',
   'Pošalji kod': 'Send code', 'Šaljem...': 'Sending...', 'Gotovo': 'Done', 'Upiši celu adresu, npr. ime@gmail.com': 'Enter the full address, e.g. name@gmail.com', 'Nazad na prijavu': 'Back to sign in', 'Pošalji kod ponovo': 'Send a new code', 'Poslali smo nov kod. Važi samo poslednji.': 'New code sent. Only the latest one works.',
   'Potvrdi nalog': 'Confirm account', 'Kod iz e-maila': 'Code from the email', 'Proveravam...': 'Checking...', 'Sačuvaj novu šifru': 'Save new password',
