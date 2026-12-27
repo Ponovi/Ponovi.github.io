@@ -21,7 +21,7 @@ S = {
    ("Izmene i pravo", "<p>Ako promenimo uslove, ažuriraćemo datum na vrhu ove strane, a o većim izmenama obavestićemo te u aplikaciji. Na ove uslove primenjuje se pravo Republike Srbije.</p>"),
    ("Kontakt", "<p>Pitanja i primedbe: <a href=\"mailto:{MAIL}\">{MAIL}</a>.</p>"),
   ],
-  foot_links=[("../","Početna"),("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("mailto:{MAIL}","Kontakt")]),
+  foot_links=[("../","Početna"),("../rute/","Rute zajednice"),("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("mailto:{MAIL}","Kontakt")]),
  "en": dict(path="en/terms/", up="../../", lang="en", other="../../uslovi-koriscenja/", ol="sr", home="../", nav="Language", foot="Footer",
   title="Terms of use – ATV Offroad", desc="Terms of use for the ATV Offroad app: safety on the trail, responsibility, public routes and community rules.",
   h1="Terms <em>of use</em>", meta="Effective 26 December 2026.",
@@ -41,7 +41,7 @@ S = {
    ("Changes and governing law", "<p>If we change these terms, we will update the date at the top of this page and tell you about major changes in the app. These terms are governed by the law of the Republic of Serbia.</p>"),
    ("Contact", "<p>Questions and feedback: <a href=\"mailto:{MAIL}\">{MAIL}</a>.</p>"),
   ],
-  foot_links=[("../","Home"),("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("mailto:{MAIL}","Contact")]),
+  foot_links=[("../","Home"),("../routes/","Community routes"),("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("mailto:{MAIL}","Contact")]),
 }
 
 def terms(L, ROOT, SITE, MAIL, css_v):
