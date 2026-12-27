@@ -79,7 +79,7 @@
 .n-save{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
 .n-save label{flex:1 1 260px}
 .n-save .n-btn{min-height:52px}
-#rute-uvod{margin-bottom:24px}#rute-uvod .n-lead{margin-top:12px}
+#rute{min-height:100vh}#rute-uvod{margin-bottom:24px}#rute-uvod .n-lead{margin-top:12px}
 #nalog>.n-lead{margin:12px 0 18px}
 /* rute zajednice */
 .n-filter{margin:20px 0}
