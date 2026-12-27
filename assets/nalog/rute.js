@@ -18,7 +18,7 @@ function card(r, onFocus) {
   return el('li', { onmouseenter: () => onFocus(r.id), onmouseleave: () => onFocus(null), onfocusin: () => onFocus(r.id), onfocusout: () => onFocus(null) },
     el('a', { class: 'n-card', href: `${up}r/?id=${encodeURIComponent(r.id)}` }, pic,
       r.recommended && el('span', { class: 'n-rec' }, t('Preporučena')), el('strong', {}, r.name),
-      el('span', { class: 'n-facts' }, el('span', {}, `${num(r.distanceKm)} km`), r.elevationGain > 0 && el('span', {}, `${t('uspon')} ${num(r.elevationGain, 0)} m`), d, photos > 0 && el('span', {}, t('slika mesta: {n}', { n: photos }))),
+      el('span', { class: 'n-facts' }, el('span', {}, `${num(r.distanceKm)} km`), r.elevationGain > 0 && el('span', {}, `${t('uspon')} ${num(r.elevationGain, 0)} m`), d, r.source === 'gpx' && el('span', { class: 'n-gpx' }, t('Uvezena')), photos > 0 && el('span', {}, t('slika mesta: {n}', { n: photos }))),
       el('span', { class: 'n-who' }, avatar(r.authorAvatar, nick), [nick, r.vehicle].filter(Boolean).join(', ')),
       r.check?.at && el('span', { class: r.check.ok ? 'n-ok' : 'n-bad' }, t(r.check.ok ? 'Prohodno. Ocenio vozač {ago}.' : 'Nije prohodno. Ocenio vozač {ago}.', { ago: ago(r.check.at) }))));
 }

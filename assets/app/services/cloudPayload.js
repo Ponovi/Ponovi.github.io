@@ -16,6 +16,10 @@ function fit(route) {
   return { track: idx.map((i) => track[i]), ele: idx.map((i) => ele[i] ?? null), time: idx.map((i) => time[i] ?? null) };
 }
 
+// Svoj GPX sme u Zajednicu; nacrtana ruta i kopija tuđe ne smeju.
+// Stariji uvozi nemaju `source`, pa se prepoznaju po nazivu koji im je uvoz dao.
+export const isOwnGpx = (r) => r?.imported === true && (r.source ? r.source === 'gpx' : !r.author && /^\[GPX\] /.test(r.name || ''));
+
 const km = (m) => Math.round(m / 10) / 100;
 
 // Pun zapis za vlasnika (njegov backup).
@@ -57,5 +61,6 @@ export function buildPublicPayload(route) {
     ele: trimmed.ele,
     time: [],
     pins,
+    ...(isOwnGpx(route) ? { source: 'gpx' } : {}), // oznaka „Uvezena”
   };
 }

@@ -184,6 +184,6 @@ export function routeFromParsedGpx(parsed) {
     elevationGain: e.gain, elevationLoss: e.loss,
     elevationProfile: parsed.ele.filter(Number.isFinite).filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 120)) === 0),
     track: parsed.track, ele: parsed.ele, time: parsed.time, pins: parsed.pins,
-    imported: true, visibility: 'private', cloudId: null,
+    imported: true, source: 'gpx', visibility: 'private', cloudId: null,
   };
 }

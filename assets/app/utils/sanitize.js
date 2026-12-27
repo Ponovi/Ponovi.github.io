@@ -88,6 +88,7 @@ export function sanitizeRoute(raw, { imported = true, pinTypes = null } = {}) {
     elevationProfile: (Array.isArray(raw.elevationProfile) ? raw.elevationProfile : []).filter(isNum).slice(0, 300),
     track, ele, time, pins,
     imported,
+    ...(['gpx', 'copy'].includes(raw.source) ? { source: raw.source } : {}), // 'copy' = sačuvana tuđa ruta
     visibility: 'private',
     cloudId: raw.cloudId != null ? str(String(raw.cloudId), 64) : null,
   };

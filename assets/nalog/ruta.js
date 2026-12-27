@@ -2,6 +2,7 @@
 import { t } from '../app/i18n.js';
 import { distanceM, nearestOnTrack } from '../app/utils/geo.js';
 import { sanitizeRoute } from '../app/utils/sanitize.js';
+import { isOwnGpx } from '../app/services/cloudPayload.js';
 import { currentUser, myRoute, publicRoute } from './api.js';
 import { ago, avatar, DIFF, downloadGpx, el, failBox, hours, kostur, loginForm, nameOf, num, pinMark } from './ui.js';
 import { drawLine, ends, makeMap, place } from './mapa.js';
@@ -47,7 +48,7 @@ function show(raw, { check, recommended } = {}) {
   const mapBox = el('div', { class: 'n-map', role: 'region', 'aria-label': t('Mapa rute {name}', { name: r.name }) });
   const open = document.getElementById('otvori');
   box.replaceChildren(el('div', { class: 'n-route' },
-    el('div', { class: 'n-side' }, recommended && el('p', { class: 'n-rec' }, t('Preporučena')), el('h1', {}, r.name),
+    el('div', { class: 'n-side' }, recommended && el('p', { class: 'n-rec' }, t('Preporučena')), el('h1', {}, r.name), (isOwnGpx(raw) || r.source === 'gpx') && el('span', { class: 'n-gpx' }, t('Uvezena')),
       el('p', { class: 'n-who' }, avatar(r.authorAvatar, nick), [nick, r.vehicle].filter(Boolean).join(', ')),
       el('div', { class: 'n-stats' }, stat(`${num(r.distanceKm)} km`, t('dužina')), r.elevationGain > 0 && stat(`${num(r.elevationGain, 0)} m`, t('uspon')),
         sec > 60 && stat(hours(sec), t('vreme vožnje')), stat(t(diff), t('težina'), color)),
