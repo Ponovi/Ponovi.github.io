@@ -26,7 +26,9 @@
     if (still) show(0.6, 0);
     else {
       const anim = () => line.getAnimations()[0];
+      let vidi = false;
       const tick = (t) => {
+        if (!vidi) return;
         const a = anim();
         if (a && a.effect) {
           const d = a.effect.getComputedTiming();
@@ -34,7 +36,13 @@
         }
         requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      // van ekrana scena stoji, da ne troši bateriju
+      new IntersectionObserver((l) => {
+        const sad = l.at(-1).isIntersecting;
+        sc.classList.toggle('stoji', !sad);
+        if (sad && !vidi) requestAnimationFrame(tick);
+        vidi = sad;
+      }).observe(sc);
     }
   }
 }

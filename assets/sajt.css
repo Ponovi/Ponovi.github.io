@@ -24,7 +24,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--amber-ink);padding:8px 14px;border-radius:8px;z-index:9}
 .skip:focus{left:8px}
 .label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-.label a{color:var(--mute);text-decoration:none}.label a:hover{color:var(--ink)}
+.label a{color:var(--mute);text-underline-offset:3px}.label a:hover{color:var(--ink)}
 h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0}
 h1{font-size:clamp(46px,8.5vw,92px)}
 h1 em,h2 em{font-style:normal;color:var(--amber)}
@@ -104,6 +104,7 @@ label>input[type=email]:user-invalid{border-color:#f87171}
 .hero-phone{width:312px;--s:.7385}
 @media(max-width:900px){.hero-phone{width:272px;--s:.6359}}
 .sc{position:relative;width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;margin-bottom:calc(844px*(var(--s) - 1));margin-right:calc(390px*(var(--s) - 1));border-radius:44px;overflow:hidden;background:#131316;font-family:"Inter",sans-serif}
+.sc.stoji *{animation-play-state:paused}
 .sc-topo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
 .sc-map{position:absolute;inset:0;width:100%;height:100%}
 .sc-case{fill:none;stroke:#09090b;stroke-width:15;stroke-linecap:round;opacity:.9}
