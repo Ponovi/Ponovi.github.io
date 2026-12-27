@@ -134,7 +134,7 @@ T = {
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
   end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
-  foot_label="Podnožje", foot=[("staze-za-kvad/","Staze za kvad"),("aplikacija-za-kvad/","Aplikacija za kvad"),("gpx-ruta-za-kvad/","GPX rute"),("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
+  foot_label="Podnožje", foot=[("staze-za-kvad/","Staze za kvad"),("aplikacija-za-kvad/","Aplikacija za kvad"),("gpx-ruta-za-kvad/","GPX rute"),("rute/","Rute zajednice"),("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
  "en": dict(
@@ -211,7 +211,7 @@ T = {
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
   end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
-  foot_label="Footer", foot=[("atv-trails-serbia/","ATV trails in Serbia"),("atv-gps-app/","ATV GPS app"),("gpx-atv-routes/","GPX routes"),("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
+  foot_label="Footer", foot=[("atv-trails-serbia/","ATV trails in Serbia"),("atv-gps-app/","ATV GPS app"),("gpx-atv-routes/","GPX routes"),("routes/","Community routes"),("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
 }
@@ -395,8 +395,7 @@ def index(t):
   <div class="topo" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <div class="label">{t["kicker"]}</div>
-      <h1>{t["h1"]}</h1>
+      <h1><span class="label">{t["kicker"]}</span> {t["h1"]}</h1>
       <p class="lead">{t["lead"]}</p>
       <div class="cta">
         {play_btn(t)}
@@ -516,7 +515,7 @@ def index(t):
 NEWS = {
  "sr": dict(path="novosti/", up="../", title="Šta je novo – ATV Offroad", desc="Novosti i izmene u aplikaciji ATV Offroad, po verzijama.",
    h1="Šta je <em>novo</em>", lead="Sve izmene u aplikaciji, od najnovije.", home="../", other="../en/whats-new/",
-   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../uslovi-koriscenja/","Uslovi korišćenja"),(f"mailto:{MAIL}","Kontakt")],
+   foot=[("../rute/","Rute zajednice"),("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../uslovi-koriscenja/","Uslovi korišćenja"),(f"mailto:{MAIL}","Kontakt")],
    nav=[("../#funkcije","Funkcije"),("../#slike","Slike")],
    back="← Nazad na početnu",
    rel=[("1.2","U pripremi","Uskoro na Google Play", [
@@ -534,7 +533,7 @@ NEWS = {
       ("Bezbednost i servis","SOS SMS sa lokacijom, upozorenja, nazad na start i servisna knjižica.")])]),
  "en": dict(path="en/whats-new/", up="../../", title="What's new – ATV Offroad", desc="Updates and changes in the ATV Offroad app, by version.",
    h1="What's <em>new</em>", lead="Every change in the app, newest first.", home="../", other="../../novosti/",
-   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../terms/","Terms of use"),(f"mailto:{MAIL}","Contact")],
+   foot=[("../routes/","Community routes"),("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../terms/","Terms of use"),(f"mailto:{MAIL}","Contact")],
    nav=[("../#features","Features"),("../#screens","Screens")],
    back="← Back to home",
    rel=[("1.2","In the works","Coming soon to Google Play", [
@@ -598,7 +597,7 @@ KIT = {
    logo_h="Logo i boje", logo_note="Logo ne menjaj i ne razvlači. Na svetloj pozadini stavi ga na tamnu podlogu.",
    shots_h="Snimci ekrana", shots_note="Klikni sliku za punu veličinu (780 × 1688).",
    contact_h="Kontakt", nav=[("../#funkcije","Funkcije"),("../#tester","Postani tester")],
-   foot=[("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../uslovi-koriscenja/","Uslovi korišćenja"),("../novosti/","Šta je novo")]),
+   foot=[("../rute/","Rute zajednice"),("../politika-privatnosti/","Politika privatnosti"),("../brisanje-naloga/","Brisanje naloga"),("../uslovi-koriscenja/","Uslovi korišćenja"),("../novosti/","Šta je novo")]),
  "en": dict(path="en/press-kit/", up="../../", other="../../medijski-kit/", home="../",
    title="Press kit – ATV Offroad", desc="Logo, screenshots, description and contact for press, clubs and partners.",
    h1="Press <em>kit</em>", lead="Everything you need to write about ATV Offroad or share it with your club. Free to use.",
@@ -608,7 +607,7 @@ KIT = {
    logo_h="Logo and colours", logo_note="Don't alter or stretch the logo. On light backgrounds, put it on a dark tile.",
    shots_h="Screenshots", shots_note="Click an image for full size (780 × 1688).",
    contact_h="Contact", nav=[("../#features","Features"),("../#tester","Become a tester")],
-   foot=[("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../terms/","Terms of use"),("../whats-new/","What's new")]),
+   foot=[("../routes/","Community routes"),("../../politika-privatnosti/en/","Privacy policy"),("../delete-account/","Delete account"),("../terms/","Terms of use"),("../whats-new/","What's new")]),
 }
 
 def kit(L):
