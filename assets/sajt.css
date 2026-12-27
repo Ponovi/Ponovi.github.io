@@ -311,4 +311,9 @@ footer a:hover{color:var(--ink)}
 .quotes blockquote{margin:0 0 16px;font-size:17px;line-height:1.55}
 .quotes figcaption{color:var(--mute);font-size:14px}
 .quotes figcaption b{display:block;color:var(--ink)}
+.friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
+.friend{display:flex;align-items:center;gap:22px}
+.friend img{width:112px;height:112px;flex:none}
+.friend .btn{margin-top:16px;min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:400px){.friend{gap:16px;padding:20px}.friend img{width:88px;height:88px}}
 .nf{text-align:center;padding-top:120px;min-height:70vh}.nf .lead{margin:0 auto 28px}.nf .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
