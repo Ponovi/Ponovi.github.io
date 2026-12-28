@@ -492,7 +492,7 @@ def index(t):
 <section class="final">
   <div class="topo" aria-hidden="true"></div>
   <div class="wrap">
-    <img class="final-logo" src="{up}assets/logo.svg" alt="" width="96" height="96">
+    <img class="final-teren" src="{up}assets/slike/teren-3d.webp" srcset="{up}assets/slike/teren-3d-s.webp 640w, {up}assets/slike/teren-3d.webp 1200w" sizes="(max-width: 680px) 92vw, 620px" alt="" width="1200" height="914" loading="lazy">
     <h2>{t["end_h2"]}</h2>
     <p class="lead">{t["end_lead"] if PLAY_LIVE else t["end_lead_soon"]}</p>
     <div class="final-cta">{play_btn(t)}{qr_card(t, up)}</div>
