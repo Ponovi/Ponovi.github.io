@@ -34,7 +34,6 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 - „Moj nalog” i ruta: kod je u `assets/nalog/`, a mapa je Leaflet iz `assets/leaflet/`. `assets/app/` je kopija koda aplikacije (GPX, skraćivanje javne rute, avatari, ikonice tačaka); generator je osvežava kad je `atv-mapa` u susednom folderu. Uvezen GPX vlasnik može da objavi uz potvrdu da je to njegova vožnja (javno nosi oznaku „Uvezena”), a nacrtana ruta je uvek privatna.
 - Stil: `assets/sajt.css`. Animacija na vrhu: `assets/scena.js`. Vrteška slika: `assets/vrteska.js`.
 - Ikonica u kartici i na početnom ekranu telefona: PNG u `assets/` se pravi iz `_izvor/favicon.svg` (96×96) i `_izvor/apple-touch-icon.svg` (180×180). Posle izmene podigni `?v=` u linkovima.
-- 3D teren sa kvadom na dnu početne (`assets/slike/teren-3d*.webp`): pravi ga Blender skripta `_izvor/teren-3d.py` (`pip install bpy numpy`, pa `python _izvor/teren-3d.py izlaz.png 1500 40`), a PNG se iseče i smanji na 1200 i 640 px.
 - Snimci ekrana: `assets/slike/` (`sr-*` i `en-*`, 780×1688).
 
 ## Sopstveni domen (npr. atvoffroad.rs)
