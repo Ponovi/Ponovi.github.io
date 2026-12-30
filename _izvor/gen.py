@@ -19,7 +19,7 @@ PLAY_LIVE = False
 # Strana naloga (strane.py) i njen naziv u zaglavlju.
 ACCT = {"sr": ("nalog/", "Moj nalog"), "en": ("en/account/", "My account")}
 # Verzija fajla atv-offroad.apk u korenu sajta (strane preuzmi/ i en/download/).
-APP_VERSION = "1.4.5"
+APP_VERSION = "1.5.0"
 # Izjave pravih testera: (tekst, ime, vozilo, mesto). Odeljak se prikazuje tek kad lista nije prazna. Samo stvarne izjave, uz pristanak.
 IZJAVE = []
 # Prijatelji sajta: (ime, logo u assets/prijatelji/, link ili "", opis sr, opis en). Samo ko je pristao da bude na sajtu.
@@ -118,8 +118,8 @@ T = {
            ("Lokacija ostaje u telefonu","U oblak ide samo ruta koju sačuvaš dok si prijavljen, ili dok si u grupnoj vožnji."),
            ("Brisanje iz aplikacije","Profil → Nalog → Obriši nalog briše nalog i sve podatke u oblaku odmah.")],
   privacy="politika-privatnosti/", privacy_l="Politika privatnosti", delete="brisanje-naloga/", delete_l="Brisanje naloga i podataka",
-  n_kicker="Šta je novo", n_h2="Nova <em>verzija 1.4</em>",
-  n_lead="Sređen profil, izmene koje se pamte same, promena šifre u aplikaciji i oznake uloga.", n_link="Sve novosti",
+  n_kicker="Šta je novo", n_h2="Nova <em>verzija 1.5</em>",
+  n_lead="Potvrđen poziv sobi u pomoć, javne ture bez naloga i vraćanje obrisane rute.", n_link="Sve novosti",
   d_id="prijatelji", d_kicker="Klubovi, servisi, iznajmljivanje", d_h2="Prijatelji <em>sajta</em>",
   d_you="Tvoj klub ovde?", d_you_p="Imaš klub, servis ili iznajmljuješ kvadove? Piši nam i dodaćemo tvoj logo i link, besplatno.", d_cta="Piši nam", d_subj="Prijatelji sajta",
   q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
@@ -195,8 +195,8 @@ T = {
            ("Location stays on your phone","Only a route you save while signed in, or a live group ride, goes to the cloud."),
            ("Delete it in the app","Profile → Account → Delete account removes your account and all cloud data right away.")],
   privacy="../politika-privatnosti/en/", privacy_l="Privacy policy", delete="delete-account/", delete_l="Delete your account and data",
-  n_kicker="What's new", n_h2="New: <em>version 1.4</em>",
-  n_lead="A tidier profile, changes that save themselves, password change in the app and role badges.", n_link="All updates",
+  n_kicker="What's new", n_h2="New: <em>version 1.5</em>",
+  n_lead="Confirmed help calls to your room, public routes without an account and undo after deleting a route.", n_link="All updates",
   d_id="friends", d_kicker="Clubs, workshops, rentals", d_h2="Friends of the <em>site</em>",
   d_you="Your club here?", d_you_p="Do you run a club, a workshop or a quad rental? Write to us and we will add your logo and link, free of charge.", d_cta="Write to us", d_subj="Friends of the site",
   q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",

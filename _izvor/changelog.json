@@ -1,8 +1,25 @@
 [
   {
-    "version": "1.4",
+    "version": "1.5",
     "status": { "sr": "Najnovija", "en": "Latest" },
     "note": { "sr": "Za testere, uskoro na Google Play", "en": "For testers, coming soon to Google Play" },
+    "items": [
+      { "sr": ["Poziv sobi u pomoć", "Potvrda stiže tek kad je poziv stvarno poslat. Bez signala to jasno piše, a aplikacija pokušava ponovo."],
+        "en": ["Help call to your room", "It is confirmed only once it was really sent. Without a signal the app says so and keeps trying."] },
+      { "sr": ["Zajednica bez naloga", "Javne ture i linkove do njih otvaraš i bez prijave."],
+        "en": ["Community without an account", "Open public routes and links to them without signing in."] },
+      { "sr": ["Ko vozi?", "Na prvom pokretanju upiši nadimak, mašinu i SOS broj."],
+        "en": ["Who's riding?", "Enter your nickname, machine and SOS number on first launch."] },
+      { "sr": ["Poništi brisanje", "Obrisanu rutu ili tačku možeš odmah da vratiš."],
+        "en": ["Undo a delete", "Bring back a route or point right after deleting it."] },
+      { "sr": ["Uvezen GPX u Zajednici", "Svoju vožnju iz GPX fajla možeš da objaviš, uz oznaku „Uvezena”."],
+        "en": ["Imported GPX in the Community", "You can publish your own ride from a GPX file. It carries an “Imported” label."] }
+    ]
+  },
+  {
+    "version": "1.4",
+    "status": { "sr": "Sređen profil", "en": "Tidier profile" },
+    "note": { "sr": "", "en": "" },
     "items": [
       { "sr": ["Sređen profil", "Profil je sada kratak spisak. Vozač i mašina, SOS broj, nalog i podešavanja imaju svaki svoju stranu."],
         "en": ["Tidier profile", "Your profile is now a short list. Rider and machine, SOS number, account and settings each have their own page."] },
