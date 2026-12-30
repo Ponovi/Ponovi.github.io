@@ -4,7 +4,7 @@
 
 - Cena / Price: besplatno, bez reklama i pretplate / free, no ads, no subscription
 - Platforma / Platform: Android. Nema verzije za iPhone / no iPhone version
-- Status: u testiranju, još nije na Google Play-u; pristup preko prijave za testere / in testing, not on Google Play yet; access by tester sign-up
+- Status: u testiranju, još nije na Google Play-u; APK se preuzima sa sajta odmah posle prijave / in testing, not on Google Play yet; the APK downloads from the site right after sign-up
 - Jezici / Languages: srpski, engleski / Serbian, English
 - Bez interneta / Offline: snimanje, pinovi, SOS SMS, nazad na start i preuzeta mapa / recording, pins, SOS text, back to start and downloaded maps
 - Autor / Author: Jovan Janković, Replay Studio RS, Aranđelovac, Srbija

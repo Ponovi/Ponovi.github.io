@@ -18,7 +18,7 @@
         });
         if (!r.ok) throw new Error(r.status);
         msg.textContent = f.dataset.ok; msg.classList.add('ok');
-        f.reset();
+        f.reset(); f.querySelector('.f-get').hidden = false;
         state('gotovo', f.dataset.sent); setTimeout(state, 2500, '', label);
       } catch {
         msg.textContent = f.dataset.err; msg.classList.add('err');

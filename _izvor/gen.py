@@ -72,17 +72,17 @@ T = {
   h1="Snimaj staze.<br><em>Vozi sa ekipom.</em>",
   lead="Mapa staza za kvadove, side-by-side i enduro motore. Snimi vožnju, podeli rutu i vozite zajedno, i tamo gde nema signala.",
   get="Preuzmi na", more="Pogledaj funkcije",
-  soon="Uskoro na Google Play", tester_btn="Postani tester",
+  soon="Besplatno", tester_btn="Preuzmi za Android",
   t_id="tester", t_kicker="Rani pristup", t_h2="Vozi pre <em>svih ostalih</em>",
-  t_lead="Pre izlaska na Google Play tražimo vozače koji će aplikaciju testirati na terenu. Besplatno je, a tvoje primedbe ulaze u sledeću verziju.",
-  t_steps=[("Upiši svoj Gmail","Na njega stiže poziv. Koristimo ga samo za test i nigde ga ne objavljujemo."),
-           ("Stiže ti poziv","E-mail sa linkom za preuzimanje. Otvoriš ga na svom Android telefonu."),
+  t_lead="Upiši svoj Gmail i odmah preuzmi aplikaciju. Besplatna je, a tvoje primedbe sa terena ulaze u sledeću verziju.",
+  t_steps=[("Upiši svoj Gmail","Treba nam za spisak testera na Google Play-u. Koristimo ga samo za test i nigde ga ne objavljujemo."),
+           ("Preuzmi odmah","Čim se prijaviš, ovde se pojavi dugme za preuzimanje. Otvori ga na svom Android telefonu."),
            ("Instaliraj i vozi","Aplikacija još nije na Google Play-u, pa telefon jednom traži dozvolu za instalaciju. Na strani za preuzimanje piše kako.")],
   t_mail_subject="Hoću da testiram ATV Offroad", t_mail_body="Zdravo,\n\nGmail: \nTelefon (model): \nŠta vozim: \n",
   f_email="Tvoj Gmail", f_phone="Telefon (model)", f_vehicle="Šta voziš", f_opt="nije obavezno",
-  f_send="Prijavi me", f_sending="Šaljem…", f_sent="Poslato", f_mail_bad="Upiši celu adresu, npr. ime@gmail.com", f_ok="Prijavljen si! Poziv za test stiže na taj Gmail čim krene sledeći krug.", f_err="Nije uspelo. Probaj ponovo ili nam piši e-mailom.",
+  f_get="Preuzmi aplikaciju", f_send="Prijavi me i preuzmi", f_sending="Šaljem…", f_sent="Poslato", f_mail_bad="Upiši celu adresu, npr. ime@gmail.com", f_ok="Prijava je uspela! Aplikacija te čeka. Ako si na računaru, otvori atvoffroad.rs/preuzmi na telefonu.", f_err="Nije uspelo. Probaj ponovo ili nam piši e-mailom.",
   f_privacy="Adresu koristimo samo za poziv u test i brišemo je kad aplikacija izađe.", f_alt="Radije e-mailom ili porukom:",
-  t_cta="Prijavi se e-mailom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti za rani pristup:", share_ok="Link je kopiran.", t_note="Prvi krug testiranja ima ograničen broj mesta. Ako znaš još nekog ko vozi, prosledi mu ovu stranu.",
+  t_cta="Prijavi se e-mailom", t_ig="Piši TESTER na Instagramu", share_l="Pošalji drugaru", share_txt="Testiram ATV Offroad, mapu staza za kvadove. Prijavi se i ti za rani pristup:", share_ok="Link je kopiran.", t_note="Znaš još nekog ko vozi? Prosledi mu ovu stranu.",
   insta_l="Instagram",
   foot_about="Besplatna Android aplikacija za vožnju kvadom, side-by-side-om i enduro motorom. Snimaj staze, vozi sa ekipom i budi bezbedan i tamo gde nema signala.",
   rights="Sva prava zadržana",
@@ -123,7 +123,7 @@ T = {
   d_id="prijatelji", d_kicker="Klubovi, servisi, iznajmljivanje", d_h2="Prijatelji <em>sajta</em>",
   d_you="Tvoj klub ovde?", d_you_p="Imaš klub, servis ili iznajmljuješ kvadove? Piši nam i dodaćemo tvoj logo i link, besplatno.", d_cta="Piši nam", d_subj="Prijatelji sajta",
   q_id="pitanja", q_kicker="Pitanja", q_h2="Česta <em>pitanja</em>",
-  faq=[("Kada izlazi na Google Play?","Čim prođe test sa vozačima. Do tada je možeš dobiti pre svih, ako se prijaviš kao tester."),
+  faq=[("Kada izlazi na Google Play?","Čim prođe test sa vozačima. Ne moraš da čekaš: prijavi se na ovoj strani i odmah je preuzmi."),
        ("Da li je aplikacija besplatna?","Jeste. Nema reklama ni pretplate."),
        ("Da li radi bez interneta?","Da. Snimanje vožnje, pinovi, SOS poruka i nazad na start rade bez interneta. Mapu za kraj gde voziš skineš unapred, preko menija Offline mapa. Za grupnu vožnju i zajednicu treba signal."),
        ("Gde smem da vozim kvad?","Registrovan kvad sme na javne puteve, a u šumi samo na puteve namenjene vozilima. Nacionalni parkovi imaju stroža pravila. Više na strani <a href=\"staze-za-kvad/\">Staze za kvad u Srbiji</a>."),
@@ -133,7 +133,7 @@ T = {
        ("Ima li verzija za iPhone?","Za sada samo Android."),
        ("Našao sam grešku ili imam predlog",f'Piši na <a href="mailto:{MAIL}">{MAIL}</a>. Čitamo sve poruke.')],
   end_h2="Spreman za <em>teren?</em>", end_lead="Preuzmi ATV Offroad i snimi prvu turu već ovog vikenda.",
-  end_lead_soon="Prijavi se kao tester i snimi prvu turu pre nego što aplikacija izađe.",
+  end_lead_soon="Prijavi se, preuzmi aplikaciju i snimi prvu turu već ovog vikenda.",
   foot_label="Podnožje", foot=[("staze-za-kvad/","Staze za kvad"),("aplikacija-za-kvad/","Aplikacija za kvad"),("gpx-ruta-za-kvad/","GPX rute"),("rute/","Rute zajednice"),("politika-privatnosti/","Politika privatnosti"),("brisanje-naloga/","Brisanje naloga"),("uslovi-koriscenja/","Uslovi korišćenja"),("novosti/","Šta je novo"),("medijski-kit/","Medijski kit"),(f"mailto:{MAIL}","Kontakt")], foot_other="English",
   news_path="novosti/",
  ),
@@ -149,17 +149,17 @@ T = {
   h1="Record trails.<br><em>Ride with your crew.</em>",
   lead="A trail map made for quads, side-by-sides and dirt bikes. Record your ride, share the route and ride together, even where there is no signal.",
   get="Get it on", more="See the features",
-  soon="Coming soon to Google Play", tester_btn="Become a tester",
+  soon="Free", tester_btn="Get it for Android",
   t_id="tester", t_kicker="Early access", t_h2="Ride it <em>before anyone else</em>",
-  t_lead="Before launch on Google Play we are looking for riders to test the app on real trails. It is free, and your feedback goes into the next version.",
-  t_steps=[("Enter your Gmail","The invite goes there. We use it only for testing and never publish it."),
-           ("Get the invite","An email with a download link. Open it on your Android phone."),
+  t_lead="Enter your Gmail and download the app right away. It is free, and your feedback from the trail goes into the next version.",
+  t_steps=[("Enter your Gmail","We need it for the testers list on Google Play. We use it only for testing and never publish it."),
+           ("Download right away","As soon as you sign up, a download button appears here. Open it on your Android phone."),
            ("Install and ride","The app is not on Google Play yet, so your phone asks once for permission to install it. The download page shows how.")],
   t_mail_subject="I want to test ATV Offroad", t_mail_body="Hi,\n\nGmail: \nPhone (model): \nWhat I ride: \n",
   f_email="Your Gmail", f_phone="Phone (model)", f_vehicle="What you ride", f_opt="optional",
-  f_send="Sign me up", f_sending="Sending…", f_sent="Sent", f_mail_bad="Enter the full address, e.g. name@gmail.com", f_ok="You're in! The test invite goes to that Gmail when the next round starts.", f_err="That didn't work. Try again or email us.",
+  f_get="Download the app", f_send="Sign up and download", f_sending="Sending…", f_sent="Sent", f_mail_bad="Enter the full address, e.g. name@gmail.com", f_ok="You're in! The app is ready. On a computer? Open atvoffroad.rs/en/download on your phone.", f_err="That didn't work. Try again or email us.",
   f_privacy="We use the address only for the test invite and delete it when the app launches.", f_alt="Prefer email or a message:",
-  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up for early access too:", share_ok="Link copied.", t_note="The first testing round has a limited number of places. If you know someone who rides, send them this page.",
+  t_cta="Sign up by email", t_ig="DM TESTER on Instagram", share_l="Send to a friend", share_txt="I'm testing ATV Offroad, a trail map for quads. Sign up for early access too:", share_ok="Link copied.", t_note="Know someone else who rides? Send them this page.",
   insta_l="Instagram",
   foot_about="A free Android app for riding quads, side-by-sides and dirt bikes. Record trails, ride with your crew and stay safe even where there is no signal.",
   rights="All rights reserved",
@@ -200,7 +200,7 @@ T = {
   d_id="friends", d_kicker="Clubs, workshops, rentals", d_h2="Friends of the <em>site</em>",
   d_you="Your club here?", d_you_p="Do you run a club, a workshop or a quad rental? Write to us and we will add your logo and link, free of charge.", d_cta="Write to us", d_subj="Friends of the site",
   q_id="faq", q_kicker="FAQ", q_h2="Common <em>questions</em>",
-  faq=[("When does it launch on Google Play?","As soon as testing with riders is done. Until then you can get it early by signing up as a tester."),
+  faq=[("When does it launch on Google Play?","As soon as testing with riders is done. No need to wait: sign up on this page and download it right away."),
        ("Is the app free?","Yes. No ads and no subscription."),
        ("Does it work without internet?","Yes. Recording, pins, the SOS text and back to start all work offline. Download the map for your area ahead of time from the Offline map menu. Group rides and the community need a signal."),
        ("Where can I ride a quad in Serbia?","A registered quad may use public roads, and in forests only roads meant for vehicles. National parks have stricter rules. More on the page <a href=\"atv-trails-serbia/\">ATV trails in Serbia</a>."),
@@ -210,7 +210,7 @@ T = {
        ("Is there an iPhone version?","Android only for now."),
        ("I found a bug or have an idea",f'Write to <a href="mailto:{MAIL}">{MAIL}</a>. We read every message.')],
   end_h2="Ready to <em>ride?</em>", end_lead="Get ATV Offroad and record your first ride this weekend.",
-  end_lead_soon="Sign up as a tester and record your first ride before the app launches.",
+  end_lead_soon="Sign up, download the app and record your first ride this weekend.",
   foot_label="Footer", foot=[("atv-trails-serbia/","ATV trails in Serbia"),("atv-gps-app/","ATV GPS app"),("gpx-atv-routes/","GPX routes"),("routes/","Community routes"),("../politika-privatnosti/en/","Privacy policy"),("delete-account/","Delete account"),("terms/","Terms of use"),("whats-new/","What's new"),("press-kit/","Press kit"),(f"mailto:{MAIL}","Contact")], foot_other="Srpski",
   news_path="en/whats-new/",
  ),
@@ -284,7 +284,7 @@ def footer(t, links, other, home):
 
 def play_btn(t, cls="", home=""):
     if not PLAY_LIVE:
-        return f'<a class="btn btn-play {cls}" href="{home}#{t["t_id"]}">{ic("play")}<span><small>{t["soon"]}</small>{t["tester_btn"]}</span></a>'
+        return f'<a class="btn btn-play {cls}" href="{home}#{t["t_id"]}">{ic("phone")}<span><small>{t["soon"]}</small>{t["tester_btn"]}</span></a>'
     return f'<a class="btn btn-play {cls}" href="{PLAY}">{ic("play")}<span><small>{t["get"]}</small>Google Play</span></a>'
 
 def qr_card(t, up):
@@ -354,6 +354,7 @@ def index(t):
       <label><span>{t["f_vehicle"]} <i>{t["f_opt"]}</i></span><input name="vehicle" maxlength="60" placeholder="CFMOTO CForce 625"></label>
       <button class="btn btn-play" type="submit">{ic("mail")}<span>{t["f_send"]}</span></button>
       <p class="f-msg" role="status" aria-live="polite"></p>
+      <a class="btn btn-play f-get" href="{up}{"en/download/" if L == "en" else "preuzmi/"}" hidden>{ic("phone")}<span>{t["f_get"]}</span></a>
       <p class="muted f-note">{t["f_privacy"]}</p>
     </form>
     <p class="muted f-alt">{t["f_alt"]} <a href="{mailto}">{MAIL}</a>{f' · <a href="https://ig.me/m/{INSTAGRAM}">@{INSTAGRAM}</a>' if INSTAGRAM else ""}</p>'''

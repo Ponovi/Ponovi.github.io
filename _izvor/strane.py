@@ -130,7 +130,7 @@ APPS = {
   h1="Aplikacija <em>za kvad</em>", lead="ATV Offroad je besplatna Android aplikacija iz Srbije za vožnju kvadom, side-by-side-om i enduro motorom. Snima vožnju, pokazuje mapu bez interneta i ekipu uživo.",
   key=["Na srpskom i engleskom, bez reklama i bez pretplate.",
        "Snimanje, pinovi, SOS i nazad na start rade bez interneta.",
-       "Pre izlaska na Google Play dobijaš je kao tester."],
+       "Još nije na Google Play-u: prijaviš se na sajtu i odmah je preuzmeš."],
   body=[
    ("Šta radi dok voziš", '''<ul>
 <li><strong>Snima vožnju.</strong> Pređeni put, vreme, brzina, visina i nagib, i sa ugašenim ekranom.</li>
@@ -143,7 +143,7 @@ APPS = {
    ("Ako nešto krene po zlu", "<p>SOS priprema SMS sa tvojim tačnim koordinatama. SMS može da prođe i kad interneta nema, ako telefon ima mrežu. Aplikacija upozorava i na zalazak sunca i na gorivo.</p>"),
    ("Servisna knjižica", "<p>Aplikacija broji kilometre i podseti te kad dođe vreme za filter vazduha, ulje i kaiš varijatora.</p>"),
    ("Kako da počneš", '''<ol>
-<li><strong><a href="../#tester">Prijavi se kao tester</a>.</strong> Treba ti Android telefon i Gmail adresa.</li>
+<li><strong><a href="../#tester">Prijavi se i preuzmi aplikaciju</a>.</strong> Treba ti Android telefon i Gmail adresa.</li>
 <li><strong>Preuzmi mapu za svoj kraj.</strong> Kod kuće, dok imaš internet.</li>
 <li><strong>Klikni na snimanje i kreni.</strong> Za snimanje ti ne treba nalog.</li>
 </ol>
@@ -154,7 +154,7 @@ APPS = {
   h1="ATV <em>GPS app</em>", lead="ATV Offroad is a free Android app from Serbia for riding quads, side-by-sides and dirt bikes. It records your ride, shows the map offline and your crew live.",
   key=["In English and Serbian, with no ads and no subscription.",
        "Recording, pins, SOS and back to start work offline.",
-       "Before the Google Play launch you get it as a tester."],
+       "Not on Google Play yet: sign up on this site and download it right away."],
   body=[
    ("What it does while you ride", '''<ul>
 <li><strong>Records the ride.</strong> Distance, time, speed, altitude and slope, even with the screen off.</li>
@@ -167,7 +167,7 @@ APPS = {
    ("When something goes wrong", "<p>SOS prepares a text with your exact coordinates. A text can get through without internet, as long as the phone has network. The app also warns you about sunset and fuel.</p>"),
    ("Service log", "<p>The app counts kilometres and reminds you when the air filter, oil and CVT belt are due.</p>"),
    ("How to start", '''<ol>
-<li><strong><a href="../#tester">Sign up as a tester</a>.</strong> You need an Android phone and a Gmail address.</li>
+<li><strong><a href="../#tester">Sign up and download the app</a>.</strong> You need an Android phone and a Gmail address.</li>
 <li><strong>Download the map of your area.</strong> At home, while you have internet.</li>
 <li><strong>Tap record and go.</strong> Recording needs no account.</li>
 </ol>
