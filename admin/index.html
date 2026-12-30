@@ -264,7 +264,7 @@ td .acts{justify-content:flex-end;flex-wrap:nowrap}
     <section class="box" id="s-testeri">
       <header><h2>Prijave testera<small id="tCount"></small></h2><button type="button" class="b p" id="sendInv">Pošalji poziv novima</button>
         <details class="more"><summary class="b">Još</summary><div><button type="button" class="b" id="copy">Kopiraj nove adrese</button><button type="button" class="b" id="invited">Samo označi kao pozvane</button><button type="button" class="b" id="testMail" title="Pošalji poziv samo na svoj e-mail, da vidiš kako izgleda">Probni e-mail meni</button><button type="button" class="b" id="csv">Preuzmi CSV</button></div></details>
-        <span class="note">Poziv stiže e-mailom i vodi na stranu za preuzimanje aplikacije.</span></header>
+        <span class="note">Poziv stiže e-mailom i vodi na stranu za preuzimanje aplikacije.<span id="tDl"></span></span></header>
       <div class="tools">
         <input class="srch" id="q" type="search" placeholder="E-mail, telefon ili vozilo" aria-label="Pretraga testera">
         <div class="seg" role="group" aria-label="Status">
@@ -682,14 +682,15 @@ async function load() {
   $('reload').classList.add('spin'); $('reload').disabled = true;
   if (!$('kpis').children.length) { skeleton($('testers'), 6); skeleton($('reports'), 6); skeleton($('pubs'), 6); skeleton($('errors'), 4); }
   try {
-    const [dash, list, gr, eg, pubs, ban, full] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers'),
+    const [dash, list, gr, eg, pubs, ban, full, dl] = await Promise.all([rpc('admin_dashboard'), rpc('admin_testers'),
       rpc('admin_growth', { p_days: 30 }), rpc('admin_error_groups', { p_days: 14 }),
       api('/rest/v1/public_routes?select=id,created_at,name:public_payload->>name,author:public_payload->>author,km:public_payload->distanceKm,check:public_payload->check,recommended:public_payload->recommended&order=created_at.desc&limit=200', null),
-      api('/rest/v1/announcements?select=text,expires_at&order=id.desc&limit=1', null), publicRoutes()]);
+      api('/rest/v1/announcements?select=text,expires_at&order=id.desc&limit=1', null), publicRoutes(), rpc('admin_downloads')]);
     testers = list || []; growth = gr || [];
     const s = dash.stats || {}, a = dash.activity || {}, reports = dash.reports || [];
     kpis($('kpis'), [['Vozači', s.users, week('users')], ['Aktivni za 7 dana', a.active7, 'Danas ' + (a.active1 ?? '–')],
       ['Javne rute', s.publicRoutes, week('routes')], ['Sobe za vožnju', s.rooms, 'U poslednja 24 h']]);
+    $('tDl').textContent = ' Preuzimanja sa sajta: ' + dl.total + ', od toga ' + dl.week + ' u poslednjih 7 dana.';
     badge('nT', testers.filter((x) => x.status === 'new').length); badge('nE', a.errors1); renderTodo(reports, pubs || [], a.errors1 || 0, eg || []);
     if (document.activeElement !== $('vIn')) $('vIn').value = dash.minVersion || '';
     renderTesters(); renderReports(reports); renderErrors(eg || []); renderPeople(dash); renderGrowth(); renderPublic(pubs || [], new Map((full || []).map((x) => [String(x.id), x.public_payload])));

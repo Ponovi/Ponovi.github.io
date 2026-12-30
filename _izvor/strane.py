@@ -298,11 +298,16 @@ def pages(L, t, up_of, g):
 <div class="label">ATV Offroad</div>
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
-<div class="cta"><a class="btn btn-play" href="{up}{APK}?v={g["APP_VERSION"]}" download="{APK}">{g["ic"]("phone")}<span><small>{small}</small>{p["btn"]}</span></a></div>
+<div class="cta"><a class="btn btn-play" id="apk" href="{up}{APK}?v={g["APP_VERSION"]}" download="{APK}">{g["ic"]("phone")}<span><small>{small}</small>{p["btn"]}</span></a></div>
 <ol class="steps">{steps}</ol>
 {body}
 </main>
 {g["footer"](t, foot, other, home)}
+<script>
+// Broji samo preuzimanje i verziju. Ako ne uspe, preuzimanje radi i dalje.
+document.getElementById('apk').addEventListener('click', () => fetch('{g["SUPA_URL"]}/rest/v1/rpc/count_download', {{
+  method: 'POST', keepalive: true, headers: {{ 'Content-Type': 'application/json', apikey: '{g["SUPA_KEY"]}' }}, body: '{{"p_version":"{g["APP_VERSION"]}"}}' }}).catch(() => {{}}));
+</script>
 </body>
 </html>
 ''')
