@@ -57,7 +57,7 @@ function show(raw, { check, recommended } = {}) {
       el('p', { class: 'n-note' }, t('Ruta pokazuje kuda je neko prošao. Ne znači da je prolaz svuda dozvoljen.'))),
     el('div', { class: 'n-main' }, mapBox, elevation(r.track, r.ele), points(id, r.track, r.pins))));
   intro.hidden = true;
-  const map = makeMap(mapBox), line = drawLine(map, r.track);
+  const map = makeMap(mapBox, { base: 'Noć' }), line = drawLine(map, r.track);
   map.fitBounds(line.bounds(), { padding: [30, 30], maxZoom: 16 });
   ends(map, r.track);
   for (const p of r.pins) {

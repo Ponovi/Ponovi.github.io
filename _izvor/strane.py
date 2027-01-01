@@ -318,7 +318,7 @@ document.getElementById('apk').addEventListener('click', () => fetch('{g["SUPA_U
         foot = [(home + h if not h.startswith(("mailto:", "../")) else (up + h[3:] if h.startswith("../") else h), l) for h, l in t["foot"]]
         key = "".join(f"<p>{x}</p>" for x in p["key"]); body = "".join(f"<h2>{a}</h2>{b}" for a, b in p["body"])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["title"].split(" – ")[0], "description": p["desc"], "inLanguage": L,
-              "datePublished": first, "dateModified": CHECKED, "mainEntityOfPage": g["SITE"] + p["path"], "image": f'{g["SITE"]}assets/og-{L}.jpg',
+              "datePublished": first, "dateModified": CHECKED, "mainEntityOfPage": g["SITE"] + p["path"], "image": f'{g["SITE"]}assets/og-{L}.jpg?v=2',
               "author": {"@type": "Person", "name": "Jovan Janković"}, "publisher": {"@type": "Organization", "name": "Replay Studio RS"}}
         trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "ATV Offroad", "item": g["SITE"] + t["base"]},
@@ -390,7 +390,7 @@ def route_page(g):
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ruta – ATV Offroad">
 <meta property="og:description" content="Drugar ti je poslao rutu. Otvori je u aplikaciji ATV Offroad.">
-<meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
+<meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg?v=2">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
 <link rel="stylesheet" href="../assets/sajt.css?v={g["V"]("sajt.css")}">
@@ -431,7 +431,7 @@ def open_pages(root, css):
 <meta name="robots" content="noindex">
 <meta property="og:title" content="{hs} – ATV Offroad">
 <meta property="og:description" content="{ps}">
-<meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg">
+<meta property="og:image" content="https://atvoffroad.rs/assets/og-sr.jpg?v=2">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
 <link rel="stylesheet" href="../assets/sajt.css?v={css}">

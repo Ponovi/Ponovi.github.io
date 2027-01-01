@@ -24,7 +24,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
   izmeni tekst tamo pa pokreni `python3 _izvor/gen.py`. Folder `_izvor` se ne objavljuje.
 - „Šta je novo” se puni iz `_izvor/changelog.json`, kopije fajla `atv-mapa/src/changelog.json` (isti tekst vidi aplikacija posle ažuriranja).
 - Admin strana `admin/`: ulaz je dugme „Admin panel” na strani „Moj nalog” (vidi ga samo admin), a prijava je zajednička (`assets/nalog/api.js`); baza proverava admin ulogu za svaku funkciju. Prijave testera (CSV), statistika i greške.
-- Deo „Ture drugih vozača” na početnoj (`assets/zajednica.js`) sam se pojavi kad ima bar 10 javnih tura.
+- Deo sa turama vozača na početnoj (`assets/nalog/zajednica.js`) prikazuje tri poslednje javne ture. Kad nema nijedne ili baza ne odgovori, deo se ne vidi.
 - Uslovi korišćenja se prave iz `_izvor/uslovi.py` (isti generator ih pokreće).
 - Izjave testera: lista `IZJAVE` u `_izvor/gen.py`. Odeljak „Šta kažu vozači” se pojavi tek kad lista nije prazna. Samo prave izjave, uz pristanak vozača.
 - Prijatelji sajta: lista `PRIJATELJI` u `_izvor/gen.py`, a logo ide u `assets/prijatelji/`. Samo ko je pristao da bude na sajtu.
@@ -32,7 +32,7 @@ Sajt aplikacije ATV Offroad: https://ponovi.github.io/
 - Nova verzija APK-a: zameni `atv-offroad.apk` u korenu, podigni `APP_VERSION` u `_izvor/gen.py`, prekopiraj `changelog.json` i pokreni generator.
 - `.well-known/assetlinks.json` sadrži otisak ključa kojim je APK potpisan. Bez njega linkovi rute otvaraju sajt umesto aplikacije.
 - „Moj nalog” i ruta: kod je u `assets/nalog/`, a mapa je Leaflet iz `assets/leaflet/`. `assets/app/` je kopija koda aplikacije (GPX, skraćivanje javne rute, avatari, ikonice tačaka); generator je osvežava kad je `atv-mapa` u susednom folderu. Uvezen GPX vlasnik može da objavi uz potvrdu da je to njegova vožnja (javno nosi oznaku „Uvezena”), a nacrtana ruta je uvek privatna.
-- Stil: `assets/sajt.css`. Animacija na vrhu: `assets/scena.js`. Vrteška slika: `assets/vrteska.js`.
+- Stil: `assets/sajt.css`. Boje su iste kao u aplikaciji. Živa vožnja na vrhu: `assets/voznja.js`, a mapa ispod nje je u `assets/mapa/` (OpenStreetMap i CyclOSM, noćni sloj kao u aplikaciji).
 - Ikonica u kartici i na početnom ekranu telefona: PNG u `assets/` se pravi iz `_izvor/favicon.svg` (96×96) i `_izvor/apple-touch-icon.svg` (180×180). Posle izmene podigni `?v=` u linkovima.
 - Snimci ekrana: `assets/slike/` (`sr-*` i `en-*`, 780×1688).
 

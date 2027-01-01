@@ -1,27 +1,13 @@
 // Strana „Rute zajednice”: sve javne ture na jednoj mapi i kao kartice sa slikom. Vidi ih svako, i bez prijave.
 import { t } from '../app/i18n.js';
-import { sanitizeRoute } from '../app/utils/sanitize.js';
 import { officialPins, publicRoutes } from './api.js';
-import { ago, avatar, DIFF, el, failBox, kostur, nameOf, num } from './ui.js';
+import { DIFF, el, failBox, kostur, nameOf } from './ui.js';
+import { card, clean } from './kartica.js';
 import { drawLine, makeMap, place, RELIEF_URL } from './mapa.js';
-import { lazyPicture } from './reljef.js';
 import { photoPopup } from './slike.js';
 
 const box = document.getElementById('rute'), { up } = box.dataset;
 let filter = 'all';
-
-function card(r, onFocus) {
-  const [diff, color] = DIFF[r.difficulty], nick = r.author || t('Vozač'), photos = r.pins.filter((p) => p.photo).length;
-  const pic = el('canvas', { width: 720, height: 450, 'aria-hidden': 'true' });
-  lazyPicture(pic, r.track, color);
-  const d = el('span', {}, t(diff)); d.style.color = color;
-  return el('li', { onmouseenter: () => onFocus(r.id), onmouseleave: () => onFocus(null), onfocusin: () => onFocus(r.id), onfocusout: () => onFocus(null) },
-    el('a', { class: 'n-card', href: `${up}r/?id=${encodeURIComponent(r.id)}` }, pic,
-      r.recommended && el('span', { class: 'n-rec' }, t('Preporučena')), el('strong', {}, r.name),
-      el('span', { class: 'n-facts' }, el('span', {}, `${num(r.distanceKm)} km`), r.elevationGain > 0 && el('span', {}, `${t('uspon')} ${num(r.elevationGain, 0)} m`), d, r.source === 'gpx' && el('span', { class: 'n-gpx' }, t('Uvezena')), photos > 0 && el('span', {}, t('slika mesta: {n}', { n: photos }))),
-      el('span', { class: 'n-who' }, avatar(r.authorAvatar, nick), [nick, r.vehicle].filter(Boolean).join(', ')),
-      r.check?.at && el('span', { class: r.check.ok ? 'n-ok' : 'n-bad' }, t(r.check.ok ? 'Prohodno. Ocenio vozač {ago}.' : 'Nije prohodno. Ocenio vozač {ago}.', { ago: ago(r.check.at) }))));
-}
 
 function show(routes) {
   if (!routes.length) return box.replaceChildren(el('p', { class: 'n-empty' }, t('Još nema objavljenih ruta.')));
@@ -30,7 +16,7 @@ function show(routes) {
   const btns = Object.entries({ all: [t('Sve')], ...DIFF }).map(([k, [label]]) => el('button', { type: 'button', class: 'n-btn', onclick: () => { filter = k; draw(); } }, t(label)));
   box.replaceChildren(mapBox, el('div', { class: 'n-row n-filter', role: 'group', 'aria-label': t('težina') }, ...btns), list,
     el('p', { class: 'n-note' }, t('Privatne ture se ovde ne vide. Sa početka i kraja svake javne ture skinuto je po 200 m.'), ' ', t('Reljef'), ': ', el('a', { href: RELIEF_URL }, 'Mapzen, SRTM, EU-DEM'), '.'));
-  const map = makeMap(mapBox);
+  const map = makeMap(mapBox, { base: 'Noć' });
   officialPins().then((pins) => { for (const p of pins) {
     photoPopup(place(map, [p.lat, p.lon], p, `★ ${nameOf(p)}`, true), null, p, nameOf(p), t('★ Zvanična tačka'));
   } }).catch(() => {}); // bez tačaka mapa i dalje radi
@@ -41,16 +27,12 @@ function show(routes) {
     btns.forEach((b, i) => b.setAttribute('aria-pressed', String(['all', ...Object.keys(DIFF)][i] === filter)));
     lines.forEach((l) => l.remove());
     lines = shown.map((r) => ({ id: r.id, ...drawLine(map, r.track, DIFF[r.difficulty][1], () => { location.href = `${up}r/?id=${encodeURIComponent(r.id)}`; }, r.name) }));
-    list.replaceChildren(...(shown.length ? shown.map((r) => card(r, focus)) : [el('li', { class: 'n-empty' }, t('Nema tura ove težine.'))]));
+    list.replaceChildren(...(shown.length ? shown.map((r) => card(r, up, focus)) : [el('li', { class: 'n-empty' }, t('Nema tura ove težine.'))]));
     if (lines.length) map.fitBounds(lines.reduce((b, l) => b.extend(l.bounds()), lines[0].bounds()), { padding: [30, 30], maxZoom: 14 });
   }
   draw();
 }
 
-function clean({ id, public_payload: p }) {
-  const r = p && sanitizeRoute({ ...p, id }, { imported: false });
-  return r && { ...r, check: p.check, recommended: p.recommended === true };
-}
 async function load() {
   box.replaceChildren(kostur('rute'));
   try { show((await publicRoutes()).map(clean).filter(Boolean)); }
